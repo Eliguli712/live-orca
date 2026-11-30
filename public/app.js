@@ -8,9 +8,12 @@ import {DevicePerformance} from './device-performance.js';
 import {GyroscopeCamera} from './gyroscope-camera.js';
 import {OrcaSoundWaves} from './orca-sound-waves.js';
 import {ViewerCapture} from './viewer-capture.js';
+import {CubicTank} from './cubic-tank.js';
 
 const $ = (id) => document.getElementById(id);
 const entrance=new Entrance();
+const tankButton=$('cubic-tank');
+const acousticBody=[];
 const strings = {
   en: {
     navExplore:'Explore',navSpecimen:'The specimen',navDownload:'Download STL',eyebrow:'A DIGITAL NATURAL HISTORY EXHIBIT',intro:'Meet the architecture beneath the surface.<br>A real killer whale skeleton, open to exploration.',specimenLabel:'MUSEUM SPECIMEN',adultMale:'Adult male · Delphinidae',loadingPreview:'Loading the skeleton…',viewerError:'The 3D viewer could not start on this device. You can still download the original specimen below.',retry:'Retry viewer',previewMode:'Lightweight preview',viewerHint:'Drag to rotate · Scroll to zoom · Shift + drag to pan',viewSide:'Lateral',viewDorsal:'Dorsal',viewHead:'Skull detail',rotate:'Rotate',wireframe:'Wireframe',reset:'Reset',fullscreen:'Fullscreen',originalDetail:'Original detail',caption:'Surface scan · Natural History Museum, University of Pisa',mobileHint:'Pinch to zoom · Two fingers to pan',insideExhibit:'INSIDE THE EXHIBIT',specimenTitle:'Real bones.<br>Remarkable detail.',specimenLead:'An adult male <i>Orcinus orca</i>, preserved in the collections of the Natural History Museum, University of Pisa.',specimenBody:'This mounted skeleton was digitized with an EinScan Pro HD structured-light scanner. Explore the shape of the cranium, the sweep of the ribs, and the articulated vertebral column from any angle.',factCollection:'Collection',pisa:'University of Pisa',factSpecimen:'Specimen',factAcquisition:'Acquisition',surfaceScan:'Structured-light scan',dataNote:'A surface model records external geometry. It contains no CT intensity values or soft-tissue segmentation. The museum’s scanning workflow includes mesh processing and, where necessary, mounting hardware.',readMethods:'Read the scanning methods',takeCloser:'TAKE A CLOSER LOOK',downloadTitle:'The specimen.<br>Yours to explore.',downloadIntro:'Download the original, full-resolution STL for your own exploration. The file is delivered unchanged from the published source.',fileTitle:'Orca skeleton · C–301',binarySTL:'Binary STL',resolution:'Resolution',license:'License',integrity:'File integrity',unmodified:'Original STL · SHA-256 checked',downloadButton:'Download original STL',sourceDownload:'Direct download from Wikimedia Commons',checksum:'View file checksum',creditHeading:'SOURCE & ATTRIBUTION',credits:'Scanning: Gaia Caneve and Marco Merella. Editing: Marco Merella. STL published by SimoneFarina77. Specimen: Natural History Museum, University of Pisa, MSNUP C-301.',previewCredit:'Reconstruction, motion guides and resolution-dependent displays by Eliguli Han, shared under CC BY-SA 4.0. The downloadable original STL is unchanged.',sourceRecord:'Original file & license record',museumModel:'Museum model',licenseTerms:'License terms',footer:'An exploration by Eliguli Han',backExplore:'Return to the specimen',originalMode:'Original resolution',triangles:'triangles',downloading:'Downloading original',preparing:'Preparing original file…',verifying:'Checking file integrity…',parsing:'Building full-resolution view…',downloadReady:'Original STL ready. Your download has started.',downloadError:'The download could not finish. Please use the direct Wikimedia link below.',fullError:'The original detail could not load. The preview is still available.',fullReady:'Original resolution loaded — 2.49 million triangles.',fullNotice:'Loading original detail · 118.55 MB',exitFullscreen:'Exit fullscreen',webglLost:'The 3D session was interrupted. Reload the viewer or download the original STL.',loadError:'Could not load this specimen. The original STL download remains available.'
@@ -35,7 +38,9 @@ strings.zh.topologyOpacity='脊柱框架不透明度';
 Object.assign(strings.en,{cameraMode:'Camera tracking',cameraFollow:'Track skeleton center',cameraGyro:'Gyroscope and center tracking',cameraManual:'Manual camera',observerDistance:'Observer distance',gyroEnable:'Enable gyroscope',gyroWaiting:'Move your device slightly to calibrate the gyroscope.',gyroReady:'Gyroscope active. Dragging temporarily pauses sensor control.',gyroDenied:'Gyroscope permission was denied. Center tracking is selected.',gyroUnavailable:'Gyroscope data is unavailable. Center tracking is selected.'});
 Object.assign(strings.zh,{cameraMode:'相机追踪',cameraFollow:'追踪虎鲸骨架中心',cameraGyro:'陀螺仪与中心追踪',cameraManual:'手动相机',observerDistance:'观察者距离',gyroEnable:'启用陀螺仪',gyroWaiting:'轻微转动设备以校准陀螺仪。',gyroReady:'陀螺仪已启用。拖动时会暂时暂停感应控制。',gyroDenied:'未获得陀螺仪权限，已切回中心追踪。',gyroUnavailable:'未收到可用的陀螺仪数据，已切回中心追踪。'});
 const t = (key) => strings[lang][key] ?? strings.en[key] ?? key;
-let meta, renderer, camera, controls, scene, mesh, studio, studioReady, topology, soundWaves, viewerCapture;
+Object.assign(strings.en,{tankMode:'Cubic water tank',tankScope:'Closed cubic tank · real-time flow and reflected sound fronts (illustrative).'});
+Object.assign(strings.zh,{tankMode:'立方水池',tankScope:'封闭立方水池 · 实时流场与声波反射示意。'});
+let meta, renderer, camera, controls, scene, mesh, studio, studioReady, topology, soundWaves, viewerCapture, tank;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const topologyOpacity=$('topology-opacity');
 const cameraMode=$('motion-camera-mode');
@@ -216,11 +221,12 @@ function fitView(view='side'){
   const damping=controls.enableDamping;controls.enableDamping=false;controls.update();controls.enableDamping=damping;
   currentView=view;
   document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
-  const bounds=studio?.getBounds(view)||mesh.geometry.boundingBox.clone();
+  const tankView=tank?.frameBounds&&view==='side';
+  const bounds=tankView?tank.frameBounds:studio?.getBounds(view)||mesh.geometry.boundingBox.clone();
   if(!studio&&view==='head')bounds.max.x=bounds.min.x+(bounds.max.x-bounds.min.x)*.33;
   const target=bounds.getCenter(new THREE.Vector3());
   const vectors=studio?.viewVectors(view);
-  const dir=vectors?.direction||(view==='dorsal'?new THREE.Vector3(0,1,.001):new THREE.Vector3(0,.025,1).normalize());
+  const dir=tankView?new THREE.Vector3(.62,.45,1).normalize():vectors?.direction||(view==='dorsal'?new THREE.Vector3(0,1,.001):new THREE.Vector3(0,.025,1).normalize());
   const nextUp=vectors?.up||new THREE.Vector3(0,1,0),upChanged=!camera.up.equals(nextUp);camera.up.copy(nextUp);
   if(upChanged){controls.dispose();controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.08;controls.minZoom=.3;controls.maxZoom=18;controls.screenSpacePanning=true;bindOrbitInput();if(studio)studio.controls=controls;}
   controls.minPolarAngle=.02;controls.maxPolarAngle=Math.PI-.02;
@@ -268,7 +274,10 @@ function initScene(){
     new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;}).observe(mount);
   }
   scene=new THREE.Scene();
-  if(!renderer.compatibility)soundWaves=new OrcaSoundWaves(scene);
+  if(!renderer.compatibility){
+    soundWaves=new OrcaSoundWaves(scene);
+    tank=new CubicTank(scene,{compact:matchMedia('(max-width: 720px), (pointer: coarse)').matches});
+  }
   scene.add(new THREE.HemisphereLight(0xe8f3f1,0x18313b,2.2));
   const key=new THREE.DirectionalLight(0xffeed4,3.2);key.position.set(-3,6,8);scene.add(key);
   const rim=new THREE.DirectionalLight(0x9dd7e0,2.5);rim.position.set(4,3,-6);scene.add(rim);
@@ -290,6 +299,7 @@ function initScene(){
     controls.update(elapsed);
     const drawViewport=inView||viewerCapture.needsFrame;
     studio?.beforeRender(drawViewport);
+    if(drawViewport)tank?.tick(elapsed,studio,reducedMotion.matches);
     updateSoundWaves(timestamp,drawViewport);
     const deviceMark=deviceCheck.before(timestamp);
     renderer.render(scene,camera);
@@ -312,8 +322,13 @@ function updateSoundWaves(now,drawViewport){
     acousticSpine.fromArray(positions,studio.manifest.axialNodeIds[0]*3).applyMatrix4(frame);
     acousticHeading.sub(acousticSpine).normalize();
     acousticOrigin.addScaledVector(acousticHeading,.24);
+    const ids=studio.manifest.axialNodeIds;
+    for(let i=0;i<ids.length;i++){
+      (acousticBody[i]??=new THREE.Vector3()).fromArray(positions,ids[i]*3).applyMatrix4(frame);
+    }
+    acousticBody.length=ids.length;
   }
-  soundWaves.update({position:acousticOrigin,direction:acousticHeading,audibleSpectrum,now,visible,reducedMotion:reducedMotion.matches});
+  soundWaves.update({position:acousticOrigin,direction:acousticHeading,bodyPoints:acousticBody,bounds:tank?.reflectionBounds,audibleSpectrum,now,visible,reducedMotion:reducedMotion.matches});
 }
 async function init(){
   try{
@@ -327,11 +342,23 @@ async function init(){
       onBusy:(message,percent)=>message&&!studio?.backgroundLoading?loading(message,percent):hideLoading(),onToast:showToast,
       onPreparation:(progress,native)=>{entrance.progress(progress,native);if(native&&$('native-preparation')){$('native-preparation').hidden=false;$('native-preparation').textContent=(lang==='zh'?'原始精度正在准备':'Preparing original detail')+' · '+Math.floor(progress.fraction*100)+'%';}},
       onPreviewReady:data=>{hideLoading();entrance.preview(data);},onNativeReady:full=>{if($('native-preparation'))$('native-preparation').hidden=true;entrance.ready(full);},onNativeFailure:()=>{if($('native-preparation'))$('native-preparation').hidden=true;entrance.fail();}});
-    studioReady=studio.load();await studioReady;hideLoading();if($('run-device-check'))$('run-device-check').disabled=false;
+    studioReady=studio.load();await studioReady;hideLoading();tankButton.disabled=!tank;if($('run-device-check'))$('run-device-check').disabled=false;
 
   }catch(error){hideLoading();$('viewer-error').hidden=false;console.error('Viewer unavailable',error);entrance.fail(true);}
 }
 
+tankButton.addEventListener('click',()=>{
+  if(!tank||!studio?.data)return;
+  const active=!tank.frameBounds;
+  if(active&&studio.upright)studio.setOrientation(false);
+  tank.setActive(active,studio);
+  studio.ground.visible=!active;
+  studio.floor.visible=!active;
+  studio.viewport.dataset.tankActive=String(active);
+  tankButton.setAttribute('aria-pressed',String(active));
+  $('tank-status').hidden=!active;
+  fitView('side');
+});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{setAutoOrbit(false);fitView(b.dataset.view);}));
 $('rotate').addEventListener('click',()=>{setAutoOrbit(!orbitEnabled);});
 $('topology-toggle').addEventListener('click',()=>{
@@ -379,5 +406,5 @@ $('download-stl').addEventListener('click',async()=>{
   finally{button.disabled=false;progress.hidden=true;}
 });
 
-window.liveOrca={getState:()=>({ready:rendered,renderer:renderer?.compatibility?'canvas2d':'webgl2',triangles:studio?.status().triangles||0,mode:studio?.mode,quality:studio?.quality,playing:studio?.playing,cameraMode:cameraMode.value,cameraTracking:$('viewport').dataset.cameraTracking==='true',cameraTarget:controls?.target.toArray(),observerDistanceMetres:camera&&controls?camera.position.distanceTo(controls.target)*displayScale():null,cameraPosition:camera?.position.toArray(),skullOnly:studio?.skullOnly,upright:studio?.upright,voxelCells:studio?.manifest?.voxel?.gridCells,activeVoxelCells:studio?.volume?.visible?studio.volume.level?.gridCells:null,clearanceMetres:studio?.clearance,fps:studio?Math.round(1000/studio.frameMs):null,time:studio?.time,originalBytes:meta?.originalBytes,checksum:meta?.sha256})};
+window.liveOrca={getState:()=>({ready:rendered,renderer:renderer?.compatibility?'canvas2d':'webgl2',triangles:studio?.status().triangles||0,mode:studio?.mode,quality:studio?.quality,playing:studio?.playing,tank:tank?.frameBounds?tank.stats:null,echoes:soundWaves?.stats,cameraMode:cameraMode.value,cameraTracking:$('viewport').dataset.cameraTracking==='true',cameraTarget:controls?.target.toArray(),observerDistanceMetres:camera&&controls?camera.position.distanceTo(controls.target)*displayScale():null,cameraPosition:camera?.position.toArray(),skullOnly:studio?.skullOnly,upright:studio?.upright,voxelCells:studio?.manifest?.voxel?.gridCells,activeVoxelCells:studio?.volume?.visible?studio.volume.level?.gridCells:null,clearanceMetres:studio?.clearance,fps:studio?Math.round(1000/studio.frameMs):null,time:studio?.time,originalBytes:meta?.originalBytes,checksum:meta?.sha256})};
 init();

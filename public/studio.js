@@ -30,6 +30,8 @@ Object.assign(words.en,{dentalLandmarks:'Dental evidence & source landmarks',pro
 Object.assign(words.zh,{dentalLandmarks:'牙部证据与原始表面定位',processingEvidence:'防抖与解剖证据',processingBody:'拟合后的四元数模型平滑显示体姿。录制防抖另处理孤立角度跳变，轻度模式保留较小校正。原始角度、加速度与深度保持可用。合成扰动测试评价显示处理效果，目前没有独立的无噪声运动追踪真值。',modelEvidence:'学习权重、源数据校验与处理范围',validationEvidence:'验证与原始轨迹对照'});
 Object.assign(words.en,{dentalHeading:'DENTAL ANATOMY',dentalInvite:'Follow the crowns into the bone. Inspect the original surface at close range.',inspectDental:'Inspect dentition',dentalInspector:'Dental landmark inspector',dentalLandmark:'Native-surface landmark',nearDental:'Near side',farDental:'Opposite side',dentalScope:'Overlays follow visible surface relief. Socket interiors and tooth roots are unrecorded in this surface scan.',surfaceFinish:'Surface finish',refinedNormals:'Edge-aware smooth lighting',scanNormals:'Source scan lighting',smoothShading:'Smooth shading',stabilizationNote:'Learned orientation correction with continuous rotation interpolation and a fixed suspension anchor. Switch off to compare the calibrated source record.',processingBody:'A fitted quaternion model and continuous rotation interpolation smooth display orientation. Recording stabilization also handles isolated angular jumps. Original angles, acceleration and depth remain available. Synthetic disturbance tests evaluate the display treatment; no independent clean animal tracking ground truth is available.'});
 Object.assign(words.zh,{dentalHeading:'牙部骨结构',dentalInvite:'从牙冠到牙槽缘，放大检查原始骨骼表面的细节。',inspectDental:'检查牙部结构',dentalInspector:'牙部原始表面定位',dentalLandmark:'原始表面位置',nearDental:'近侧观察',farDental:'另一侧观察',dentalScope:'叠色沿扫描可见的真实表面起伏分布。此表面扫描没有记录牙槽内部和牙根。',surfaceFinish:'表面光照',refinedNormals:'保留锐边的平滑光照',scanNormals:'原始扫描光照',smoothShading:'平滑着色',stabilizationNote:'学习模型校正体姿，连续插值旋转并固定悬浮锚点。关闭后可对比原始标定记录。',processingBody:'拟合后的四元数模型与连续旋转插值共同平滑体姿。录制防抖另处理孤立角度跳变。原始角度、加速度与深度保持可用。合成扰动测试评价显示效果，目前没有独立的无噪声动物运动追踪真值。'});
+Object.assign(words.en,{loopRecording:'Replay recording automatically'});
+Object.assign(words.zh,{loopRecording:'自动回放实测记录'});
 const formatCount=n=>Number(n).toLocaleString('en-US');
 const regionWords={head:'skull',mandible:'mandible',thorax:'thorax',lumbar:'lumbar',caudal:'caudal','forelimb-left':'leftFin','forelimb-right':'rightFin'};
 const binaryGeometry=(buffer,prepared={})=>{
@@ -46,8 +48,8 @@ function saveBlob(data,name,type){const url=URL.createObjectURL(new Blob([data],
 export class OrcaStudio{
  constructor(options){
   Object.assign(this,options);this.language=options.language||'en';this.initializing=true;this.surfaceLoader=new SurfaceLoader();this.upright=false;this.clearance=1.2;this.lift=0;this.skullOnly=false;this.teeth=false;this.alveoli=false;this.discsVisible=false;this.nodesVisible=false;this.editing=false;this.selectedRegion=4;this.selectedNode=28;this.playing=false;this.quality='interactive';this.volumeLevel='full';this.mode='repaired';this.rawMode=false;this.cache=new Map();this.time=0;this.lastTick=0;this.dirty=true;this.chart=[];this.lastReadout=0;
-  this.maskColors=false;this.maskBoundaries=false;this.anatomySelected=-1;this.maskSelected=-1;this.maskIsolate=false;this.concavities=false;this.boneStained=true;this.boneColor=new THREE.Color(WHITE_BONE);this.maskPalette=Array.from({length:44},(_,i)=>new THREE.Color().setHSL(.37+((i*.381966)%1)*.4,.58,.5+(i%3)*.07));
-  this.gpuRig=this.renderer.compatibility?null:new GpuRig(44);this.adaptivePixels=$('adaptive-pixels').checked;this.frameMs=16.7;this.lastPerformance=0;this.pixelRatio=Math.min(Math.max(window.devicePixelRatio,2),3);
+  this.maskColors=false;this.maskBoundaries=false;this.anatomySelected=-1;this.maskSelected=-1;this.maskIsolate=false;this.concavities=false;this.boneStained=true;this.boneStainMix=1;this.stainFade=null;this.boneColor=new THREE.Color(WHITE_BONE);this.maskPalette=Array.from({length:44},(_,i)=>new THREE.Color().setHSL(.37+((i*.381966)%1)*.4,.58,.5+(i%3)*.07));
+  this.gpuRig=this.renderer.compatibility?null:new GpuRig(44);if(this.gpuRig)this.gpuRig.uniforms.uBoneWhite.value.copy(this.boneColor);this.adaptivePixels=$('adaptive-pixels').checked;this.frameMs=16.7;this.lastPerformance=0;this.pixelRatio=Math.min(Math.max(window.devicePixelRatio,2),3);
   this.ground=new THREE.GridHelper(16,16,0x5a949a,0x345f68);this.ground.material.transparent=true;this.ground.material.opacity=.55;this.scene.add(this.ground);
   const floorGeometry=new THREE.PlaneGeometry(16,16);floorGeometry.rotateX(-Math.PI/2);this.floor=new THREE.Mesh(floorGeometry,new THREE.MeshBasicMaterial({color:0x2c5860,transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide}));this.floor.position.y=-.002;this.scene.add(this.floor);
   this.heightGuide=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x8cc9c6,transparent:true,opacity:.8}));this.heightGuide.geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(18),3));this.scene.add(this.heightGuide);
@@ -166,12 +168,34 @@ export class OrcaStudio{
  }
  setBoneStain(enabled){
   this.boneStained=enabled;
+  const to=Number(enabled);
+  this.stainFade=matchMedia('(prefers-reduced-motion: reduce)').matches?null:{from:this.boneStainMix,to,elapsed:0};
+  if(!this.stainFade)this.boneStainMix=to;
   for(const [key,id] of [['maskColors','mask-toggle'],['teeth','teeth-toggle'],['alveoli','alveoli-toggle'],['concavities','concavity-toggle']]){this[key]=false;$(id)?.setAttribute('aria-pressed','false');}
-  this.syncBoneFinish();this.updateColors();if(this.volume.visible)this.volume.lastState=null;this.dirty=true;
+  this.syncBoneFinish();this.updateStainUniforms();this.updateColors();this.dirty=true;
+ }
+ updateStainUniforms(){
+  const useAnalysis=this.maskColors||this.teeth||this.alveoli||this.concavities;
+  const mix=useAnalysis?1:this.boneStainMix;
+  if(this.gpuRig)this.gpuRig.uniforms.uBoneStainMix.value=mix;
+  this.detailSurface?.setStainMix?.(mix);
+  this.viewport.dataset.boneStainMix=this.boneStainMix.toFixed(3);
+ }
+ tickBoneFinish(dt){
+  const fade=this.stainFade;
+  if(!fade)return;
+  fade.elapsed=Math.min(1,fade.elapsed+dt/1.25);
+  const x=fade.elapsed;
+  this.boneStainMix=THREE.MathUtils.lerp(fade.from,fade.to,x*x*(3-2*x));
+  if(x===1)this.stainFade=null;
+  if(this.gpuRig)this.updateStainUniforms();
+  else this.updateColors();
  }
  updateColors(){
-  if(!this.data)return;const colorState=!this.maskColors&&!this.teeth&&!this.alveoli&&!this.concavities?(this.boneStained?'stained':'white'):[this.boneStained,this.maskColors,this.maskSelected,this.teeth,this.alveoli,this.concavities].join('|');if(this.data.colorState===colorState)return;this.data.colorState=colorState;const colors=this.data.geometry.attributes.color.array,mixed=new THREE.Color(),tooth=new THREE.Color('#f2c65b'),socket=new THREE.Color('#7bc9ba'),recess=new THREE.Color('#8eadd0');
-  for(let i=0;i<this.data.nv;i++){const sem=this.data.semantic[i],id=this.data.joints[i],c=mixed.copy(this.maskColors?this.maskPalette[id]:this.boneColor),w=this.data.dentalEvidence;if(!this.maskColors&&this.boneStained&&this.data.stainColors){const q=this.data.stainColors;c.setRGB(STAIN_LINEAR[q[i*3]],STAIN_LINEAR[q[i*3+1]],STAIN_LINEAR[q[i*3+2]]);}const tw=this.teeth&&w?w[i*3]/255*.52:0,aw=this.alveoli&&w?w[i*3+1]/255*.52:0,cw=this.concavities&&w?w[i*3+2]/255*.52:0;c.lerp(tooth,tw).lerp(socket,aw).lerp(recess,cw);const dim=this.maskColors&&this.maskSelected>=0&&id!==this.maskSelected ? .28 : 1;colors[i*3]=c.r*dim;colors[i*3+1]=c.g*dim;colors[i*3+2]=c.b*dim;}
+  if(!this.data)return;this.updateStainUniforms();
+  const colorMix=this.gpuRig?(this.maskColors||this.teeth||this.alveoli||this.concavities?Number(this.boneStained):1):Math.round(this.boneStainMix*24)/24;
+  const colorState=[colorMix,this.maskColors,this.maskSelected,this.teeth,this.alveoli,this.concavities].join('|');if(this.data.colorState===colorState)return;this.data.colorState=colorState;const colors=this.data.geometry.attributes.color.array,mixed=new THREE.Color(),tooth=new THREE.Color('#f2c65b'),socket=new THREE.Color('#7bc9ba'),recess=new THREE.Color('#8eadd0');
+  for(let i=0;i<this.data.nv;i++){const sem=this.data.semantic[i],id=this.data.joints[i],c=mixed.copy(this.maskColors?this.maskPalette[id]:this.boneColor),w=this.data.dentalEvidence;if(!this.maskColors&&colorMix>0&&this.data.stainColors){const q=this.data.stainColors;c.setRGB(STAIN_LINEAR[q[i*3]],STAIN_LINEAR[q[i*3+1]],STAIN_LINEAR[q[i*3+2]]).lerp(this.boneColor,1-colorMix);}const tw=this.teeth&&w?w[i*3]/255*.52:0,aw=this.alveoli&&w?w[i*3+1]/255*.52:0,cw=this.concavities&&w?w[i*3+2]/255*.52:0;c.lerp(tooth,tw).lerp(socket,aw).lerp(recess,cw);const dim=this.maskColors&&this.maskSelected>=0&&id!==this.maskSelected ? .28 : 1;colors[i*3]=c.r*dim;colors[i*3+1]=c.g*dim;colors[i*3+2]=c.b*dim;}
   this.data.geometry.attributes.color.needsUpdate=true;
  }
  updateVisibility(){
@@ -275,8 +299,13 @@ export class OrcaStudio{
   }
  }
  tick(timestamp){
-  if(!this.solver||!this.data)return;const frameElapsed=this.lastTick?timestamp-this.lastTick:0,dt=Math.min(.1,Math.max(0,frameElapsed/1000));this.lastTick=timestamp;
-  if(this.playing&&!this.rawMode){this.time+=(this.solver.settings.mode==='recorded'?Math.max(0,frameElapsed/1000)*this.playbackRate:dt);this.sampleMeasured();this.solver.step(dt,this.time);this.updatePose();}else if(this.dirty&&!this.rawMode){this.sampleMeasured();this.solver.step(0,this.time,true);this.updatePose();this.dirty=false;}
+  if(!this.solver||!this.data)return;const frameElapsed=this.lastTick?timestamp-this.lastTick:0,dt=Math.min(.1,Math.max(0,frameElapsed/1000));this.lastTick=timestamp;this.tickBoneFinish(dt);
+  if(this.playing&&!this.rawMode){this.time+=(this.solver.settings.mode==='recorded'?Math.max(0,frameElapsed/1000)*this.playbackRate:dt);let rewound=false;
+   if(this.solver.settings.mode==='recorded'&&$('motion-loop').checked&&this.measured.clip){
+    const duration=this.measured.clip.end-this.measured.clip.start;
+    if(duration>0&&this.time>=duration){this.time%=duration;rewound=true;this.chart=[];}
+   }
+   this.sampleMeasured();this.solver.step(rewound?0:dt,this.time,rewound);this.updatePose();}else if(this.dirty&&!this.rawMode){this.sampleMeasured();this.solver.step(0,this.time,true);this.updatePose();this.dirty=false;}
   this.updateHandles();this.experience?.tick(dt);this.acoustics?.tick(timestamp);
   if(this.heightAnchor){const p=this.heightAnchor.clone().project(this.camera),label=$('height-label'),x=(p.x+1)*.5*this.viewport.clientWidth;label.style.left=clamp(x,label.offsetWidth*1.15+8,this.viewport.clientWidth-8)+'px';label.style.top=clamp((1-p.y)*.5*this.viewport.clientHeight,20,this.viewport.clientHeight-100)+'px';}
   if(frameElapsed>0&&frameElapsed<1000)this.frameMs=this.frameMs*.92+frameElapsed*.08;
@@ -305,7 +334,7 @@ export class OrcaStudio{
  syncMeasuredControls(){
   const active=this.solver?.settings.mode==='recorded';
   for(const id of ['wave-amplitude','wave-frequency','wave-length','arc-angle','node-dynamics','joint-stiffness','drag-gain'])$(id).disabled=active;
-  for(const id of ['recording-clip','recording-time','playback-rate','recorded-tail'])$(id).disabled=!active||!this.measured.data;for(const id of ['ml-stabilization','stabilization-strength','stabilization-profile'])$(id).disabled=!active||!this.stabilizer.available;
+  for(const id of ['recording-clip','recording-time','playback-rate','recorded-tail','motion-loop'])$(id).disabled=!active||!this.measured.data;for(const id of ['ml-stabilization','stabilization-strength','stabilization-profile'])$(id).disabled=!active||!this.stabilizer.available;
   if(this.measured.clip)$('recording-time').max=this.measured.clip.end-this.measured.clip.start;
  }
  sampleMeasured(){

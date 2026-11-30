@@ -109,12 +109,12 @@ export class VoxelVolume {
   if(ticket!==this.ticket)return false;this.level={...level,bricks:renderBricks,sourceBrickCount:level.bricks.length};this.lastState=null;return true;
  }
  update(studio,camera){
-  const direction=camera.getWorldDirection(this.direction);if(studio.bodyFrame)direction.applyQuaternion(studio.bodyFrame.quaternion.clone().invert());const state=[studio.poseRevision,studio.boneStained,studio.upright,studio.lift,studio.teeth,studio.alveoli,studio.concavities,studio.maskColors,studio.maskSelected,studio.maskIsolate,studio.skullOnly,studio.anatomySelected].join('|');
+  const direction=camera.getWorldDirection(this.direction);if(studio.bodyFrame)direction.applyQuaternion(studio.bodyFrame.quaternion.clone().invert());const state=[studio.poseRevision,studio.boneStainMix,studio.upright,studio.lift,studio.teeth,studio.alveoli,studio.concavities,studio.maskColors,studio.maskSelected,studio.maskIsolate,studio.skullOnly,studio.anatomySelected].join('|');
   if(state===this.lastState&&direction.distanceToSquared(this.lastDirection)<1e-14)return;
   this.lastState=state;this.lastDirection.copy(direction);
   for(const [id,joint] of this.jointGroups){const t=studio.solver.transforms[id],p=studio.experience?.profile,scale=p?(id<2?p.head:p.trunk):[1,1,1],a=p?p.anchor.map((v,k)=>v*(1-scale[k])):[0,0,0],tr=worldPoint([t.translation[0]+t.c*a[0]-t.s*a[1],t.translation[1]+t.s*a[0]+t.c*a[1],t.translation[2]+a[2]],studio.upright);joint.position.set(tr[0],tr[1]+(studio.bodyFrame?0:studio.lift),tr[2]);joint.quaternion.setFromAxisAngle(this.axis,t.angle-(studio.upright?Math.PI/2:0));joint.scale.fromArray(scale);} 
   for(const mesh of this.meshes){const id=mesh.userData.jointId,joint=this.jointGroups.get(id),u=mesh.material.uniforms;this.inverseRotation.copy(joint.quaternion).invert();
-   u.uRayDirection.value.copy(direction).applyQuaternion(this.inverseRotation).divide(joint.scale).normalize();u.uStain.value=studio.boneStained!==false&&!studio.maskColors?1:0;u.uTeeth.value=studio.teeth?1:0;u.uAlveoli.value=studio.alveoli?1:0;u.uConcavities.value=studio.concavities?1:0;u.uColor.value.copy(studio.maskColors?studio.maskPalette[id]:studio.boneColor);
+   u.uRayDirection.value.copy(direction).applyQuaternion(this.inverseRotation).divide(joint.scale).normalize();u.uStain.value=studio.maskColors?0:studio.boneStainMix;u.uTeeth.value=studio.teeth?1:0;u.uAlveoli.value=studio.alveoli?1:0;u.uConcavities.value=studio.concavities?1:0;u.uColor.value.copy(studio.maskColors?studio.maskPalette[id]:studio.boneColor);
    mesh.visible=(studio.anatomySelected==null||studio.anatomySelected<0||studio.manifest.nodes[id].regionId===studio.anatomySelected)&&(!studio.skullOnly||id===0||id===1)&&(!studio.maskIsolate||studio.maskSelected<0||id===studio.maskSelected);
    if(studio.maskColors&&studio.maskSelected>=0&&id!==studio.maskSelected)u.uColor.value.multiplyScalar(.28);
   }
