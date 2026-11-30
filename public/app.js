@@ -5,6 +5,9 @@ import { OrcaStudio } from './studio.js';
 import {Entrance} from './entrance.js';
 import {TopologyLight} from './topology-light.js';
 import {DevicePerformance} from './device-performance.js';
+import {GyroscopeCamera} from './gyroscope-camera.js';
+import {OrcaSoundWaves} from './orca-sound-waves.js';
+import {ViewerCapture} from './viewer-capture.js';
 
 const $ = (id) => document.getElementById(id);
 const entrance=new Entrance();
@@ -29,12 +32,64 @@ strings.en.topologyLights='Topology lights';
 strings.zh.topologyLights='拓扑星光';
 strings.en.topologyOpacity='Spine overlay opacity';
 strings.zh.topologyOpacity='脊柱框架不透明度';
+Object.assign(strings.en,{cameraMode:'Camera tracking',cameraFollow:'Track skeleton center',cameraGyro:'Gyroscope and center tracking',cameraManual:'Manual camera',observerDistance:'Observer distance',gyroEnable:'Enable gyroscope',gyroWaiting:'Move your device slightly to calibrate the gyroscope.',gyroReady:'Gyroscope active. Dragging temporarily pauses sensor control.',gyroDenied:'Gyroscope permission was denied. Center tracking is selected.',gyroUnavailable:'Gyroscope data is unavailable. Center tracking is selected.'});
+Object.assign(strings.zh,{cameraMode:'相机追踪',cameraFollow:'追踪虎鲸骨架中心',cameraGyro:'陀螺仪与中心追踪',cameraManual:'手动相机',observerDistance:'观察者距离',gyroEnable:'启用陀螺仪',gyroWaiting:'轻微转动设备以校准陀螺仪。',gyroReady:'陀螺仪已启用。拖动时会暂时暂停感应控制。',gyroDenied:'未获得陀螺仪权限，已切回中心追踪。',gyroUnavailable:'未收到可用的陀螺仪数据，已切回中心追踪。'});
 const t = (key) => strings[lang][key] ?? strings.en[key] ?? key;
-let meta, renderer, camera, controls, scene, mesh, studio, studioReady, topology;
+let meta, renderer, camera, controls, scene, mesh, studio, studioReady, topology, soundWaves, viewerCapture;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const topologyOpacity=$('topology-opacity');
+const cameraMode=$('motion-camera-mode');
+const gyroEnable=$('gyro-enable');
+const distanceInput=$('observer-distance');
+const defaultRadius=20;
+const followOffset=new THREE.Vector3();
+const observerOffset=new THREE.Vector3();
+const acousticOrigin=new THREE.Vector3();
+const acousticHeading=new THREE.Vector3();
+const acousticSpine=new THREE.Vector3();
+let observerMetres=null;
 let topologyEnabled=true, orbitEnabled=!reducedMotion.matches, inView=true;
 let orbitSpeed=0, orbitHoldUntil=0, interacting=false;
+
+function gyroStatus(key){
+  const status=$('gyro-status');
+  status.hidden=!key;
+  if(key)status.dataset.i18n=key;
+  else delete status.dataset.i18n;
+  status.textContent=key?t(key):'';
+}
+const gyroscope=new GyroscopeCamera(gyroStatus,key=>{
+  cameraMode.value='center';
+  gyroEnable.hidden=true;
+  gyroStatus(key);
+});
+cameraMode.addEventListener('change',()=>{
+  gyroscope.disable();
+  gyroStatus('');
+  const selected=cameraMode.value==='gyro';
+  gyroEnable.hidden=!(selected&&typeof window.DeviceOrientationEvent?.requestPermission==='function');
+  if(selected&&gyroEnable.hidden)void gyroscope.enable();
+});
+gyroEnable.addEventListener('click',()=>{
+  gyroEnable.hidden=true;
+  void gyroscope.enable();
+});
+
+function displayScale(){return studio?.metresPerUnit||.545;}
+function showObserverDistance(metres){
+  distanceInput.value=metres.toFixed(1);
+  $('observer-distance-value').value=metres.toFixed(1)+' m';
+}
+distanceInput.addEventListener('input',()=>{
+  observerMetres=Number(distanceInput.value);
+  showObserverDistance(observerMetres);
+  if(!camera||!controls)return;
+  observerOffset.copy(camera.position).sub(controls.target);
+  const previous=observerOffset.length(),distance=observerMetres/displayScale();
+  camera.position.copy(controls.target).add(observerOffset.setLength(distance));
+  camera.zoom=THREE.MathUtils.clamp(camera.zoom*previous/distance,controls.minZoom,controls.maxZoom);
+  camera.updateProjectionMatrix();
+});
 
 function setAutoOrbit(enabled){
   orbitEnabled=enabled;
@@ -44,6 +99,7 @@ function bindOrbitInput(){
   interacting=false;
   controls.addEventListener('start',()=>{
     interacting=true;
+    gyroscope.recenter();
     document.querySelectorAll('[data-view]').forEach(b=>b.classList.remove('active'));
   });
   controls.addEventListener('end',()=>{
@@ -53,13 +109,33 @@ function bindOrbitInput(){
 }
 function adaptiveOrbit(now,dt){
   const allow=rendered&&orbitEnabled&&inView&&!interacting&&now>=orbitHoldUntil&&
-    !studio?.playing&&!studio?.editing&&!document.body.classList.contains('entrance-active');
+    !studio?.playing&&!studio?.editing&&cameraMode.value!=='gyro'&&!document.body.classList.contains('entrance-active');
   const width=$('canvas-mount').clientWidth;
   const fps=1000/(studio?.frameMs||16.7);
   const pace=(width<600?.54:.86)*Math.min(1,Math.max(.48,fps/55))/Math.sqrt(Math.max(1,camera.zoom));
   orbitSpeed=allow?orbitSpeed+(pace-orbitSpeed)*(1-Math.exp(-3.4*dt)):0;
   controls.autoRotate=allow;
   controls.autoRotateSpeed=orbitSpeed;
+}
+function updateMovingCamera(now,dt){
+  const viewport=$('viewport');
+  const available=inView&&!interacting&&now>=orbitHoldUntil&&!studio?.editing
+    &&!document.body.classList.contains('entrance-active');
+  const tracking=Boolean(available&&cameraMode.value!=='manual'&&studio?.playing
+    &&studio.localBounds&&!studio.rawMode);
+  if(viewport.dataset.cameraTracking!==String(tracking))viewport.dataset.cameraTracking=String(tracking);
+  if(tracking){
+    if(currentView==='head')studio.getBounds(currentView).getCenter(followOffset);
+    else{
+      const {min,max}=studio.localBounds;
+      followOffset.set((min[0]+max[0])/2,(min[1]+max[1])/2+studio.lift,(min[2]+max[2])/2);
+    }
+    // Shift the camera and pivot together to preserve the selected view and zoom.
+    followOffset.sub(controls.target).multiplyScalar(-Math.expm1(-4.8*dt));
+    controls.target.add(followOffset);
+    camera.position.add(followOffset);
+  }
+  if(available&&cameraMode.value==='gyro')gyroscope.update(camera,controls.target,dt);
 }
 reducedMotion.addEventListener('change',event=>setAutoOrbit(!event.matches));
 setAutoOrbit(orbitEnabled);
@@ -79,7 +155,7 @@ function applyLanguage(){
   $('language').setAttribute('aria-label',lang==='en'?'Switch to Chinese':'切换至英文');
   if(meta) $('original-count').textContent=`${number(meta.originalTriangles)} ${t('triangles')}`;
   if(rendered) updateStatus();
-  studio?.setLanguage(lang);entrance.setLanguage(lang);
+  studio?.setLanguage(lang);entrance.setLanguage(lang);viewerCapture?.setLanguage(lang);
   $('topology-toggle').title=lang==='zh'?'姿态绑定节点与沿脊柱插值的显示节点':'Posed rig anchors with interpolated display nodes along the spine';
   const exit=$('exit-fullscreen');if(exit)exit.textContent=t('exitFullscreen');
 }
@@ -148,7 +224,8 @@ function fitView(view='side'){
   const nextUp=vectors?.up||new THREE.Vector3(0,1,0),upChanged=!camera.up.equals(nextUp);camera.up.copy(nextUp);
   if(upChanged){controls.dispose();controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.08;controls.minZoom=.3;controls.maxZoom=18;controls.screenSpacePanning=true;bindOrbitInput();if(studio)studio.controls=controls;}
   controls.minPolarAngle=.02;controls.maxPolarAngle=Math.PI-.02;
-  camera.position.copy(target).addScaledVector(dir,20);camera.lookAt(target);controls.target.copy(target);
+  const radius=observerMetres===null?defaultRadius:observerMetres/displayScale();
+  camera.position.copy(target).addScaledVector(dir,radius);camera.lookAt(target);controls.target.copy(target);
   const right=new THREE.Vector3().crossVectors(camera.up,dir).normalize();
   const up=new THREE.Vector3().crossVectors(dir,right).normalize();
   let halfW=0,halfH=0;
@@ -156,9 +233,22 @@ function fitView(view='side'){
   const w=$('viewport').clientWidth,h=$('viewport').clientHeight,aspect=w/h;
   frameHeight=2*Math.max(halfH,halfW/aspect)*1.24;
   if(w<600&&view!=='head')frameHeight*=1.04;
-  camera.zoom=1;setFrustum(w,h);controls.update();
+  camera.zoom=THREE.MathUtils.clamp(defaultRadius/radius,controls.minZoom,controls.maxZoom);
+  setFrustum(w,h);controls.update();
+  showObserverDistance(radius*displayScale());
+  gyroscope.recenter();
 }
 function setFrustum(w,h){const aspect=w/h;camera.left=-frameHeight*aspect/2;camera.right=frameHeight*aspect/2;camera.top=frameHeight/2;camera.bottom=-frameHeight/2;camera.updateProjectionMatrix();}
+function capturePlayingOrcaAudio(){
+  const trackSource=studio?.acoustics;
+  if(!trackSource?.analyser||trackSource.audio.paused||trackSource.audio.ended||
+      trackSource.audio.muted||trackSource.audio.volume===0||trackSource.context.state!=='running')return;
+  try{
+    const analyser=trackSource.analyser,destination=trackSource.context.createMediaStreamDestination();
+    analyser.connect(destination);
+    return {tracks:destination.stream.getAudioTracks(),disconnect:()=>analyser.disconnect(destination)};
+  }catch{return;}
+}
 function initScene(){
   const mount=$('canvas-mount');
   const canvas=document.createElement('canvas');
@@ -170,10 +260,15 @@ function initScene(){
   renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();deviceCheck.finish('interrupted_context_loss');$('viewer-error').hidden=false;showToast(t('webglLost'));});
   mount.replaceChildren(renderer.domElement);
   topology=new TopologyLight(mount);
+  viewerCapture=new ViewerCapture({
+    viewport:$('viewport'),toolbar:document.querySelector('.viewer-toolbar'),
+    rendererCanvas:renderer.domElement,overlayCanvas:topology.canvas,playingAudio:capturePlayingOrcaAudio,
+  });
   if(typeof IntersectionObserver==='function'){
     new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;}).observe(mount);
   }
   scene=new THREE.Scene();
+  if(!renderer.compatibility)soundWaves=new OrcaSoundWaves(scene);
   scene.add(new THREE.HemisphereLight(0xe8f3f1,0x18313b,2.2));
   const key=new THREE.DirectionalLight(0xffeed4,3.2);key.position.set(-3,6,8);scene.add(key);
   const rim=new THREE.DirectionalLight(0x9dd7e0,2.5);rim.position.set(4,3,-6);scene.add(rim);
@@ -190,15 +285,35 @@ function initScene(){
     previousFrame=timestamp;
     studio?.tick(timestamp);
     adaptiveOrbit(timestamp,elapsed);
+    updateMovingCamera(timestamp,elapsed);
     controls.dampingFactor=1-Math.pow(.92,elapsed*60);
     controls.update(elapsed);
-    studio?.beforeRender(inView);
+    const drawViewport=inView||viewerCapture.needsFrame;
+    studio?.beforeRender(drawViewport);
+    updateSoundWaves(timestamp,drawViewport);
     const deviceMark=deviceCheck.before(timestamp);
     renderer.render(scene,camera);
     deviceCheck.after(deviceMark);
-    if(inView)topology.draw(studio,camera,timestamp,topologyEnabled,reducedMotion.matches,Number(topologyOpacity.value));
+    if(drawViewport)topology.draw(studio,camera,timestamp,topologyEnabled,reducedMotion.matches,Number(topologyOpacity.value));
+    viewerCapture.afterRender(timestamp,rendered);
   }
   render();
+}
+function updateSoundWaves(now,drawViewport){
+  if(!soundWaves)return;
+  const audibleSpectrum=studio?.acoustics?.audibleSpectrum;
+  const positions=studio?.nodePoints?.attributes.position.array;
+  const visible=Boolean(drawViewport&&audibleSpectrum?.playing&&positions&&!studio.rawMode);
+  if(visible){
+    studio.bodyFrame.updateWorldMatrix(true,false);
+    const frame=studio.bodyFrame.matrixWorld;
+    acousticOrigin.fromArray(positions,3).applyMatrix4(frame);
+    acousticHeading.fromArray(positions,0).applyMatrix4(frame);
+    acousticSpine.fromArray(positions,studio.manifest.axialNodeIds[0]*3).applyMatrix4(frame);
+    acousticHeading.sub(acousticSpine).normalize();
+    acousticOrigin.addScaledVector(acousticHeading,.24);
+  }
+  soundWaves.update({position:acousticOrigin,direction:acousticHeading,audibleSpectrum,now,visible,reducedMotion:reducedMotion.matches});
 }
 async function init(){
   try{
@@ -264,5 +379,5 @@ $('download-stl').addEventListener('click',async()=>{
   finally{button.disabled=false;progress.hidden=true;}
 });
 
-window.liveOrca={getState:()=>({ready:rendered,renderer:renderer?.compatibility?'canvas2d':'webgl2',triangles:studio?.status().triangles||0,mode:studio?.mode,quality:studio?.quality,playing:studio?.playing,skullOnly:studio?.skullOnly,upright:studio?.upright,voxelCells:studio?.manifest?.voxel?.gridCells,activeVoxelCells:studio?.volume?.visible?studio.volume.level?.gridCells:null,clearanceMetres:studio?.clearance,fps:studio?Math.round(1000/studio.frameMs):null,time:studio?.time,originalBytes:meta?.originalBytes,checksum:meta?.sha256})};
+window.liveOrca={getState:()=>({ready:rendered,renderer:renderer?.compatibility?'canvas2d':'webgl2',triangles:studio?.status().triangles||0,mode:studio?.mode,quality:studio?.quality,playing:studio?.playing,cameraMode:cameraMode.value,cameraTracking:$('viewport').dataset.cameraTracking==='true',cameraTarget:controls?.target.toArray(),observerDistanceMetres:camera&&controls?camera.position.distanceTo(controls.target)*displayScale():null,cameraPosition:camera?.position.toArray(),skullOnly:studio?.skullOnly,upright:studio?.upright,voxelCells:studio?.manifest?.voxel?.gridCells,activeVoxelCells:studio?.volume?.visible?studio.volume.level?.gridCells:null,clearanceMetres:studio?.clearance,fps:studio?Math.round(1000/studio.frameMs):null,time:studio?.time,originalBytes:meta?.originalBytes,checksum:meta?.sha256})};
 init();
