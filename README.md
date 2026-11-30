@@ -1,6 +1,6 @@
 # Live Orca
 
-Interactive skeletal anatomy and measured-motion exhibit. The browser source is in `public/`. Vercel serves it directly as a static site.
+Interactive skeletal anatomy and measured-motion exhibit. The browser source is in `public/`. Run `node build.mjs` to prepare the static `dist/` directory served by Vercel.
 
 The model is specimen MSNUP C-301 from the Natural History Museum, University of Pisa. Scanning by Gaia Caneve and Marco Merella, editing by Marco Merella, and STL publication by SimoneFarina77. Specimen, motion-data, and audio credits are recorded in the exhibit and its data manifests.
 
