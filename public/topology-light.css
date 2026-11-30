@@ -32,8 +32,9 @@
 @media (max-width: 760px) {
   .viewer-toolbar .display-buttons {
     grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr));
-    gap: .25rem;
+    gap: .125rem;
   }
+  .viewer-toolbar .display-buttons button { padding-inline: 0; }
   .viewer-toolbar .display-buttons button,
   .viewer-toolbar .display-buttons button span { font-size: .75rem; }
   .topology-opacity { grid-column: 1; grid-row: 3; width: 100%; }
