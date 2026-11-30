@@ -9,6 +9,10 @@
       "dest": "/index.html"
     },
     {
+      "src": "/(surface-detail|acoustics|transformation)",
+      "dest": "/$1.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
