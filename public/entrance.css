@@ -12,8 +12,6 @@ body.entrance-active{overflow:hidden}
 .entrance-line{display:block;animation:entrance-appear 1.7s .6s both}.entrance-line:nth-child(2){animation-delay:1.05s}
 .entrance-promise{font:italic 400 clamp(1.25rem,2.3vw,2rem)/1.5 var(--text);letter-spacing:-.03em;color:#bed5d7;margin:1.1rem 0 0;animation:entrance-appear 1.6s 1.5s both}
 .entrance-canvas{position:absolute;inset:32% 0 12%;width:100%;height:56%;z-index:1;pointer-events:none;mask-image:linear-gradient(transparent,#000 12%,#000 87%,transparent)}
-.entrance-canvas-white{opacity:0;transition:opacity var(--bone-fade-duration,1050ms) ease-in-out}
-.entrance-white .entrance-canvas-white{opacity:1}
 .entrance-foot{position:absolute;z-index:3;bottom:clamp(1.3rem,4vh,3rem);left:clamp(1.3rem,5vw,6rem);right:clamp(1.3rem,5vw,6rem);animation:entrance-appear 1.8s 1.9s both}
 .entrance-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem}
 .entrance-actions button{font:500 1.125rem/1.4 var(--text);min-height:48px;border:1px solid #5f858a;border-radius:999px;padding:.8rem 1.3rem;background:#14333d;color:#e1eeea;cursor:pointer;transition:background .25s,border-color .25s}

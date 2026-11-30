@@ -1,29 +1,40 @@
-import {Vector3} from 'three';
+import {CatmullRomCurve3, Vector3} from 'three';
 
-const frequency = .47;
 const tau = 2 * Math.PI;
-const colours = {edge: '94, 216, 209', head: '208, 253, 245', tail: '255, 219, 143'};
-const rgba = (colour, opacity) => `rgba(${colour}, ${opacity})`;
-const pulse = (ctx, x, y, radius, colour, opacity) => {
-  const gradient = ctx.createRadialGradient(x,y,0,x,y,radius);
-  gradient.addColorStop(0, rgba(colour,opacity));
-  gradient.addColorStop(.28, rgba(colour,opacity*.54));
-  gradient.addColorStop(1, rgba(colour,0));
+const samplesPerSegment = 3;
+
+function makeLightSprite(stops) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 48;
+  const ctx = canvas.getContext('2d');
+  const gradient = ctx.createRadialGradient(24, 24, 0, 24, 24, 24);
+  for (const [offset, colour] of stops) gradient.addColorStop(offset, colour);
   ctx.fillStyle = gradient;
-  ctx.fillRect(x-radius,y-radius,2*radius,2*radius);
-};
+  ctx.fillRect(0, 0, 48, 48);
+  return canvas;
+}
+
+function makeProjection() {
+  return {x: 0, y: 0, inDepth: false, inView: false};
+}
 
 export class TopologyLight {
   constructor(mount) {
     this.mount = mount;
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'topology-light-layer';
-    this.canvas.setAttribute('aria-hidden','true');
+    this.canvas.setAttribute('aria-hidden', 'true');
     this.canvas.hidden = true;
     this.context = this.canvas.getContext('2d');
     this.vector = new Vector3();
-    this.projections = new Map();
-    this.edges = [];
+    if (this.context) {
+      this.mint = makeLightSprite([
+        [0, '#edfff9'], [.19, '#bcfff1'], [.38, '#6ff0dc85'], [.68, '#48d9ce35'], [1, '#48d9ce00'],
+      ]);
+      this.amber = makeLightSprite([
+        [0, '#fff9df'], [.19, '#ffe5a5'], [.42, '#ffd17790'], [.69, '#ffc77835'], [1, '#ffc77800'],
+      ]);
+    }
     mount.append(this.canvas);
     new ResizeObserver(() => this.resize()).observe(mount);
     this.resize();
@@ -33,90 +44,174 @@ export class TopologyLight {
     this.width = this.mount.clientWidth;
     this.height = this.mount.clientHeight;
     this.ratio = Math.min(devicePixelRatio || 1, 1.75);
-    this.canvas.width = Math.round(this.width*this.ratio);
-    this.canvas.height = Math.round(this.height*this.ratio);
+    this.canvas.width = Math.round(this.width * this.ratio);
+    this.canvas.height = Math.round(this.height * this.ratio);
   }
 
-  draw(studio, camera, time, enabled, reduced) {
+  setManifest(manifest) {
+    this.manifest = manifest;
+    const guides = new Map(manifest.nodes.map(node => [node.id, {
+      ...makeProjection(), node, pose: new Vector3(), allowed: true,
+    }]));
+    this.guides = [...guides.values()];
+    const axialGuides = manifest.axialNodeIds.map(id => guides.get(id));
+    const neck = guides.get(axialGuides[0]?.node.parent);
+    if (neck) axialGuides.unshift(neck);
+    this.spineCurve = new CatmullRomCurve3(axialGuides.map(guide => guide.pose), false, 'centripetal');
+    const axialEdges = new Map(axialGuides.slice(1).map((to, index) => [to, index]));
+    this.spine = [];
+    this.branches = [];
+    for (const to of this.guides) {
+      const from = guides.get(to.node.parent);
+      if (!from) continue;
+      const index = axialEdges.get(to);
+      if (index === undefined || axialGuides[index] !== from) {
+        this.branches.push({from, to});
+        continue;
+      }
+      const samples = Array.from({length: samplesPerSegment}, (_, sample) => ({
+        ...makeProjection(),
+        t: (index + (sample + 1) / (samplesPerSegment + 1)) / (axialGuides.length - 1),
+      }));
+      this.spine.push({from, to, samples, points: [from, ...samples, to]});
+    }
+  }
+
+  project(pose, point, bodyMatrix, camera) {
+    const projected = this.vector.copy(pose).applyMatrix4(bodyMatrix).project(camera);
+    point.x = (projected.x + 1) * this.width / 2;
+    point.y = (1 - projected.y) * this.height / 2;
+    point.inDepth = Math.abs(projected.z) <= 1;
+    point.inView = point.inDepth && point.x >= -24 && point.x <= this.width + 24 &&
+      point.y >= -24 && point.y <= this.height + 24;
+  }
+
+  stamp(sprite, x, y, radius, opacity) {
+    this.context.globalAlpha = opacity;
+    this.context.drawImage(sprite, x - radius, y - radius, radius * 2, radius * 2);
+  }
+
+  draw(studio, camera, time, enabled, reduced, opacity = .5) {
     const ctx = this.context;
-    const visible = Boolean(ctx && this.height && studio?.nodePoints && !studio.rawMode && enabled);
+    const visible = Boolean(ctx && this.width && this.height && studio?.nodePoints && !studio.rawMode && enabled);
     if (this.canvas.hidden === visible) this.canvas.hidden = !visible;
     if (!visible) return;
-    const nodes = studio.manifest.nodes;
-    if (nodes !== this.nodes) {
-      this.nodes = nodes;
-      this.edges = nodes.filter(node => node.parent !== null).map(node => [node.parent,node.id]);
-      this.projections = new Map(nodes.map(node => [node.id,{x:0,y:0,inView:false}]));
+    const alpha = Number.isFinite(opacity) ? Math.min(1, Math.max(0, opacity)) : .5;
+    if (this.opacity !== alpha) {
+      this.canvas.style.opacity = String(alpha);
+      this.opacity = alpha;
     }
+    if (!alpha) return;
+    if (studio.manifest !== this.manifest) this.setManifest(studio.manifest);
+
     const allowed = studio.visibleJointIds();
     const positions = studio.nodePoints.attributes.position.array;
-    const w = this.width, h = this.height;
+    const bodyMatrix = studio.bodyFrame.matrixWorld;
     let visibleNodes = 0;
-    for (const [index,node] of nodes.entries()) {
-      const point = this.vector.fromArray(positions,index*3).applyMatrix4(studio.bodyFrame.matrixWorld).project(camera);
-      const screen = this.projections.get(node.id);
-      screen.x = (point.x+1)*w/2;
-      screen.y = (1-point.y)*h/2;
-      screen.inView = (!allowed || allowed.has(node.id)) && Math.abs(point.z)<=1 &&
-        screen.x>=-24 && screen.x<=w+24 && screen.y>=-24 && screen.y<=h+24;
-      if (screen.inView) visibleNodes++;
+    for (const [index, guide] of this.guides.entries()) {
+      guide.pose.fromArray(positions, index * 3);
+      guide.allowed = !allowed || allowed.has(guide.node.id);
+      this.project(guide.pose, guide, bodyMatrix, camera);
+      guide.inView &&= guide.allowed;
+      if (guide.inView) visibleNodes++;
     }
 
-    ctx.setTransform(this.ratio,0,0,this.ratio,0,0);
-    ctx.clearRect(0,0,w,h);
-    const seconds = reduced ? 1.1 : time/1000;
-    const scale = w<580 ? .72 : 1;
-    const resonance = (Math.sin(tau*seconds*.64)+1)/2;
+    ctx.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
+    ctx.clearRect(0, 0, this.width, this.height);
+    const seconds = reduced ? 1.1 : time / 1000;
+    const scale = this.width < 580 ? .76 : 1;
+    ctx.globalAlpha = 1;
+    ctx.lineCap = ctx.lineJoin = 'round';
+
     let visibleEdges = 0;
-    ctx.lineCap = 'round';
-    for (const [from,to] of this.edges) {
-      const a = this.projections.get(from), b = this.projections.get(to);
-      if (!a.inView || !b.inView) continue;
+    ctx.beginPath();
+    for (const {from, to, samples, points} of this.spine) {
+      if (!from.allowed || !to.allowed) continue;
+      for (const point of samples) {
+        this.spineCurve.getPoint(point.t, this.vector);
+        this.project(this.vector, point, bodyMatrix, camera);
+      }
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1], b = points[i];
+        if (!a.inDepth || !b.inDepth) continue;
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+      }
+      if (from.inView && to.inView) visibleEdges++;
+    }
+    ctx.lineWidth = 6 * scale;
+    ctx.strokeStyle = '#55e5d642';
+    ctx.stroke();
+    ctx.lineWidth = 3.3 * scale;
+    ctx.strokeStyle = '#0b454fe8';
+    ctx.stroke();
+    ctx.lineWidth = 1.35 * scale;
+    ctx.strokeStyle = '#89f7e7df';
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (const {from, to} of this.branches) {
+      if (!from.inView || !to.inView) continue;
+      ctx.moveTo(from.x, from.y);
+      ctx.lineTo(to.x, to.y);
       visibleEdges++;
-      const dx = b.x-a.x, dy = b.y-a.y;
-      const phase = (seconds*frequency+to*.052)%2;
-      const f = 1-Math.abs(1-phase);
-      const opacity = .55+.27*Math.sin(tau*(seconds*.57-to*.036))+.16*resonance;
-      ctx.beginPath();
-      ctx.moveTo(a.x,a.y);
-      ctx.lineTo(b.x,b.y);
-      ctx.lineWidth = 3.6*scale;
-      ctx.strokeStyle = 'rgba(6, 32, 45, .78)';
-      ctx.stroke();
-      ctx.lineWidth = (1.15+.45*resonance)*scale;
-      ctx.strokeStyle = rgba(colours.edge,.54+.29*opacity);
-      ctx.stroke();
-      if (dx*dx+dy*dy>16) {
-        pulse(ctx,a.x+dx*f,a.y+dy*f,5.4*scale,colours.head,opacity);
-        pulse(ctx,b.x-dx*f,b.y-dy*f,4.4*scale,colours.tail,opacity*.79);
+    }
+    ctx.lineWidth = 3 * scale;
+    ctx.strokeStyle = '#0b454fd9';
+    ctx.stroke();
+    ctx.lineWidth = 1.1 * scale;
+    ctx.strokeStyle = '#8de6d3ca';
+    ctx.stroke();
+
+    let visibleSpineLights = 0;
+    for (const {from, to, samples} of this.spine) {
+      if (!from.allowed || !to.allowed) continue;
+      for (const point of samples) {
+        if (!point.inView) continue;
+        visibleSpineLights++;
+        const wave = (.5 + .5 * Math.cos(tau * (point.t * 2.7 - seconds * .66))) ** 14;
+        const warm = (.5 + .5 * Math.cos(tau * (point.t * 1.4 + seconds * .49))) ** 20;
+        const glint = Math.max(wave, warm);
+        this.stamp(warm > wave ? this.amber : this.mint, point.x, point.y,
+          (3.1 + 3.5 * glint) * scale, .53 + .47 * glint);
       }
     }
+    for (const {from, to} of this.branches) {
+      if (!from.inView || !to.inView) continue;
+      const phase = .5 - .5 * Math.cos(tau * (seconds * .47 + to.node.id * .052));
+      this.stamp(this.mint, from.x + (to.x - from.x) * phase, from.y + (to.y - from.y) * phase, 5.5 * scale, .76);
+    }
+    for (const guide of this.guides) {
+      if (!guide.inView) continue;
+      const {x, y, node: {id}} = guide;
+      const shimmer = .5 + .5 * Math.cos(tau * (seconds * .69 - id * .09));
+      this.stamp(this.mint, x, y, (6 + 2.5 * shimmer) * scale, .68 + .32 * shimmer);
 
-    for (const [id,point] of this.projections) {
-      if (!point.inView) continue;
-      const {x,y}=point;
-      const bloom = (1+Math.sin(tau*(seconds*.7+id*.086)))/2;
-      const radius = (4.5+bloom*2)*scale;
-      pulse(ctx,x,y,radius,colours.edge,.30+bloom*.17);
+      ctx.globalAlpha = 1;
       ctx.beginPath();
-      ctx.arc(x,y,2.25*scale,0,tau);
-      ctx.fillStyle = 'rgba(10, 46, 58, .9)';
+      ctx.arc(x, y, 2.35 * scale, 0, tau);
+      ctx.fillStyle = '#0e535c';
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(x,y,(.95+.55*bloom)*scale,0,tau);
-      ctx.fillStyle = rgba(colours.head,.78+.2*bloom);
+      ctx.arc(x, y, (1.2 + .4 * shimmer) * scale, 0, tau);
+      ctx.fillStyle = '#e4fff4';
       ctx.fill();
-      if (id%4===0) {
+      if (id % 4 === 0) {
+        const arm = (3.8 + 2.5 * shimmer) * scale;
         ctx.beginPath();
-        const arm=(3.2+2*bloom)*scale;
-        ctx.moveTo(x-arm,y);ctx.lineTo(x+arm,y);
-        ctx.moveTo(x,y-arm);ctx.lineTo(x,y+arm);
-        ctx.lineWidth=.7;
-        ctx.strokeStyle=rgba(colours.head,.32+bloom*.45);
+        ctx.moveTo(x - arm, y);
+        ctx.lineTo(x + arm, y);
+        ctx.moveTo(x, y - arm);
+        ctx.lineTo(x, y + arm);
+        ctx.lineWidth = .75 * scale;
+        ctx.strokeStyle = '#dcffefbb';
         ctx.stroke();
       }
     }
-    if (this.canvas.dataset.visibleNodes !== String(visibleNodes)) this.canvas.dataset.visibleNodes = String(visibleNodes);
-    if (this.canvas.dataset.visibleEdges !== String(visibleEdges)) this.canvas.dataset.visibleEdges = String(visibleEdges);
+    const counts = {visibleNodes, visibleEdges, visibleSpineLights};
+    for (const [key, count] of Object.entries(counts)) {
+      const value = String(count);
+      if (this.canvas.dataset[key] !== value) this.canvas.dataset[key] = value;
+    }
   }
 }

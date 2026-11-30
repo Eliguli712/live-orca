@@ -1,100 +1,35 @@
-const copy={
+const words={
  en:{
-  preparing:'Bringing the skeleton into view',
-  ready:'Original detail is ready',
-  preview:'The interactive preview is ready',
-  revealing:'The stained skeleton fades to white. Opening the gallery…',
-  failed:'The preview is ready. Original detail remains available to download.',
-  fatal:'The viewer could not start. The exhibit and downloads remain available.',
-  enter:'Explore the Skeleton'
+  loading:'Bringing the skeleton into view', ready:'The interactive preview is ready',
+  reveal:'Tracing the edges of the skeleton…', failed:'The 3D viewer could not start. The exhibit and downloads remain available.',
+  enter:'Explore the Skeleton', progress:'Preparing the specimen'
  },
  zh:{
-  preparing:'骨架正在浮现',
-  ready:'原始精度已准备完成',
-  preview:'交互预览已准备完成',
-  revealing:'骨架正由染色淡为白色，即将进入展厅…',
-  failed:'预览已准备完成，仍可下载完整原始数据。',
-  fatal:'此设备暂未启动视图，仍可浏览展陈与下载数据。',
-  enter:'探索骨架'
+  loading:'骨架正在浮现', ready:'交互预览已准备完成',
+  reveal:'正在照亮骨架轮廓…', failed:'此设备暂未启动视图，仍可浏览展陈与下载数据。',
+  enter:'探索骨架', progress:'标本加载进度'
  }
 };
-
 const $=id=>document.getElementById(id);
-const stainHold=550;
-const fadeDuration=1050;
-const whiteHold=180;
-const leaveDuration=720;
+const REVEAL_MS=1250;
+const LEAVE_MS=720;
 
-function drawSkeleton(layers,data,width,height,ratio){
- const positions=data.rest;
- const colors=data.stainColors;
- const normals=data.finishedNormals||data.normals;
- const indices=data.geometry?.index?.array;
- const projected=new Float32Array(positions.length);
- let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
- for(let i=0;i<positions.length;i+=3){
-  const x=positions[i],y=positions[i+1],z=positions[i+2];
-  const depth=-x*.17+z*.985;
-  const horizontal=x*.985+z*.17;
-  const vertical=y*.96-depth*.28;
-  projected[i]=horizontal;
-  projected[i+1]=vertical;
-  projected[i+2]=depth;
-  minX=Math.min(minX,horizontal);maxX=Math.max(maxX,horizontal);
-  minY=Math.min(minY,vertical);maxY=Math.max(maxY,vertical);
+// Rasterize all visible triangle boundaries once per layout. The alpha border
+// picks up the outside silhouette as well as holes in the skull and rib cage.
+function traceOutline(mask,outline,width,height){
+ const pixels=mask.getImageData(0,0,width,height).data;
+ const contour=outline.createImageData(width,height);
+ for(let y=1;y<height-1;y++)for(let x=1;x<width-1;x++){
+  const i=(y*width+x)*4,alpha=pixels[i+3];
+  if(!alpha)continue;
+  const adjacent=Math.min(pixels[i-1],pixels[i+7],pixels[i-4*width+3],pixels[i+4*width+3]);
+  if(adjacent>=alpha)continue;
+  contour.data[i]=186;
+  contour.data[i+1]=255;
+  contour.data[i+2]=235;
+  contour.data[i+3]=alpha-adjacent;
  }
-
- const scale=Math.min(width*.86/(maxX-minX),height*.70/(maxY-minY));
- if(!Number.isFinite(scale)||scale<=0)return;
- const centerX=(minX+maxX)*.5,centerY=(minY+maxY)*.5;
- for(let i=0;i<projected.length;i+=3){
-  projected[i]=width*.5+(projected[i]-centerX)*scale;
-  projected[i+1]=height*.54-(projected[i+1]-centerY)*scale;
- }
-
- const faceCount=Math.floor((indices?.length??positions.length/3)/3);
- const depths=new Float32Array(faceCount);
- const order=Array.from({length:faceCount},(_,i)=>i);
- const vertex=i=>(indices?indices[i]:i)*3;
- for(let i=0;i<faceCount;i++){
-  const start=i*3;
-  depths[i]=projected[vertex(start)+2]+projected[vertex(start+1)+2]+projected[vertex(start+2)+2];
- }
- order.sort((a,b)=>depths[a]-depths[b]);
-
- for(const layer of layers){
-  layer.setTransform(ratio,0,0,ratio,0,0);
-  layer.clearRect(0,0,width,height);
-  layer.lineJoin='round';
-  layer.lineWidth=.35;
- }
- for(const face of order){
-  const a=vertex(face*3),b=vertex(face*3+1),c=vertex(face*3+2);
-  let light=.85;
-  if(normals?.length===positions.length){
-   const nx=(normals[a]+normals[b]+normals[c])/3;
-   const ny=(normals[a+1]+normals[b+1]+normals[c+1])/3;
-   const nz=(normals[a+2]+normals[b+2]+normals[c+2])/3;
-   light=.58+.38*Math.max(0,nx*-.35+ny*.72+nz*.6)+.10*Math.max(0,nx*.4+ny*.2-nz*.8);
-  }
-  const red=colors?(colors[a]+colors[b]+colors[c])/3:215;
-  const green=colors?(colors[a+1]+colors[b+1]+colors[c+1])/3:179;
-  const blue=colors?(colors[a+2]+colors[b+2]+colors[c+2])/3:137;
-  const shade=(r,g,b)=>`rgb(${Math.round(r*light)},${Math.round(g*light)},${Math.round(b*light)})`;
-  const finishes=[shade(red,green,blue),shade(244,244,241)];
-  for(let i=0;i<layers.length;i++){
-   const layer=layers[i];
-   layer.beginPath();
-   layer.moveTo(projected[a],projected[a+1]);
-   layer.lineTo(projected[b],projected[b+1]);
-   layer.lineTo(projected[c],projected[c+1]);
-   layer.closePath();
-   layer.fillStyle=finishes[i];
-   layer.strokeStyle=finishes[i];
-   layer.fill();
-   layer.stroke();
-  }
- }
+ outline.putImageData(contour,0,0);
 }
 
 export class Entrance{
@@ -102,134 +37,180 @@ export class Entrance{
   this.root=$('entrance');
   this.active=Boolean(this.root)&&!location.hash;
   this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  this.phase='preparing';
+  this.phase='loading';
   this.language='en';
-  this.modelReady=false;
   if(!this.root)return;
   if(!this.active){
    this.root.hidden=true;
    document.body.classList.remove('entrance-active');
    return;
   }
-
   this.canvas=$('entrance-canvas');
-  this.whiteCanvas=document.createElement('canvas');
-  this.whiteCanvas.className='entrance-canvas entrance-canvas-white';
-  this.whiteCanvas.setAttribute('aria-hidden','true');
-  this.canvas.after(this.whiteCanvas);
-  this.layers=[this.canvas.getContext('2d'),this.whiteCanvas.getContext('2d')];
-  this.root.style.setProperty('--bone-fade-duration',fadeDuration+'ms');
+  this.context=this.canvas.getContext('2d');
+  this.layer=document.createElement('canvas');
+  this.outline=document.createElement('canvas');
   this.root.hidden=false;
   document.body.classList.add('entrance-active');
   this.underlay=[...document.querySelectorAll('main,.site-header,footer,.skip-link')];
-  this.underlay.forEach(el=>el.inert=true);
-
+  this.underlay.forEach(element=>element.inert=true);
   $('entrance-enter').addEventListener('click',()=>this.enter('explore'));
   $('entrance-become').addEventListener('click',()=>this.enter('explore',true));
   $('entrance-support').addEventListener('click',()=>this.enter('support'));
   $('entrance-skip').addEventListener('click',()=>this.enter(null));
   this.keyboard=event=>{
    if(event.key==='Escape')this.enter(null);
-   if(event.key==='Tab')clearTimeout(this.openTimer);
+   if(event.key==='Tab'){this.manualNavigation=true;clearTimeout(this.autoEnter);}
   };
   document.addEventListener('keydown',this.keyboard);
-  if(typeof ResizeObserver==='function'){
-   this.observer=new ResizeObserver(()=>this.paint());
-   this.observer.observe(this.canvas);
-  }
+  this.observer=new ResizeObserver(()=>this.paint());
+  this.observer.observe(this.canvas);
  }
 
- setLanguage(language){
-  this.language=language;
-  this.status();
- }
-
+ setLanguage(language){this.language=language;this.status();}
  status(){
   if(!this.root)return;
-  const t=copy[this.language]||copy.en;
-  $('entrance-phase').textContent=t[this.phase];
-  $('entrance-enter').textContent=t.enter;
-  $('entrance-meter').setAttribute('aria-label',this.language==='zh'?'标本加载进度':'Preparing the specimen');
+  const text=words[this.language]||words.en;
+  $('entrance-phase').textContent=text[this.phase];
+  $('entrance-meter').setAttribute('aria-label',text.progress);
+  $('entrance-enter').textContent=text.enter;
  }
-
  setProgress(fraction){
-  const percent=Math.round(100*fraction);
+  const percent=Math.round(fraction*100);
   $('entrance-percent').textContent=percent+'%';
   $('entrance-meter').setAttribute('aria-valuenow',String(percent));
   $('entrance-meter').style.setProperty('--progress',fraction);
  }
-
  progress({fraction},native=true){
-  if(!this.active||this.modelReady||native)return;
-  this.setProgress(Math.max(0,Math.min(.99,Number(fraction)||0)));
+  if(this.active&&!this.modelReady&&!native)
+   this.setProgress(Math.min(.99,Math.max(0,Number(fraction)||0)));
  }
-
  preview(data){
   if(!this.active||this.modelReady)return;
   this.data=data;
   this.paint();
   this.ready(false);
  }
-
  ready(full=true){
   if(!this.active)return;
   this.root.dataset.ready=full?'original':'preview';
   if(this.modelReady)return;
   this.modelReady=true;
-  this.phase=full?'ready':'preview';
+  this.phase=this.reduced?'ready':'reveal';
   this.status();
   this.setProgress(1);
   this.enableEntry();
-  this.fadeTimer=setTimeout(()=>{
-   if(!this.active)return;
-   this.phase='revealing';
-   this.status();
-   this.root.classList.add('entrance-white');
-   window.dispatchEvent(new CustomEvent('orca-entrance-fade',{detail:{duration:this.reduced?0:fadeDuration}}));
-  },this.reduced?0:stainHold);
-  this.openTimer=setTimeout(()=>this.enter('explore',false,true),
-   this.reduced?whiteHold:stainHold+fadeDuration+whiteHold);
+  this.revealStart=performance.now();
+  this.draw(this.revealStart);
+  if(!this.manualNavigation)this.autoEnter=setTimeout(()=>this.enter('explore',false,true),this.reduced?150:REVEAL_MS+300);
  }
-
  enableEntry(){
   $('entrance-enter').disabled=false;
   $('entrance-become').disabled=false;
  }
-
- fail(fatal=false){
+ fail(){
   if(!this.active||this.modelReady)return;
-  this.phase=fatal?'fatal':'failed';
+  this.phase='failed';
   this.status();
   this.enableEntry();
  }
 
  paint(){
-  if(!this.active||!this.data?.rest?.length||this.layers.some(layer=>!layer))return;
-  const {width,height}=this.canvas.getBoundingClientRect();
-  if(!width||!height)return;
-  const ratio=Math.min(devicePixelRatio||1,1.75);
-  const pixelsWide=Math.round(width*ratio),pixelsHigh=Math.round(height*ratio);
-  if(this.painted&&this.canvas.width===pixelsWide&&this.canvas.height===pixelsHigh)return;
-  for(const canvas of [this.canvas,this.whiteCanvas]){
-   canvas.width=pixelsWide;
-   canvas.height=pixelsHigh;
+  const src=this.data?.rest;
+  if(!this.active||!src?.length||!this.context)return;
+  const rect=this.canvas.getBoundingClientRect();
+  const w=Math.round(rect.width),h=Math.round(rect.height);
+  if(!w||!h||(this.width===w&&this.height===h))return;
+  const ratio=Math.min(devicePixelRatio||1,2);
+  this.width=w;this.height=h;this.ratio=ratio;
+  this.canvas.width=this.layer.width=Math.round(w*ratio);
+  this.canvas.height=this.layer.height=Math.round(h*ratio);
+  this.outline.width=w;this.outline.height=h;
+  const maskCanvas=document.createElement('canvas');
+  maskCanvas.width=w;maskCanvas.height=h;
+  const mask=maskCanvas.getContext('2d',{willReadFrequently:true});
+  const outline=this.outline.getContext('2d');
+  const points=this.layer.getContext('2d');
+  const scale=Math.min(w/11.4,h/3.9);
+  const projected=new Float32Array(src.length);
+  for(let i=0;i<src.length;i+=3){
+   const x=src[i],y=src[i+1],z=src[i+2],depth=-.17*x+.985*z;
+   projected[i]=w*.5+(.985*x+.17*z)*scale;
+   projected[i+1]=h*.52-(.96*y-.28*depth)*scale;
+   projected[i+2]=depth;
   }
-  drawSkeleton(this.layers,this.data,width,height,ratio);
-  this.painted=true;
+  const index=this.data.geometry?.index?.array;
+  mask.fillStyle='#fff';
+  if(index){
+   for(let i=0;i<index.length;i+=3){
+    const a=index[i]*3,b=index[i+1]*3,c=index[i+2]*3;
+    mask.beginPath();
+    mask.moveTo(projected[a],projected[a+1]);
+    mask.lineTo(projected[b],projected[b+1]);
+    mask.lineTo(projected[c],projected[c+1]);
+    mask.closePath();
+    mask.fill();
+   }
+  }
+  traceOutline(mask,outline,w,h);
+  this.canvas.dataset.edgeLighting='silhouette-and-gaps';
+  points.setTransform(ratio,0,0,ratio,0,0);
+  const order=[];
+  const stride=Math.max(1,Math.ceil(src.length/54000));
+  for(let i=0;i<src.length;i+=3*stride)order.push(i);
+  order.sort((a,b)=>projected[a+2]-projected[b+2]);
+  for(const i of order){
+   const alpha=Math.max(.22,Math.min(.9,.55+projected[i+2]*.24));
+   points.fillStyle=`rgba(184,235,215,${alpha})`;
+   points.fillRect(projected[i],projected[i+1],1.15,1.15);
+  }
+  if(this.reduced&&this.modelReady)this.draw(performance.now());
+ }
+
+ draw(time){
+  if(!this.active)return;
+  if(!this.reduced)this.frame=requestAnimationFrame(t=>this.draw(t));
+  if(!this.width||!this.modelReady)return;
+  const ctx=this.context,w=this.width,h=this.height,r=this.ratio;
+  const t=this.reduced?1:Math.min(1,(time-this.revealStart)/REVEAL_MS);
+  const edge=w*(.12+.86*t);
+  ctx.setTransform(r,0,0,r,0,0);
+  ctx.clearRect(0,0,w,h);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0,0,t===1?w:edge,h);
+  ctx.clip();
+  ctx.globalAlpha=.88;
+  ctx.drawImage(this.layer,0,0,w,h);
+  ctx.globalCompositeOperation='lighter';
+  ctx.filter='blur(3px)';
+  ctx.globalAlpha=.8;
+  ctx.drawImage(this.outline,0,0,w,h);
+  ctx.filter='none';
+  ctx.globalAlpha=this.reduced?.65:.64+.16*Math.sin(time*.0032);
+  ctx.drawImage(this.outline,0,0,w,h);
+  ctx.restore();
+  if(t<1){
+   const ray=ctx.createLinearGradient(edge-54,0,edge+10,0);
+   ray.addColorStop(0,'#b1ffdc00');
+   ray.addColorStop(.86,'#b1ffdc55');
+   ray.addColorStop(1,'#b1ffdc00');
+   ctx.fillStyle=ray;
+   ctx.fillRect(edge-54,h*.1,64,h*.8);
+  }
  }
 
  enter(target,become=false,automatic=false){
   if(!this.active)return;
   this.active=false;
-  clearTimeout(this.fadeTimer);
-  clearTimeout(this.openTimer);
-  this.observer?.disconnect();
+  clearTimeout(this.autoEnter);
+  cancelAnimationFrame(this.frame);
+  this.observer.disconnect();
   document.removeEventListener('keydown',this.keyboard);
   this.data=null;
   this.root.classList.add('entrance-leaving');
   window.dispatchEvent(new CustomEvent('orca-entrance-enter',{detail:{target,automatic}}));
   document.body.classList.remove('entrance-active');
-  this.underlay.forEach(el=>el.inert=false);
+  this.underlay.forEach(element=>element.inert=false);
   const complete=()=>{
    this.root.hidden=true;
    const destination=automatic&&target==='explore'?$('viewport'):target?$(target):document.querySelector('.site-header a');
@@ -241,6 +222,6 @@ export class Entrance{
    if(become)$('become-orca')?.click();
   };
   if(this.reduced)complete();
-  else setTimeout(complete,leaveDuration);
+  else setTimeout(complete,LEAVE_MS);
  }
 }

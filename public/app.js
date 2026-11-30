@@ -27,9 +27,12 @@ try { lang = new URLSearchParams(location.search).get('lang') || localStorage.ge
 if (!strings[lang]) lang = 'en';
 strings.en.topologyLights='Topology lights';
 strings.zh.topologyLights='拓扑星光';
+strings.en.topologyOpacity='Spine overlay opacity';
+strings.zh.topologyOpacity='脊柱框架不透明度';
 const t = (key) => strings[lang][key] ?? strings.en[key] ?? key;
 let meta, renderer, camera, controls, scene, mesh, studio, studioReady, topology;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const topologyOpacity=$('topology-opacity');
 let topologyEnabled=true, orbitEnabled=!reducedMotion.matches, inView=true;
 let orbitSpeed=0, orbitHoldUntil=0, interacting=false;
 
@@ -60,8 +63,8 @@ function adaptiveOrbit(now,dt){
 }
 reducedMotion.addEventListener('change',event=>setAutoOrbit(!event.matches));
 setAutoOrbit(orbitEnabled);
-window.addEventListener('orca-entrance-enter',event=>{
-  if(event.detail?.automatic&&studio?.data)studio.setBoneStain(false);
+topologyOpacity.addEventListener('input',()=>{
+  $('topology-opacity-value').value=Number(topologyOpacity.value).toFixed(2);
 });
 let currentView='side', materialMode=false, frameHeight=5.8, originalPromise=null, busyFull=false;
 let toastTimer, rendered=false;
@@ -77,7 +80,7 @@ function applyLanguage(){
   if(meta) $('original-count').textContent=`${number(meta.originalTriangles)} ${t('triangles')}`;
   if(rendered) updateStatus();
   studio?.setLanguage(lang);entrance.setLanguage(lang);
-  $('topology-toggle').title=lang==='zh'?'实际姿态求解器节点与父子连边，光效为展示效果':'Posed rig guides and parent–child connections with decorative lighting';
+  $('topology-toggle').title=lang==='zh'?'姿态绑定节点与沿脊柱插值的显示节点':'Posed rig anchors with interpolated display nodes along the spine';
   const exit=$('exit-fullscreen');if(exit)exit.textContent=t('exitFullscreen');
 }
 function updateStatus(){
@@ -189,11 +192,11 @@ function initScene(){
     adaptiveOrbit(timestamp,elapsed);
     controls.dampingFactor=1-Math.pow(.92,elapsed*60);
     controls.update(elapsed);
-    studio?.beforeRender();
+    studio?.beforeRender(inView);
     const deviceMark=deviceCheck.before(timestamp);
     renderer.render(scene,camera);
     deviceCheck.after(deviceMark);
-    if(inView)topology.draw(studio,camera,timestamp,topologyEnabled,reducedMotion.matches);
+    if(inView)topology.draw(studio,camera,timestamp,topologyEnabled,reducedMotion.matches,Number(topologyOpacity.value));
   }
   render();
 }

@@ -8,4 +8,36 @@
 }
 .canvas-mount .topology-light-layer[hidden] { display: none; }
 
+.viewer-toolbar { flex-wrap: wrap; }
+
+.topology-opacity {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 3.4ch;
+  align-items: center;
+  gap: .55rem;
+  width: 14.75rem;
+  max-width: 100%;
+  color: #b9d3d5;
+  font-size: .8125rem;
+}
+
+.topology-opacity input[type="range"] { min-width: 0; margin: 0; }
+
+.topology-opacity output {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+@media (max-width: 760px) {
+  .viewer-toolbar .display-buttons {
+    grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr));
+    gap: .25rem;
+  }
+  .viewer-toolbar .display-buttons button,
+  .viewer-toolbar .display-buttons button span { font-size: .75rem; }
+  .topology-opacity { grid-column: 1; grid-row: 3; width: 100%; }
+  .viewer-toolbar .detail-button { grid-row: 4; }
+}
+
 #viewport { scroll-margin-block-start: 1rem; }
