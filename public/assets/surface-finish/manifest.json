@@ -1,0 +1,141 @@
+{
+  "schema": "orca-normal-finish-1",
+  "method": "Two anchored, edge-aware normal diffusion passes; no position displacement, hole filling or new geometry.",
+  "sharpEdgeDegrees": 25,
+  "passes": 2,
+  "sourceAnchor": "Original scan coordinates preserved; 200M is an explicitly identified geometric interpolation",
+  "assets": {
+    "originalRig": {
+      "url": "./assets/orca-finish-originalRig.i8.gz",
+      "encoding": "gzip",
+      "dtype": "int8-normal-delta",
+      "deltaScale": 0.0011153916909000066,
+      "maximumQuantizationErrorDegrees": 0.05934701859951019,
+      "vertices": 1299486,
+      "bytes": 3898458,
+      "compressedBytes": 2527121,
+      "sha256": "b4665f3380764966a3a364f085c3752d8e13e6d6be7c8a2a8634475781198fee",
+      "sourceGeometrySha256": "1be0fba2b2c19ad5ff704d00fefa01e82e07b83fcf721e0b1730e0b5a5f301fa",
+      "positionBytesUnchanged": true,
+      "faceBytesUnchanged": true,
+      "normalCorrectionDegrees": {
+        "median": 0.5169987678527832,
+        "p95": 1.6201540231704712,
+        "max": 8.444710731506348
+      },
+      "decompressedBytes": 3898458
+    },
+    "repaired": {
+      "url": "./assets/orca-finish-repaired.i8.gz",
+      "encoding": "gzip",
+      "dtype": "int8-normal-delta",
+      "deltaScale": 0.0011364140613811223,
+      "maximumQuantizationErrorDegrees": 0.05934701859951019,
+      "vertices": 115094,
+      "bytes": 345282,
+      "compressedBytes": 252363,
+      "sha256": "bb5f0892140f434cf3b4d15e08b58403ec351e5afd4a8d33e0441950b426908e",
+      "sourceGeometrySha256": "b3ea61937fc156bcca1109a51a958d34e451490cacab4f6e23f7fb9574ec314e",
+      "positionBytesUnchanged": true,
+      "faceBytesUnchanged": true,
+      "normalCorrectionDegrees": {
+        "median": 1.4478031396865845,
+        "p95": 5.059916973114014,
+        "max": 90.0
+      },
+      "decompressedBytes": 345282
+    },
+    "compat": {
+      "url": "./assets/orca-finish-compat.i8.gz",
+      "encoding": "gzip",
+      "dtype": "int8-normal-delta",
+      "deltaScale": 0.001116969454006886,
+      "maximumQuantizationErrorDegrees": 0.05595290660858154,
+      "vertices": 23499,
+      "bytes": 70497,
+      "compressedBytes": 45093,
+      "sha256": "345a5a22baf753b4f4897bd38ebcabb25ea38fc51f9b9a5e4a26f0a10b3b3c7c",
+      "sourceGeometrySha256": "8fee1ad6fe401ab4ac512945b0c83adf301442154773a469b44446e2ba141363",
+      "positionBytesUnchanged": true,
+      "faceBytesUnchanged": true,
+      "normalCorrectionDegrees": {
+        "median": 1.9591964483261108,
+        "p95": 6.054660797119141,
+        "max": 90.0
+      },
+      "decompressedBytes": 70497
+    },
+    "voxelSurface": {
+      "url": "./assets/orca-finish-voxelSurface.i8.gz",
+      "encoding": "gzip",
+      "dtype": "int8-normal-delta",
+      "deltaScale": 0.0011188901784851795,
+      "maximumQuantizationErrorDegrees": 0.05595290660858154,
+      "vertices": 105990,
+      "bytes": 317970,
+      "compressedBytes": 229333,
+      "sha256": "85efdb278b92fa7e1a02cd6f35392a3b2c240dfbe56ea69b8924e057598dbfac",
+      "sourceGeometrySha256": "2972a9e4d07775385792714a167d9ed72f389daac0180564e01e4acd8afa891e",
+      "positionBytesUnchanged": true,
+      "faceBytesUnchanged": true,
+      "normalCorrectionDegrees": {
+        "median": 1.5254673957824707,
+        "p95": 5.186527252197266,
+        "max": 90.0
+      },
+      "decompressedBytes": 317970
+    },
+    "voxelCompat": {
+      "url": "./assets/orca-finish-voxelCompat.i8.gz",
+      "encoding": "gzip",
+      "dtype": "int8-normal-delta",
+      "deltaScale": 0.0010779422568523978,
+      "maximumQuantizationErrorDegrees": 0.05233915150165558,
+      "vertices": 20615,
+      "bytes": 61845,
+      "compressedBytes": 38120,
+      "sha256": "52daf71737c22b91ed60940056ada793fadb34cce63408fb429a8cf05c8cf797",
+      "sourceGeometrySha256": "a36e80492f28ab9cd65373a2fba788a7ab7ba7d922197e2c5401b35e88ec0d9b",
+      "positionBytesUnchanged": true,
+      "faceBytesUnchanged": true,
+      "normalCorrectionDegrees": {
+        "median": 1.6684738397598267,
+        "p95": 5.797922134399414,
+        "max": 90.0
+      },
+      "decompressedBytes": 61845
+    },
+    "voxelFull": {
+      "url": "./assets/orca-finish-voxelFull.i8.gz",
+      "encoding": "gzip",
+      "dtype": "int8-normal-delta",
+      "deltaScale": 0.0011764370550320844,
+      "maximumQuantizationErrorDegrees": 0.06255725026130676,
+      "vertices": 893229,
+      "bytes": 2679687,
+      "compressedBytes": 1956034,
+      "sha256": "b1b6f41df0e7f190be98b0a5cda3c0cca690ddfddaba2ce3adc99c8d817d128c",
+      "sourceGeometrySha256": "4d9a2b46af85c7c23c3bffd62471bda036329f99eb0cb2c3dcd4a389dd6b11da",
+      "positionBytesUnchanged": true,
+      "faceBytesUnchanged": true,
+      "normalCorrectionDegrees": {
+        "median": 1.298900842666626,
+        "p95": 3.6032071113586426,
+        "max": 8.792719841003418
+      },
+      "decompressedBytes": 2679687
+    },
+    "ultra200M": {
+      "vertices": 1374326,
+      "deltaScale": 0.007874015748031496,
+      "method": "Continuous interpolated isosurface normals; zero displacement normal delta",
+      "url": "./assets/orca-finish-ultra200M.i8.gz",
+      "bytes": 4122978,
+      "decompressedBytes": 4122978,
+      "compressedBytes": 4030,
+      "sha256": "192452847eb6d5bfdf8916aa18062c933b97a11e0f3c897377f17257ff12a05c",
+      "sourceGeometrySha256": "0cf55b0d85e83043c235e8da9e3f9f1bd6aa0a6e9f3033e26c1e879cb7812c39",
+      "maximumQuantizationErrorDegrees": 0.0
+    }
+  }
+}

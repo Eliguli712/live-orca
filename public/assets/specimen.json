@@ -1,0 +1,121 @@
+{
+  "scientificName": "Orcinus orca",
+  "specimen": "MSNUP C-301",
+  "collection": "Natural History Museum, University of Pisa",
+  "originalFilename": "Orcinus_orca_3d_scan_Natural_History_Museum_University_of_Pisa_C_301.stl",
+  "originalURL": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Orcinus_orca_3d_scan_Natural_History_Museum_University_of_Pisa_C_301.stl",
+  "sourceURL": "https://commons.wikimedia.org/wiki/File:Orcinus_orca_3d_scan_Natural_History_Museum_University_of_Pisa_C_301.stl",
+  "originalBytes": 124306584,
+  "originalTriangles": 2486130,
+  "sha256": "ed413aea63b776c3bc2d2e941ced3273d6de1d2784a158289a7e768ab718a7fd",
+  "previewVertices": 109811,
+  "previewTriangles": 219999,
+  "previewBytes": 5275468,
+  "previewURL": "./assets/orca-preview.bin",
+  "transform": {
+    "center": [
+      -0.5678784251213074,
+      1.322092890739441,
+      -0.1884482502937317
+    ],
+    "rotation": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "scale": 1.0631511376274108
+  },
+  "displayBounds": [
+    [
+      -5.000566482543945,
+      -1.1173981428146362,
+      -2.4655613899230957
+    ],
+    [
+      5.00020170211792,
+      1.1178749799728394,
+      2.463838815689087
+    ]
+  ],
+  "license": "CC BY-SA 4.0",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "scanCredit": "Gaia Caneve and Marco Merella",
+  "editingCredit": "Marco Merella",
+  "stlPublisher": "SimoneFarina77",
+  "originalTransport": {
+    "encoding": "gzip",
+    "compressedBytes": 91406521,
+    "parts": [
+      {
+        "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-original-00.bin",
+        "bytes": 8388608,
+        "sha256": "75306fc143a8a8fb677ff8601e596e32908b32fa5e0fcc4f11c8d86a0a2f95ed"
+      },
+      {
+        "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-original-01.bin",
+        "bytes": 8388608,
+        "sha256": "9b83878488e28ed049550d8a406bb4b1508dc71a58e026c1e64d1061b659cfa4"
+      },
+      {
+        "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-original-02.bin",
+        "bytes": 8388608,
+        "sha256": "e00a866800752fca006bd723d1cfcc6d7b52b32778daa357c2d6e3f0091fb273"
+      },
+      {
+        "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-original-03.bin",
+        "bytes": 8388608,
+        "sha256": "6a6332a4ac2ef0b4bdd70044afb66dbda5f9290aa4f8532b17f1b33142a9f848"
+      },
+      {
+        "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-original-04.bin",
+        "bytes": 8388608,
+        "sha256": "58985e874cec309add827cd3e7118dc1698409251da9b4f6228ef81a5d3fc16b"
+      },
+      {
+        "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-original-05.bin",
+        "bytes": 8388608,
+        "sha256": "9cb58a16d588d8032155a1a85dc7aa32233eb17d0beb1f4d807210c7e1c8787e"
+      },
+      {
+        "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-original-06.bin",
+        "bytes": 8388608,
+        "sha256": "f8b58192738e64ac786e257afe21f7d540dd6d9986dde6f6e03378cf8abc227a"
+      },
+      {
+        "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-original-07.bin",
+        "bytes": 8388608,
+        "sha256": "f0f89ac7efa375e7bb784321c7887bef2bd63fbabc7e5c581d74ddf05a91de18"
+      },
+      {
+        "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-original-08.bin",
+        "bytes": 8388608,
+        "sha256": "b446a83daa1b670ac42ecf86fbbf93256930c708f44e7d959d1b013520f6fd71"
+      },
+      {
+        "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-original-09.bin",
+        "bytes": 8388608,
+        "sha256": "ae7f8325f1ad4c81527cf9a6b07cf7a9782e6753ae86a7c2b15811b281eb3ea2"
+      },
+      {
+        "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-original-10.bin",
+        "bytes": 7520441,
+        "sha256": "1c94600b7015c2e0ed52dea2fa3d9021cc1395e4b1d7c99e43f0cd3b50fd92f9"
+      }
+    ]
+  },
+  "compatPreviewURL": "./assets/orca-compat.bin",
+  "compatPreviewTriangles": 47999,
+  "compatPreviewBytes": 1147900
+}

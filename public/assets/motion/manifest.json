@@ -1,0 +1,192 @@
+{
+  "schema": "orca-measured-motion-1",
+  "species": "Orcinus orca",
+  "deployment": "oo11_224b",
+  "sampleRateHz": 50.0,
+  "samples": 58291,
+  "durationSeconds": 1165.8,
+  "channels": [
+    "pitch_rad",
+    "roll_rad",
+    "heading_rad",
+    "depth_m",
+    "accel_x",
+    "accel_y",
+    "accel_z",
+    "pitch_stroke_rad"
+  ],
+  "format": "float32 little-endian; sample-major interleaved",
+  "url": "./assets/motion/oo11_224b.f32",
+  "bytes": 1865312,
+  "sha256": "8b83e663a55bf52deb7b52884014d9da26a352609aba92c74fd4e70967df7ce2",
+  "source": {
+    "doi": "10.5281/zenodo.13308835",
+    "url": "https://zenodo.org/records/13308835",
+    "file": "oo11_224bprh50.mat",
+    "download": "https://zenodo.org/api/records/13308835/files/oo11_224bprh50.mat/content",
+    "md5": "4444b5a3042566f30fefe12b7f9917df",
+    "sha256": "16230ccc5e1ef7d5cc24bca228587b7d797e937b32d5ba09e6c441bcf0cedc47",
+    "license": "CC BY 4.0",
+    "credit": "Jennifer B. Tennessen, Marla M. Holt, Brianna M. Wright; NOAA Fisheries and Fisheries and Oceans Canada (2024)"
+  },
+  "measuredChannels": [
+    "pitch_rad",
+    "roll_rad",
+    "heading_rad",
+    "depth_m",
+    "accel_x",
+    "accel_y",
+    "accel_z"
+  ],
+  "derivedChannels": {
+    "pitch_stroke_rad": "Zero-phase third-order Butterworth band-pass, 0.2\u20131.5 Hz, applied to recorded pitch. This is a tag-site stroke proxy, not a measured fluke or vertebral angle."
+  },
+  "precision": "Calibrated author-provided float64 converted once to float32; all 58,291 original sample times retained at 50 Hz.",
+  "display": "Body orientation is replayed from pitch, roll and heading relative to the selected dive initial heading. Depth is displayed numerically. Local tail bending is an explicitly inferred response to pitch_stroke_rad; no per-vertebra motion was measured.",
+  "dives": [
+    {
+      "id": "1",
+      "start": 0.2,
+      "end": 75.4,
+      "maxDepth": 9.807057472193383
+    },
+    {
+      "id": "2",
+      "start": 76.2,
+      "end": 102.2,
+      "maxDepth": 4.445658994493684
+    },
+    {
+      "id": "3",
+      "start": 102.8,
+      "end": 108.2,
+      "maxDepth": 1.0828848764302212
+    },
+    {
+      "id": "4",
+      "start": 109.0,
+      "end": 137.2,
+      "maxDepth": 3.2948853692523383
+    },
+    {
+      "id": "5",
+      "start": 142.4,
+      "end": 163.6,
+      "maxDepth": 2.9288972087624057
+    },
+    {
+      "id": "6",
+      "start": 170.2,
+      "end": 240.4,
+      "maxDepth": 4.983201269940241
+    },
+    {
+      "id": "7",
+      "start": 244.4,
+      "end": 267.4,
+      "maxDepth": 3.2652198845961777
+    },
+    {
+      "id": "8",
+      "start": 268.6,
+      "end": 287.6,
+      "maxDepth": 3.9563670050584525
+    },
+    {
+      "id": "9",
+      "start": 288.0,
+      "end": 323.4,
+      "maxDepth": 3.1494265029396917
+    },
+    {
+      "id": "10",
+      "start": 324.2,
+      "end": 452.0,
+      "maxDepth": 8.798868813813119
+    },
+    {
+      "id": "11",
+      "start": 453.2,
+      "end": 477.6,
+      "maxDepth": 2.6874120455112593
+    },
+    {
+      "id": "12",
+      "start": 478.0,
+      "end": 501.0,
+      "maxDepth": 4.971823883813796
+    },
+    {
+      "id": "13",
+      "start": 502.0,
+      "end": 523.4,
+      "maxDepth": 3.5721106873072377
+    },
+    {
+      "id": "14",
+      "start": 523.8,
+      "end": 695.4,
+      "maxDepth": 17.18662438524301
+    },
+    {
+      "id": "15",
+      "start": 696.4,
+      "end": 718.8,
+      "maxDepth": 1.6977097539731139
+    },
+    {
+      "id": "16",
+      "start": 721.6,
+      "end": 740.4,
+      "maxDepth": 2.43130142191499
+    },
+    {
+      "id": "17",
+      "start": 744.8,
+      "end": 764.4,
+      "maxDepth": 2.2335487011410162
+    },
+    {
+      "id": "18",
+      "start": 766.6,
+      "end": 794.6,
+      "maxDepth": 3.8721638233934907
+    },
+    {
+      "id": "19",
+      "start": 795.8,
+      "end": 1001.2,
+      "maxDepth": 17.33363844974564
+    },
+    {
+      "id": "20",
+      "start": 1002.2,
+      "end": 1017.6,
+      "maxDepth": 1.6078695151833147
+    },
+    {
+      "id": "21",
+      "start": 1021.2,
+      "end": 1056.4,
+      "maxDepth": 4.772702335960537
+    },
+    {
+      "id": "22",
+      "start": 1058.0,
+      "end": 1076.2,
+      "maxDepth": 1.7546512703530792
+    },
+    {
+      "id": "23",
+      "start": 1078.0,
+      "end": 1105.2,
+      "maxDepth": 4.877973041541894
+    },
+    {
+      "id": "24",
+      "start": 1106.8,
+      "end": 1120.4,
+      "maxDepth": 2.797992777553483
+    }
+  ]
+}

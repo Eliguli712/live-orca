@@ -1,0 +1,1215 @@
+{
+  "version": 1,
+  "canonicalSource": "f65fe9a0e10fdb1c740575703238c740978ec6a1ed803f0908792e592d8e4856",
+  "nativeSourceSha256": "4fb45ecf3d8a030a71271d156681796dd174356b8331beac21ee6f607425688f",
+  "coordinateSystem": "Existing ORCAENH1 native display coordinates; all source positions/triangles unchanged",
+  "method": "Observed normal-facing protrusion maxima; connected native-surface growth; signed surface relief at two graph scales; positive concavity and normal variation required for localized margin candidates.",
+  "surfaceOnly": true,
+  "completeDentition": false,
+  "confirmedToothCount": null,
+  "internalSocketData": false,
+  "limitations": [
+    "Candidate IDs are display landmarks, not anatomical tooth numbers.",
+    "Fused external surface and mounting artifacts prevent a complete verified tooth census.",
+    "A highlighted visible margin/concavity is not a segmented internal alveolus or tooth root.",
+    "Uncertain and occluded areas intentionally retain zero evidence.",
+    "Nearest-native transfer cannot recover details missing from coarse or occupancy surfaces."
+  ],
+  "assets": {
+    "originalRig": {
+      "url": "./assets/orca-dental-originalRig.u8.gz",
+      "vertices": 1299486,
+      "bytes": 3898458,
+      "decompressedBytes": 3898458,
+      "sha256": "08f45bd23de043fa734fae5691b1806edc923e4efd9308b56c016b66159af8b1",
+      "compressedBytes": 53986
+    },
+    "repaired": {
+      "url": "./assets/orca-dental-repaired.u8.gz",
+      "vertices": 115094,
+      "bytes": 345282,
+      "decompressedBytes": 345282,
+      "sha256": "2ba625e9ae0c6947db7bd2b199f2c580726d94e33c6388177411c082a601fcf3",
+      "compressedBytes": 5599
+    },
+    "compat": {
+      "url": "./assets/orca-dental-compat.u8.gz",
+      "vertices": 23499,
+      "bytes": 70497,
+      "decompressedBytes": 70497,
+      "sha256": "270aae96debe0d13afe9a447ab4857d5433a8fd5d94eaa75ee30887493ec7764",
+      "compressedBytes": 1390
+    },
+    "voxelSurface": {
+      "url": "./assets/orca-dental-voxelSurface.u8.gz",
+      "vertices": 105990,
+      "bytes": 317970,
+      "decompressedBytes": 317970,
+      "sha256": "74722ef059f0a9cbbe8e79772477b122e52ab1a347ad2050aab11f6a115863e8",
+      "compressedBytes": 4218
+    },
+    "voxelCompat": {
+      "url": "./assets/orca-dental-voxelCompat.u8.gz",
+      "vertices": 20615,
+      "bytes": 61845,
+      "decompressedBytes": 61845,
+      "sha256": "9d0279df5490438b59cd95603ec4e13c82da4a59bc03d1f0bdb6f6a5fff398cd",
+      "compressedBytes": 922
+    },
+    "voxelFull": {
+      "url": "./assets/orca-dental-voxelFull.u8.gz",
+      "vertices": 893229,
+      "bytes": 2679687,
+      "decompressedBytes": 2679687,
+      "sha256": "76ad81fde2fd8952e8aea159d70b1c573930bca85425800821b44908698dc8f7",
+      "compressedBytes": 26071
+    },
+    "ultra200M": {
+      "url": "./assets/orca-dental-ultra200M.u8.gz",
+      "vertices": 1374326,
+      "bytes": 4122978,
+      "decompressedBytes": 4122978,
+      "sha256": "2ae547a7ef7cbd46c34c923a42c51879e55c4364fd64c83ed1fe87844e19b9af",
+      "compressedBytes": 39787
+    }
+  },
+  "candidates": [
+    {
+      "id": "upper-near-01",
+      "row": "upper-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.8851647,
+        0.0277328,
+        -0.010793
+      ],
+      "sourceHeadVertex": 5551,
+      "confidence": 0.6139,
+      "prominence": 0.0113157,
+      "protrusionHeight": 0.0598928,
+      "crownVertices": 466,
+      "crownBounds": [
+        [
+          -4.9308605,
+          0.0272457,
+          -0.0802311
+        ],
+        [
+          -4.8431249,
+          0.0828841,
+          -0.0049316
+        ]
+      ],
+      "visibleMarginVertices": 4,
+      "visibleConcavityVertices": 3,
+      "signedRelief8PositiveFraction": 0.2727,
+      "signedRelief32PositiveFraction": 0.1818,
+      "concavityRelief90": 0.00026438,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-near-02",
+      "row": "upper-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.8395181,
+        0.0483249,
+        0.0101191
+      ],
+      "sourceHeadVertex": 9071,
+      "confidence": 0.6013,
+      "prominence": 0.0071119,
+      "protrusionHeight": 0.0539728,
+      "crownVertices": 346,
+      "crownBounds": [
+        [
+          -4.86097,
+          0.0483249,
+          -0.0541656
+        ],
+        [
+          -4.798893,
+          0.0997039,
+          0.0140385
+        ]
+      ],
+      "visibleMarginVertices": 20,
+      "visibleConcavityVertices": 19,
+      "signedRelief8PositiveFraction": 0.3041,
+      "signedRelief32PositiveFraction": 0.277,
+      "concavityRelief90": 0.00058258,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-near-03",
+      "row": "upper-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.7848172,
+        0.0665597,
+        0.0221917
+      ],
+      "sourceHeadVertex": 14118,
+      "confidence": 0.6083,
+      "prominence": 0.0094184,
+      "protrusionHeight": 0.0518565,
+      "crownVertices": 337,
+      "crownBounds": [
+        [
+          -4.8083177,
+          0.0665597,
+          -0.0395399
+        ],
+        [
+          -4.741673,
+          0.1105672,
+          0.0310608
+        ]
+      ],
+      "visibleMarginVertices": 35,
+      "visibleConcavityVertices": 47,
+      "signedRelief8PositiveFraction": 0.3548,
+      "signedRelief32PositiveFraction": 0.3656,
+      "concavityRelief90": 0.00056838,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-near-04",
+      "row": "upper-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.7368169,
+        0.0749916,
+        0.0385868
+      ],
+      "sourceHeadVertex": 19047,
+      "confidence": 0.6229,
+      "prominence": 0.014301,
+      "protrusionHeight": 0.0542246,
+      "crownVertices": 350,
+      "crownBounds": [
+        [
+          -4.7562675,
+          0.0749151,
+          -0.0214528
+        ],
+        [
+          -4.6916227,
+          0.1227176,
+          0.0470138
+        ]
+      ],
+      "visibleMarginVertices": 51,
+      "visibleConcavityVertices": 60,
+      "signedRelief8PositiveFraction": 0.445,
+      "signedRelief32PositiveFraction": 0.455,
+      "concavityRelief90": 0.0006863,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-near-05",
+      "row": "upper-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.6699796,
+        0.0831954,
+        0.0409176
+      ],
+      "sourceHeadVertex": 24747,
+      "confidence": 0.664,
+      "prominence": 0.0279975,
+      "protrusionHeight": 0.0610592,
+      "crownVertices": 413,
+      "crownBounds": [
+        [
+          -4.6966023,
+          0.0825857,
+          -0.0273777
+        ],
+        [
+          -4.6279378,
+          0.1383164,
+          0.0574585
+        ]
+      ],
+      "visibleMarginVertices": 64,
+      "visibleConcavityVertices": 81,
+      "signedRelief8PositiveFraction": 0.5103,
+      "signedRelief32PositiveFraction": 0.5103,
+      "concavityRelief90": 0.0006091,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-near-06",
+      "row": "upper-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.6137948,
+        0.0984237,
+        0.0544964
+      ],
+      "sourceHeadVertex": 30416,
+      "confidence": 0.6806,
+      "prominence": 0.0335245,
+      "protrusionHeight": 0.0584725,
+      "crownVertices": 325,
+      "crownBounds": [
+        [
+          -4.6354818,
+          0.0982769,
+          -0.0090476
+        ],
+        [
+          -4.5815105,
+          0.1490315,
+          0.0661475
+        ]
+      ],
+      "visibleMarginVertices": 58,
+      "visibleConcavityVertices": 67,
+      "signedRelief8PositiveFraction": 0.4789,
+      "signedRelief32PositiveFraction": 0.493,
+      "concavityRelief90": 0.00097084,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-near-07",
+      "row": "upper-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.5528698,
+        0.1048388,
+        0.0548064
+      ],
+      "sourceHeadVertex": 37090,
+      "confidence": 0.7063,
+      "prominence": 0.0421164,
+      "protrusionHeight": 0.0630162,
+      "crownVertices": 303,
+      "crownBounds": [
+        [
+          -4.5827494,
+          0.104791,
+          -0.0091482
+        ],
+        [
+          -4.5300918,
+          0.1593121,
+          0.0669294
+        ]
+      ],
+      "visibleMarginVertices": 41,
+      "visibleConcavityVertices": 47,
+      "signedRelief8PositiveFraction": 0.3623,
+      "signedRelief32PositiveFraction": 0.3472,
+      "concavityRelief90": 0.00089873,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-near-08",
+      "row": "upper-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.4986959,
+        0.1253202,
+        0.0517986
+      ],
+      "sourceHeadVertex": 42484,
+      "confidence": 0.7308,
+      "prominence": 0.0502564,
+      "protrusionHeight": 0.0515638,
+      "crownVertices": 196,
+      "crownBounds": [
+        [
+          -4.5250144,
+          0.1253202,
+          0.0204345
+        ],
+        [
+          -4.4942603,
+          0.1675236,
+          0.0664177
+        ]
+      ],
+      "visibleMarginVertices": 25,
+      "visibleConcavityVertices": 28,
+      "signedRelief8PositiveFraction": 0.2526,
+      "signedRelief32PositiveFraction": 0.2423,
+      "concavityRelief90": 0.00047779,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-far-01",
+      "row": "upper-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.879416,
+        -0.0594935,
+        -0.2724151
+      ],
+      "sourceHeadVertex": 6030,
+      "confidence": 0.7628,
+      "prominence": 0.0609369,
+      "protrusionHeight": 0.0859847,
+      "crownVertices": 893,
+      "crownBounds": [
+        [
+          -4.9277487,
+          -0.0596314,
+          -0.295561
+        ],
+        [
+          -4.8381066,
+          0.0185007,
+          -0.2053902
+        ]
+      ],
+      "visibleMarginVertices": 25,
+      "visibleConcavityVertices": 25,
+      "signedRelief8PositiveFraction": 0.3602,
+      "signedRelief32PositiveFraction": 0.3602,
+      "concavityRelief90": 0.00091084,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-far-02",
+      "row": "upper-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.8200393,
+        -0.0309944,
+        -0.3022701
+      ],
+      "sourceHeadVertex": 10681,
+      "confidence": 0.685,
+      "prominence": 0.034995,
+      "protrusionHeight": 0.0638474,
+      "crownVertices": 593,
+      "crownBounds": [
+        [
+          -4.8564324,
+          -0.0309944,
+          -0.3273275
+        ],
+        [
+          -4.7764578,
+          0.0255944,
+          -0.2387461
+        ]
+      ],
+      "visibleMarginVertices": 0,
+      "visibleConcavityVertices": 0,
+      "signedRelief8PositiveFraction": 0.2247,
+      "signedRelief32PositiveFraction": 0.2079,
+      "concavityRelief90": 0.00040472,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-far-03",
+      "row": "upper-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.7551422,
+        -0.023135,
+        -0.3167398
+      ],
+      "sourceHeadVertex": 17197,
+      "confidence": 0.6703,
+      "prominence": 0.0300942,
+      "protrusionHeight": 0.0648637,
+      "crownVertices": 511,
+      "crownBounds": [
+        [
+          -4.7917609,
+          -0.023135,
+          -0.3470593
+        ],
+        [
+          -4.7181697,
+          0.0320894,
+          -0.2591045
+        ]
+      ],
+      "visibleMarginVertices": 0,
+      "visibleConcavityVertices": 0,
+      "signedRelief8PositiveFraction": 0.0577,
+      "signedRelief32PositiveFraction": 0.0481,
+      "concavityRelief90": 0.0,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-far-04",
+      "row": "upper-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.7074857,
+        -0.0194932,
+        -0.3320621
+      ],
+      "sourceHeadVertex": 21569,
+      "confidence": 0.707,
+      "prominence": 0.0423408,
+      "protrusionHeight": 0.0683703,
+      "crownVertices": 589,
+      "crownBounds": [
+        [
+          -4.731986,
+          -0.0194932,
+          -0.365142
+        ],
+        [
+          -4.6603479,
+          0.042858,
+          -0.2693468
+        ]
+      ],
+      "visibleMarginVertices": 0,
+      "visibleConcavityVertices": 4,
+      "signedRelief8PositiveFraction": 0.1076,
+      "signedRelief32PositiveFraction": 0.1013,
+      "concavityRelief90": 0.0,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-far-05",
+      "row": "upper-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.6517463,
+        -0.037647,
+        -0.3385728
+      ],
+      "sourceHeadVertex": 26563,
+      "confidence": 0.7948,
+      "prominence": 0.0715985,
+      "protrusionHeight": 0.0948851,
+      "crownVertices": 649,
+      "crownBounds": [
+        [
+          -4.6672845,
+          -0.037647,
+          -0.370545
+        ],
+        [
+          -4.6041455,
+          0.0538457,
+          -0.2936648
+        ]
+      ],
+      "visibleMarginVertices": 35,
+      "visibleConcavityVertices": 58,
+      "signedRelief8PositiveFraction": 0.4378,
+      "signedRelief32PositiveFraction": 0.4332,
+      "concavityRelief90": 0.00056482,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-far-06",
+      "row": "upper-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.5582337,
+        -0.0265794,
+        -0.3403864
+      ],
+      "sourceHeadVertex": 36544,
+      "confidence": 0.8571,
+      "prominence": 0.0923574,
+      "protrusionHeight": 0.1084465,
+      "crownVertices": 1149,
+      "crownBounds": [
+        [
+          -4.611135,
+          -0.0616077,
+          -0.3806859
+        ],
+        [
+          -4.4717054,
+          0.0763078,
+          -0.3054458
+        ]
+      ],
+      "visibleMarginVertices": 114,
+      "visibleConcavityVertices": 132,
+      "signedRelief8PositiveFraction": 0.5683,
+      "signedRelief32PositiveFraction": 0.5956,
+      "concavityRelief90": 0.00061393,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-far-07",
+      "row": "upper-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.4803462,
+        0.0299994,
+        -0.3697023
+      ],
+      "sourceHeadVertex": 44278,
+      "confidence": 0.7549,
+      "prominence": 0.0583062,
+      "protrusionHeight": 0.0833223,
+      "crownVertices": 717,
+      "crownBounds": [
+        [
+          -4.5342498,
+          0.0292782,
+          -0.3948785
+        ],
+        [
+          -4.4483004,
+          0.1151845,
+          -0.3276656
+        ]
+      ],
+      "visibleMarginVertices": 106,
+      "visibleConcavityVertices": 160,
+      "signedRelief8PositiveFraction": 0.5451,
+      "signedRelief32PositiveFraction": 0.5625,
+      "concavityRelief90": 0.00059776,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-far-08",
+      "row": "upper-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.421062,
+        0.0382297,
+        -0.3709012
+      ],
+      "sourceHeadVertex": 50064,
+      "confidence": 0.8235,
+      "prominence": 0.0811642,
+      "protrusionHeight": 0.0990337,
+      "crownVertices": 592,
+      "crownBounds": [
+        [
+          -4.4619651,
+          0.0374817,
+          -0.4010995
+        ],
+        [
+          -4.4074349,
+          0.132684,
+          -0.3445338
+        ]
+      ],
+      "visibleMarginVertices": 48,
+      "visibleConcavityVertices": 72,
+      "signedRelief8PositiveFraction": 0.5551,
+      "signedRelief32PositiveFraction": 0.5805,
+      "concavityRelief90": 0.00064074,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "upper-far-09",
+      "row": "upper-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.3652678,
+        0.0521816,
+        -0.3832906
+      ],
+      "sourceHeadVertex": 55094,
+      "confidence": 0.86,
+      "prominence": 0.0943343,
+      "protrusionHeight": 0.1076141,
+      "crownVertices": 579,
+      "crownBounds": [
+        [
+          -4.4177508,
+          0.0515529,
+          -0.4051463
+        ],
+        [
+          -4.3609486,
+          0.1456682,
+          -0.3539589
+        ]
+      ],
+      "visibleMarginVertices": 63,
+      "visibleConcavityVertices": 117,
+      "signedRelief8PositiveFraction": 0.5455,
+      "signedRelief32PositiveFraction": 0.5508,
+      "concavityRelief90": 0.00049611,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-near-01",
+      "row": "lower-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.8222213,
+        -0.06869,
+        0.0098898
+      ],
+      "sourceHeadVertex": 10494,
+      "confidence": 0.6212,
+      "prominence": 0.0137236,
+      "protrusionHeight": 0.0455954,
+      "crownVertices": 254,
+      "crownBounds": [
+        [
+          -4.8281331,
+          -0.0964648,
+          -0.0299962
+        ],
+        [
+          -4.7708411,
+          -0.0667431,
+          0.0210401
+        ]
+      ],
+      "visibleMarginVertices": 24,
+      "visibleConcavityVertices": 38,
+      "signedRelief8PositiveFraction": 0.2992,
+      "signedRelief32PositiveFraction": 0.2803,
+      "concavityRelief90": 0.00029291,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-near-02",
+      "row": "lower-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.7696319,
+        -0.04061,
+        0.0252466
+      ],
+      "sourceHeadVertex": 15664,
+      "confidence": 0.6711,
+      "prominence": 0.0303588,
+      "protrusionHeight": 0.0567717,
+      "crownVertices": 280,
+      "crownBounds": [
+        [
+          -4.7803392,
+          -0.079846,
+          -0.0137802
+        ],
+        [
+          -4.7202969,
+          -0.0404236,
+          0.0369341
+        ]
+      ],
+      "visibleMarginVertices": 84,
+      "visibleConcavityVertices": 100,
+      "signedRelief8PositiveFraction": 0.5064,
+      "signedRelief32PositiveFraction": 0.4968,
+      "concavityRelief90": 0.0006051,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-near-03",
+      "row": "lower-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.7179885,
+        -0.012016,
+        0.0375692
+      ],
+      "sourceHeadVertex": 20607,
+      "confidence": 0.6643,
+      "prominence": 0.0281001,
+      "protrusionHeight": 0.068766,
+      "crownVertices": 344,
+      "crownBounds": [
+        [
+          -4.729394,
+          -0.0623133,
+          -0.0112554
+        ],
+        [
+          -4.6551914,
+          -0.0114866,
+          0.0465528
+        ]
+      ],
+      "visibleMarginVertices": 112,
+      "visibleConcavityVertices": 134,
+      "signedRelief8PositiveFraction": 0.4987,
+      "signedRelief32PositiveFraction": 0.5013,
+      "concavityRelief90": 0.00063597,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-near-04",
+      "row": "lower-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.669096,
+        0.0210755,
+        0.047635
+      ],
+      "sourceHeadVertex": 24837,
+      "confidence": 0.7195,
+      "prominence": 0.0465148,
+      "protrusionHeight": 0.0829413,
+      "crownVertices": 405,
+      "crownBounds": [
+        [
+          -4.6810207,
+          -0.0436862,
+          -0.0098174
+        ],
+        [
+          -4.6095991,
+          0.0219709,
+          0.0597909
+        ]
+      ],
+      "visibleMarginVertices": 104,
+      "visibleConcavityVertices": 122,
+      "signedRelief8PositiveFraction": 0.4527,
+      "signedRelief32PositiveFraction": 0.4757,
+      "concavityRelief90": 0.00062122,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-near-05",
+      "row": "lower-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.6212692,
+        0.053198,
+        0.0614326
+      ],
+      "sourceHeadVertex": 29657,
+      "confidence": 0.8057,
+      "prominence": 0.0752315,
+      "protrusionHeight": 0.0947374,
+      "crownVertices": 509,
+      "crownBounds": [
+        [
+          -4.6320047,
+          -0.0216803,
+          -0.0039248
+        ],
+        [
+          -4.5543799,
+          0.0544111,
+          0.0760147
+        ]
+      ],
+      "visibleMarginVertices": 92,
+      "visibleConcavityVertices": 106,
+      "signedRelief8PositiveFraction": 0.4741,
+      "signedRelief32PositiveFraction": 0.477,
+      "concavityRelief90": 0.00069059,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-near-06",
+      "row": "lower-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.568912,
+        0.0848683,
+        0.0594894
+      ],
+      "sourceHeadVertex": 35425,
+      "confidence": 0.8335,
+      "prominence": 0.0845011,
+      "protrusionHeight": 0.1041559,
+      "crownVertices": 532,
+      "crownBounds": [
+        [
+          -4.5805163,
+          -0.0038814,
+          -0.004947
+        ],
+        [
+          -4.5052958,
+          0.0852558,
+          0.078222
+        ]
+      ],
+      "visibleMarginVertices": 55,
+      "visibleConcavityVertices": 74,
+      "signedRelief8PositiveFraction": 0.5345,
+      "signedRelief32PositiveFraction": 0.4724,
+      "concavityRelief90": 0.00059148,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-near-07",
+      "row": "lower-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.5193095,
+        0.1141953,
+        0.0604089
+      ],
+      "sourceHeadVertex": 40401,
+      "confidence": 0.8438,
+      "prominence": 0.0879297,
+      "protrusionHeight": 0.1124019,
+      "crownVertices": 556,
+      "crownBounds": [
+        [
+          -4.5314021,
+          0.0176827,
+          0.0007787
+        ],
+        [
+          -4.454721,
+          0.1141953,
+          0.0799048
+        ]
+      ],
+      "visibleMarginVertices": 31,
+      "visibleConcavityVertices": 40,
+      "signedRelief8PositiveFraction": 0.5205,
+      "signedRelief32PositiveFraction": 0.4795,
+      "concavityRelief90": 0.00072549,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-near-08",
+      "row": "lower-near",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.4756899,
+        0.1400596,
+        0.0569627
+      ],
+      "sourceHeadVertex": 44777,
+      "confidence": 0.8214,
+      "prominence": 0.0804625,
+      "protrusionHeight": 0.1233068,
+      "crownVertices": 543,
+      "crownBounds": [
+        [
+          -4.4834156,
+          0.0348569,
+          0.0022749
+        ],
+        [
+          -4.4300561,
+          0.1400596,
+          0.077778
+        ]
+      ],
+      "visibleMarginVertices": 1,
+      "visibleConcavityVertices": 3,
+      "signedRelief8PositiveFraction": 0.3529,
+      "signedRelief32PositiveFraction": 0.2059,
+      "concavityRelief90": 0.00021476,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-far-01",
+      "row": "lower-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.7628555,
+        -0.0853585,
+        -0.2714733
+      ],
+      "sourceHeadVertex": 16396,
+      "confidence": 0.67,
+      "prominence": 0.030016,
+      "protrusionHeight": 0.0872126,
+      "crownVertices": 406,
+      "crownBounds": [
+        [
+          -4.7957568,
+          -0.1547374,
+          -0.2902919
+        ],
+        [
+          -4.7121062,
+          -0.0852487,
+          -0.2208346
+        ]
+      ],
+      "visibleMarginVertices": 7,
+      "visibleConcavityVertices": 7,
+      "signedRelief8PositiveFraction": 0.1056,
+      "signedRelief32PositiveFraction": 0.0932,
+      "concavityRelief90": 0.0,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-far-02",
+      "row": "lower-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.7051516,
+        -0.0762698,
+        -0.2870765
+      ],
+      "sourceHeadVertex": 21774,
+      "confidence": 0.6157,
+      "prominence": 0.0118883,
+      "protrusionHeight": 0.0802757,
+      "crownVertices": 294,
+      "crownBounds": [
+        [
+          -4.7174029,
+          -0.1444892,
+          -0.3005748
+        ],
+        [
+          -4.6447139,
+          -0.0757432,
+          -0.2395578
+        ]
+      ],
+      "visibleMarginVertices": 58,
+      "visibleConcavityVertices": 71,
+      "signedRelief8PositiveFraction": 0.4346,
+      "signedRelief32PositiveFraction": 0.4462,
+      "concavityRelief90": 0.00056983,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-far-03",
+      "row": "lower-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.6523852,
+        -0.0562539,
+        -0.3037091
+      ],
+      "sourceHeadVertex": 26497,
+      "confidence": 0.6351,
+      "prominence": 0.018352,
+      "protrusionHeight": 0.0844617,
+      "crownVertices": 403,
+      "crownBounds": [
+        [
+          -4.6654806,
+          -0.1270889,
+          -0.3184846
+        ],
+        [
+          -4.5822601,
+          -0.0562539,
+          -0.2504864
+        ]
+      ],
+      "visibleMarginVertices": 62,
+      "visibleConcavityVertices": 73,
+      "signedRelief8PositiveFraction": 0.4673,
+      "signedRelief32PositiveFraction": 0.4837,
+      "concavityRelief90": 0.00065197,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-far-04",
+      "row": "lower-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.5586166,
+        -0.0110729,
+        -0.3418188
+      ],
+      "sourceHeadVertex": 36508,
+      "confidence": 0.6599,
+      "prominence": 0.0266181,
+      "protrusionHeight": 0.1015121,
+      "crownVertices": 688,
+      "crownBounds": [
+        [
+          -4.6032176,
+          -0.0977104,
+          -0.3692638
+        ],
+        [
+          -4.4846277,
+          0.0336981,
+          -0.2651925
+        ]
+      ],
+      "visibleMarginVertices": 51,
+      "visibleConcavityVertices": 54,
+      "signedRelief8PositiveFraction": 0.3994,
+      "signedRelief32PositiveFraction": 0.393,
+      "concavityRelief90": 0.00072755,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-far-05",
+      "row": "lower-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.500176,
+        0.0184908,
+        -0.3537829
+      ],
+      "sourceHeadVertex": 42305,
+      "confidence": 0.7542,
+      "prominence": 0.0580574,
+      "protrusionHeight": 0.1095577,
+      "crownVertices": 417,
+      "crownBounds": [
+        [
+          -4.549809,
+          -0.0706151,
+          -0.3755909
+        ],
+        [
+          -4.4528918,
+          0.0501839,
+          -0.273247
+        ]
+      ],
+      "visibleMarginVertices": 3,
+      "visibleConcavityVertices": 3,
+      "signedRelief8PositiveFraction": 0.1711,
+      "signedRelief32PositiveFraction": 0.0921,
+      "concavityRelief90": 0.0,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-far-06",
+      "row": "lower-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.4472942,
+        0.0214205,
+        -0.3448238
+      ],
+      "sourceHeadVertex": 47574,
+      "confidence": 0.6685,
+      "prominence": 0.0295001,
+      "protrusionHeight": 0.0923923,
+      "crownVertices": 340,
+      "crownBounds": [
+        [
+          -4.4688706,
+          -0.0604337,
+          -0.3580502
+        ],
+        [
+          -4.4057536,
+          0.0217856,
+          -0.27328
+        ]
+      ],
+      "visibleMarginVertices": 13,
+      "visibleConcavityVertices": 15,
+      "signedRelief8PositiveFraction": 0.4228,
+      "signedRelief32PositiveFraction": 0.3659,
+      "concavityRelief90": 0.00031062,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    },
+    {
+      "id": "lower-far-07",
+      "row": "lower-far",
+      "kind": "visible crown candidate",
+      "confirmedToothIdentity": false,
+      "landmark": [
+        -4.4004216,
+        0.0210931,
+        -0.3381602
+      ],
+      "sourceHeadVertex": 51745,
+      "confidence": 0.6385,
+      "prominence": 0.0194912,
+      "protrusionHeight": 0.0742533,
+      "crownVertices": 284,
+      "crownBounds": [
+        [
+          -4.4210863,
+          -0.0429353,
+          -0.3485969
+        ],
+        [
+          -4.3700223,
+          0.021761,
+          -0.2782909
+        ]
+      ],
+      "visibleMarginVertices": 10,
+      "visibleConcavityVertices": 13,
+      "signedRelief8PositiveFraction": 0.4125,
+      "signedRelief32PositiveFraction": 0.35,
+      "concavityRelief90": 0.00033142,
+      "socketInterior": "unknown: external fused mesh contains no internal socket/root data"
+    }
+  ],
+  "validation": {
+    "nativeCoordinatesUnchanged": true,
+    "nativeTrianglesUnchanged": true,
+    "nativeHeadVertices": 234346,
+    "nativeHeadTriangles": 468234,
+    "finiteWeights": true,
+    "range": [
+      0.0,
+      0.8600000000000001
+    ],
+    "candidateCount": 32,
+    "channelVerticesOverPoint1": [
+      16126,
+      1654,
+      2018
+    ],
+    "nativeEdgeLengthQuantiles": [
+      0.00309516,
+      0.00527996,
+      0.01080823
+    ],
+    "nativeNeighborNormalAngleQuantiles": [
+      6.0871,
+      17.3733,
+      22.4646,
+      34.7896
+    ],
+    "measurementIterations": [
+      8,
+      32
+    ],
+    "measurementSelfWeight": 0.65,
+    "measurementDisplacementNeverExported": true
+  },
+  "display": {
+    "default": "native bone material; evidence overlay opt-in",
+    "palette": {
+      "crown": "#e6c184",
+      "visibleMargin": "#7bc9ba",
+      "visibleConcavity": "#8eadd0"
+    },
+    "maximumOverlayOpacity": 0.52,
+    "rule": "Use max(crown,visibleMargin,visibleConcavity) as a soft continuous overlay. No position displacement, socket carving, or broad dental rail coloring.",
+    "labels": {
+      "crown": "Visible crown candidate",
+      "visibleMargin": "Visible margin candidate",
+      "visibleConcavity": "Measured surface depression candidate"
+    }
+  }
+}

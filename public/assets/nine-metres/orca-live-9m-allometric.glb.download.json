@@ -1,0 +1,33 @@
+{
+  "schema": "orca-live-checked-download-1",
+  "fileName": "orca-live-9m-allometric.glb",
+  "bytes": 76296340,
+  "sha256": "fd82c3bfd2941dcd2439e56f56a3dd5eb629963a2815e8842a5263ec17915bd4",
+  "parts": [
+    {
+      "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-live-9m-allometric.glb.part00.bin",
+      "bytes": 16777216,
+      "sha256": "ea4f9165c41ba22b1b454e4ef1318ca69976190fd03dd51b49ef960faf8187c7"
+    },
+    {
+      "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-live-9m-allometric.glb.part01.bin",
+      "bytes": 16777216,
+      "sha256": "a17a0b77a759f68dedab624cdaa7600de21ecec8b0473f40b376d823c81e3053"
+    },
+    {
+      "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-live-9m-allometric.glb.part02.bin",
+      "bytes": 16777216,
+      "sha256": "8c59043c559900f728a44acf9edad4a0967d924473d3dfb5ddcc7e8448018fa0"
+    },
+    {
+      "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-live-9m-allometric.glb.part03.bin",
+      "bytes": 16777216,
+      "sha256": "4aea43efc232b3acfbd43a882c156da41d50b582cecc9107108ba22e4f4e6277"
+    },
+    {
+      "url": "https://mx2d8chgmefm4bhz.public.blob.vercel-storage.com/orca-live/expansion-v1/orca-live-9m-allometric.glb.part04.bin",
+      "bytes": 9187476,
+      "sha256": "5f9d34caeec3c812733bc9f07996b281a833a4f58a485e62b8eb0bd9e7e56a95"
+    }
+  ]
+}

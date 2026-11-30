@@ -1,0 +1,1328 @@
+{
+  "schema": "orca-recording-display-validation-1",
+  "meaning": "Actual-track figures quantify presentation variation and correction only. There is no independently measured clean body-orientation ground truth; none of these reductions proves more accurate animal motion.",
+  "depthCaveat": "Negative depth is a calibrated sensor reading relative to its reference, not an out-of-water label.",
+  "sourceSha256": "8b83e663a55bf52deb7b52884014d9da26a352609aba92c74fd4e70967df7ce2",
+  "sampleRateHz": 50.0,
+  "angularAccelerationDefinition": "RMS magnitude of consecutive spatial quaternion-log increments, second finite difference multiplied by sampleRateHz squared; degrees per second squared.",
+  "wholeRecord": {
+    "sampleIntervalHalfOpen": [
+      0,
+      58291
+    ],
+    "negativeDepthSamplePercent": 1.6023056732600232,
+    "depthAboveHalfMetreSamplePercent": 92.74845173354377,
+    "presentationRepairOrRecoverySamplePercent": 1.214595735190681,
+    "profiles": {
+      "raw": {
+        "samples": 58291,
+        "totalAngularVariationDegrees": 78566.94060081386,
+        "stepDegreesMedian": 0.7641722461251608,
+        "stepDegreesP99": 9.182197531656547,
+        "stepDegreesMax": 178.25110279042667,
+        "stepsOver20Degrees": 201,
+        "stepsOver90Degrees": 16,
+        "angularAccelerationRMSDegreesPerSecondSquared": 11913.43486005264
+      },
+      "mild": {
+        "samples": 58291,
+        "totalAngularVariationDegrees": 54434.37784713361,
+        "stepDegreesMedian": 0.4938169698994732,
+        "stepDegreesP99": 7.013881694704994,
+        "stepDegreesMax": 170.26784380054525,
+        "stepsOver20Degrees": 166,
+        "stepsOver90Degrees": 15,
+        "angularAccelerationRMSDegreesPerSecondSquared": 10185.30113205865
+      },
+      "recording": {
+        "samples": 58291,
+        "totalAngularVariationDegrees": 43432.75205240008,
+        "stepDegreesMedian": 0.4926313604540933,
+        "stepDegreesP99": 3.9776620336382127,
+        "stepDegreesMax": 21.099378679075024,
+        "stepsOver20Degrees": 2,
+        "stepsOver90Degrees": 0,
+        "angularAccelerationRMSDegreesPerSecondSquared": 2033.210384808275
+      }
+    },
+    "recordingVersusRaw": {
+      "totalAngularVariationReductionPercent": 44.718794291513795,
+      "angularAccelerationRMSReductionPercent": 82.93346621950396,
+      "displayCorrectionDegreesRMS": 5.412586982693699,
+      "displayCorrectionDegreesP99": 8.11665094560576,
+      "displayCorrectionDegreesMax": 178.84197280392215
+    }
+  },
+  "dives": [
+    {
+      "id": "1",
+      "startSeconds": 0.2,
+      "endSeconds": 75.4,
+      "durationSeconds": 75.2,
+      "sampleIntervalHalfOpen": [
+        10,
+        3771
+      ],
+      "negativeDepthSamplePercent": 1.0103695825578303,
+      "depthAboveHalfMetreSamplePercent": 97.12842329167775,
+      "presentationRepairOrRecoverySamplePercent": 2.472746609944164,
+      "profiles": {
+        "raw": {
+          "samples": 3761,
+          "totalAngularVariationDegrees": 8681.402277604537,
+          "stepDegreesMedian": 1.3068564670693892,
+          "stepDegreesP99": 21.026879144248678,
+          "stepDegreesMax": 178.25110279042667,
+          "stepsOver20Degrees": 40,
+          "stepsOver90Degrees": 5,
+          "angularAccelerationRMSDegreesPerSecondSquared": 22556.872839344596
+        },
+        "mild": {
+          "samples": 3761,
+          "totalAngularVariationDegrees": 5192.913215458125,
+          "stepDegreesMedian": 0.5982723326743348,
+          "stepDegreesP99": 16.456456281504533,
+          "stepDegreesMax": 170.26784380054525,
+          "stepsOver20Degrees": 34,
+          "stepsOver90Degrees": 5,
+          "angularAccelerationRMSDegreesPerSecondSquared": 19549.57982486907
+        },
+        "recording": {
+          "samples": 3761,
+          "totalAngularVariationDegrees": 3092.4024803548728,
+          "stepDegreesMedian": 0.5861464562190392,
+          "stepDegreesP99": 3.6053018655647207,
+          "stepDegreesMax": 16.763768125891655,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2815.0128032920497
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 64.37899798362805,
+        "angularAccelerationRMSReductionPercent": 87.52037650191478,
+        "displayCorrectionDegreesRMS": 9.94154439575395,
+        "displayCorrectionDegreesP99": 43.16963760966132,
+        "displayCorrectionDegreesMax": 165.38692594633739
+      }
+    },
+    {
+      "id": "2",
+      "startSeconds": 76.2,
+      "endSeconds": 102.2,
+      "durationSeconds": 26.0,
+      "sampleIntervalHalfOpen": [
+        3810,
+        5111
+      ],
+      "negativeDepthSamplePercent": 0.0,
+      "depthAboveHalfMetreSamplePercent": 95.77248270561107,
+      "presentationRepairOrRecoverySamplePercent": 3.1514219830899313,
+      "profiles": {
+        "raw": {
+          "samples": 1301,
+          "totalAngularVariationDegrees": 2305.998358872002,
+          "stepDegreesMedian": 0.8129282628593513,
+          "stepDegreesP99": 24.762414415016487,
+          "stepDegreesMax": 109.11070753474046,
+          "stepsOver20Degrees": 18,
+          "stepsOver90Degrees": 1,
+          "angularAccelerationRMSDegreesPerSecondSquared": 13859.703227168768
+        },
+        "mild": {
+          "samples": 1301,
+          "totalAngularVariationDegrees": 1665.5930032624083,
+          "stepDegreesMedian": 0.4520401104056617,
+          "stepDegreesP99": 20.768980932693932,
+          "stepDegreesMax": 101.30881929779287,
+          "stepsOver20Degrees": 16,
+          "stepsOver90Degrees": 1,
+          "angularAccelerationRMSDegreesPerSecondSquared": 11924.66244583485
+        },
+        "recording": {
+          "samples": 1301,
+          "totalAngularVariationDegrees": 964.9262476645545,
+          "stepDegreesMedian": 0.45196178540431803,
+          "stepDegreesP99": 6.278263609316469,
+          "stepDegreesMax": 10.400944209133407,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2029.0102815078658
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 58.15581377358152,
+        "angularAccelerationRMSReductionPercent": 85.36036271303085,
+        "displayCorrectionDegreesRMS": 7.431050464858235,
+        "displayCorrectionDegreesP99": 40.23171897438949,
+        "displayCorrectionDegreesMax": 98.13023449539459
+      }
+    },
+    {
+      "id": "3",
+      "startSeconds": 102.8,
+      "endSeconds": 108.2,
+      "durationSeconds": 5.400000000000006,
+      "sampleIntervalHalfOpen": [
+        5140,
+        5411
+      ],
+      "negativeDepthSamplePercent": 0.7380073800738007,
+      "depthAboveHalfMetreSamplePercent": 73.06273062730627,
+      "presentationRepairOrRecoverySamplePercent": 1.107011070110701,
+      "profiles": {
+        "raw": {
+          "samples": 271,
+          "totalAngularVariationDegrees": 690.3701567104548,
+          "stepDegreesMedian": 1.9923187469102879,
+          "stepDegreesP99": 9.436165238979655,
+          "stepDegreesMax": 10.11417404265138,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 8512.115778431835
+        },
+        "mild": {
+          "samples": 271,
+          "totalAngularVariationDegrees": 467.48951572342156,
+          "stepDegreesMedian": 1.4678130077085827,
+          "stepDegreesP99": 5.7082601279008935,
+          "stepDegreesMax": 6.691595995288819,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 4144.344714908194
+        },
+        "recording": {
+          "samples": 271,
+          "totalAngularVariationDegrees": 453.0788149246325,
+          "stepDegreesMedian": 1.4201585196025786,
+          "stepDegreesP99": 5.634831369293397,
+          "stepDegreesMax": 6.691595995288819,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 3831.189328283845
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 34.3716105743174,
+        "angularAccelerationRMSReductionPercent": 54.99133907469413,
+        "displayCorrectionDegreesRMS": 1.5527468704177092,
+        "displayCorrectionDegreesP99": 3.882214771458142,
+        "displayCorrectionDegreesMax": 12.13250475456475
+      }
+    },
+    {
+      "id": "4",
+      "startSeconds": 109.0,
+      "endSeconds": 137.2,
+      "durationSeconds": 28.19999999999999,
+      "sampleIntervalHalfOpen": [
+        5450,
+        6861
+      ],
+      "negativeDepthSamplePercent": 2.0552799433026223,
+      "depthAboveHalfMetreSamplePercent": 92.41672572643516,
+      "presentationRepairOrRecoverySamplePercent": 0.21261516654854712,
+      "profiles": {
+        "raw": {
+          "samples": 1411,
+          "totalAngularVariationDegrees": 1962.3877850802196,
+          "stepDegreesMedian": 1.0114240368158098,
+          "stepDegreesP99": 6.101283401376347,
+          "stepDegreesMax": 16.951975915400368,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 6621.741719074961
+        },
+        "mild": {
+          "samples": 1411,
+          "totalAngularVariationDegrees": 911.444323634278,
+          "stepDegreesMedian": 0.4338090273659236,
+          "stepDegreesP99": 3.20407885681826,
+          "stepDegreesMax": 11.298824741568046,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2272.6962385836923
+        },
+        "recording": {
+          "samples": 1411,
+          "totalAngularVariationDegrees": 894.1241013069526,
+          "stepDegreesMedian": 0.4332542560424664,
+          "stepDegreesP99": 3.1318734990183774,
+          "stepDegreesMax": 10.0758782426225,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2247.7327552933198
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 54.436930962123675,
+        "angularAccelerationRMSReductionPercent": 66.05526384669498,
+        "displayCorrectionDegreesRMS": 0.9230232272572761,
+        "displayCorrectionDegreesP99": 2.8393258683946514,
+        "displayCorrectionDegreesMax": 11.531613737678594
+      }
+    },
+    {
+      "id": "5",
+      "startSeconds": 142.4,
+      "endSeconds": 163.6,
+      "durationSeconds": 21.19999999999999,
+      "sampleIntervalHalfOpen": [
+        7120,
+        8181
+      ],
+      "negativeDepthSamplePercent": 3.2045240339302548,
+      "depthAboveHalfMetreSamplePercent": 92.93119698397739,
+      "presentationRepairOrRecoverySamplePercent": 2.7332704995287465,
+      "profiles": {
+        "raw": {
+          "samples": 1061,
+          "totalAngularVariationDegrees": 2070.6481276355453,
+          "stepDegreesMedian": 1.182268475851133,
+          "stepDegreesP99": 15.85210252469568,
+          "stepDegreesMax": 85.43985505130988,
+          "stepsOver20Degrees": 4,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 10320.329763593525
+        },
+        "mild": {
+          "samples": 1061,
+          "totalAngularVariationDegrees": 1365.2227758630738,
+          "stepDegreesMedian": 0.6275165323667324,
+          "stepDegreesP99": 15.189369786105932,
+          "stepDegreesMax": 85.0337385659351,
+          "stepsOver20Degrees": 4,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 7315.579047361178
+        },
+        "recording": {
+          "samples": 1061,
+          "totalAngularVariationDegrees": 957.4925574018272,
+          "stepDegreesMedian": 0.6258614303853809,
+          "stepDegreesP99": 4.105492801949305,
+          "stepDegreesMax": 20.422064845367217,
+          "stepsOver20Degrees": 1,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 3067.8932458571367
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 53.75879925600013,
+        "angularAccelerationRMSReductionPercent": 70.27330215087139,
+        "displayCorrectionDegreesRMS": 8.810002879137825,
+        "displayCorrectionDegreesP99": 31.68610348856536,
+        "displayCorrectionDegreesMax": 146.35762013240833
+      }
+    },
+    {
+      "id": "6",
+      "startSeconds": 170.2,
+      "endSeconds": 240.4,
+      "durationSeconds": 70.20000000000002,
+      "sampleIntervalHalfOpen": [
+        8510,
+        12021
+      ],
+      "negativeDepthSamplePercent": 0.0,
+      "depthAboveHalfMetreSamplePercent": 98.06322984904585,
+      "presentationRepairOrRecoverySamplePercent": 0.0,
+      "profiles": {
+        "raw": {
+          "samples": 3511,
+          "totalAngularVariationDegrees": 3245.3296548977974,
+          "stepDegreesMedian": 0.5991349777206789,
+          "stepDegreesP99": 4.711653741354685,
+          "stepDegreesMax": 7.594903239740764,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 4023.0974353933693
+        },
+        "mild": {
+          "samples": 3511,
+          "totalAngularVariationDegrees": 1949.7094092317893,
+          "stepDegreesMedian": 0.37204874961859535,
+          "stepDegreesP99": 2.962480765117826,
+          "stepDegreesMax": 5.585652050399767,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1553.7860806857689
+        },
+        "recording": {
+          "samples": 3511,
+          "totalAngularVariationDegrees": 1949.7094092317893,
+          "stepDegreesMedian": 0.37204874961859535,
+          "stepDegreesP99": 2.962480765117826,
+          "stepDegreesMax": 5.585652050399767,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1553.7860806857689
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 39.92260828451371,
+        "angularAccelerationRMSReductionPercent": 61.37836317320405,
+        "displayCorrectionDegreesRMS": 0.5337431970825269,
+        "displayCorrectionDegreesP99": 1.9563960759187848,
+        "displayCorrectionDegreesMax": 3.3719396301189706
+      }
+    },
+    {
+      "id": "7",
+      "startSeconds": 244.4,
+      "endSeconds": 267.4,
+      "durationSeconds": 22.99999999999997,
+      "sampleIntervalHalfOpen": [
+        12220,
+        13371
+      ],
+      "negativeDepthSamplePercent": 0.5212858384013901,
+      "depthAboveHalfMetreSamplePercent": 92.00695047784535,
+      "presentationRepairOrRecoverySamplePercent": 0.6950477845351868,
+      "profiles": {
+        "raw": {
+          "samples": 1151,
+          "totalAngularVariationDegrees": 1449.5071245936626,
+          "stepDegreesMedian": 0.7538447702828264,
+          "stepDegreesP99": 7.754170883242118,
+          "stepDegreesMax": 14.81026969409511,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 4823.52750835424
+        },
+        "mild": {
+          "samples": 1151,
+          "totalAngularVariationDegrees": 1014.7844194387623,
+          "stepDegreesMedian": 0.5211127627684025,
+          "stepDegreesP99": 5.664748458915333,
+          "stepDegreesMax": 8.399736561636654,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2506.653522722835
+        },
+        "recording": {
+          "samples": 1151,
+          "totalAngularVariationDegrees": 980.6762255052851,
+          "stepDegreesMedian": 0.5211127627684025,
+          "stepDegreesP99": 5.3636410151579605,
+          "stepDegreesMax": 6.571089133126387,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2146.631818592028
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 32.344159689439536,
+        "angularAccelerationRMSReductionPercent": 55.49663985798545,
+        "displayCorrectionDegreesRMS": 1.2003322847109288,
+        "displayCorrectionDegreesP99": 3.2793075816550363,
+        "displayCorrectionDegreesMax": 17.262186136604296
+      }
+    },
+    {
+      "id": "8",
+      "startSeconds": 268.6,
+      "endSeconds": 287.6,
+      "durationSeconds": 19.0,
+      "sampleIntervalHalfOpen": [
+        13430,
+        14381
+      ],
+      "negativeDepthSamplePercent": 2.3133543638275498,
+      "depthAboveHalfMetreSamplePercent": 90.11566771819138,
+      "presentationRepairOrRecoverySamplePercent": 0.4206098843322818,
+      "profiles": {
+        "raw": {
+          "samples": 951,
+          "totalAngularVariationDegrees": 1816.6482111681607,
+          "stepDegreesMedian": 1.5068519476066475,
+          "stepDegreesP99": 6.91662467762395,
+          "stepDegreesMax": 14.137445096984301,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 7660.566341958315
+        },
+        "mild": {
+          "samples": 951,
+          "totalAngularVariationDegrees": 1041.9196210630446,
+          "stepDegreesMedian": 0.7992266832033221,
+          "stepDegreesP99": 4.525975128163482,
+          "stepDegreesMax": 9.762773699494536,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2866.6555161189594
+        },
+        "recording": {
+          "samples": 951,
+          "totalAngularVariationDegrees": 1011.8127966382198,
+          "stepDegreesMedian": 0.7965763761726028,
+          "stepDegreesP99": 4.312828492300662,
+          "stepDegreesMax": 5.43825135749421,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2602.36081954659
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 44.30331693181295,
+        "angularAccelerationRMSReductionPercent": 66.02913279018307,
+        "displayCorrectionDegreesRMS": 1.404953345718849,
+        "displayCorrectionDegreesP99": 3.1076785075044295,
+        "displayCorrectionDegreesMax": 22.952175416071558
+      }
+    },
+    {
+      "id": "9",
+      "startSeconds": 288.0,
+      "endSeconds": 323.4,
+      "durationSeconds": 35.39999999999998,
+      "sampleIntervalHalfOpen": [
+        14400,
+        16171
+      ],
+      "negativeDepthSamplePercent": 1.185770750988142,
+      "depthAboveHalfMetreSamplePercent": 93.90175042348955,
+      "presentationRepairOrRecoverySamplePercent": 0.9034443817052512,
+      "profiles": {
+        "raw": {
+          "samples": 1771,
+          "totalAngularVariationDegrees": 2728.783625969055,
+          "stepDegreesMedian": 1.1017906847684422,
+          "stepDegreesP99": 8.164346212543965,
+          "stepDegreesMax": 29.542863585109938,
+          "stepsOver20Degrees": 3,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 6977.5756318222175
+        },
+        "mild": {
+          "samples": 1771,
+          "totalAngularVariationDegrees": 1711.2276301147363,
+          "stepDegreesMedian": 0.6310546301037172,
+          "stepDegreesP99": 5.7469448117146795,
+          "stepDegreesMax": 21.79650001114797,
+          "stepsOver20Degrees": 1,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 3558.9098366410485
+        },
+        "recording": {
+          "samples": 1771,
+          "totalAngularVariationDegrees": 1599.9836326285808,
+          "stepDegreesMedian": 0.6276707418698537,
+          "stepDegreesP99": 4.483733631777306,
+          "stepDegreesMax": 8.20171000173627,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2247.4546324880803
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 41.36641625220874,
+        "angularAccelerationRMSReductionPercent": 67.79032215375429,
+        "displayCorrectionDegreesRMS": 1.5364629287976976,
+        "displayCorrectionDegreesP99": 3.999996765983723,
+        "displayCorrectionDegreesMax": 25.558249077477207
+      }
+    },
+    {
+      "id": "10",
+      "startSeconds": 324.2,
+      "endSeconds": 452.0,
+      "durationSeconds": 127.80000000000001,
+      "sampleIntervalHalfOpen": [
+        16210,
+        22601
+      ],
+      "negativeDepthSamplePercent": 0.3129400719762166,
+      "depthAboveHalfMetreSamplePercent": 98.2788296041308,
+      "presentationRepairOrRecoverySamplePercent": 0.32858707557502737,
+      "profiles": {
+        "raw": {
+          "samples": 6391,
+          "totalAngularVariationDegrees": 7600.266035163696,
+          "stepDegreesMedian": 0.8552943870147807,
+          "stepDegreesP99": 5.606050841360422,
+          "stepDegreesMax": 15.94401505553166,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 3729.241161744379
+        },
+        "mild": {
+          "samples": 6391,
+          "totalAngularVariationDegrees": 5622.0973298902245,
+          "stepDegreesMedian": 0.630666396370571,
+          "stepDegreesP99": 4.197406359832412,
+          "stepDegreesMax": 12.499476805835206,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1831.548192224511
+        },
+        "recording": {
+          "samples": 6391,
+          "totalAngularVariationDegrees": 5571.559990806512,
+          "stepDegreesMedian": 0.6302490679161146,
+          "stepDegreesP99": 3.9618364486223054,
+          "stepDegreesMax": 12.722211766809076,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1837.5352335861069
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 26.692566220328217,
+        "angularAccelerationRMSReductionPercent": 50.72629647993624,
+        "displayCorrectionDegreesRMS": 0.9515305208587695,
+        "displayCorrectionDegreesP99": 2.222080433978577,
+        "displayCorrectionDegreesMax": 21.125484173982123
+      }
+    },
+    {
+      "id": "11",
+      "startSeconds": 453.2,
+      "endSeconds": 477.6,
+      "durationSeconds": 24.400000000000034,
+      "sampleIntervalHalfOpen": [
+        22660,
+        23881
+      ],
+      "negativeDepthSamplePercent": 2.620802620802621,
+      "depthAboveHalfMetreSamplePercent": 93.03849303849304,
+      "presentationRepairOrRecoverySamplePercent": 0.7371007371007371,
+      "profiles": {
+        "raw": {
+          "samples": 1221,
+          "totalAngularVariationDegrees": 2449.805724793883,
+          "stepDegreesMedian": 1.5293294003300986,
+          "stepDegreesP99": 8.126593727123351,
+          "stepDegreesMax": 13.103499710281723,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 8616.328061585908
+        },
+        "mild": {
+          "samples": 1221,
+          "totalAngularVariationDegrees": 1289.38976319534,
+          "stepDegreesMedian": 0.7791460667841765,
+          "stepDegreesP99": 4.811608843183172,
+          "stepDegreesMax": 7.0877795105959835,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 3198.3489333881735
+        },
+        "recording": {
+          "samples": 1221,
+          "totalAngularVariationDegrees": 1256.345496136914,
+          "stepDegreesMedian": 0.778697600858749,
+          "stepDegreesP99": 4.492584319721527,
+          "stepDegreesMax": 6.90488598707891,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 3103.1425631693537
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 48.716525419883325,
+        "angularAccelerationRMSReductionPercent": 63.98532482759025,
+        "displayCorrectionDegreesRMS": 1.244012546018714,
+        "displayCorrectionDegreesP99": 3.9528984277147403,
+        "displayCorrectionDegreesMax": 11.719568172103582
+      }
+    },
+    {
+      "id": "12",
+      "startSeconds": 478.0,
+      "endSeconds": 501.0,
+      "durationSeconds": 23.0,
+      "sampleIntervalHalfOpen": [
+        23900,
+        25051
+      ],
+      "negativeDepthSamplePercent": 0.9556907037358819,
+      "depthAboveHalfMetreSamplePercent": 91.39878366637706,
+      "presentationRepairOrRecoverySamplePercent": 0.0,
+      "profiles": {
+        "raw": {
+          "samples": 1151,
+          "totalAngularVariationDegrees": 1200.2882709214387,
+          "stepDegreesMedian": 0.7494638846936605,
+          "stepDegreesP99": 5.062027499902881,
+          "stepDegreesMax": 12.207565861397306,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 3457.78632369949
+        },
+        "mild": {
+          "samples": 1151,
+          "totalAngularVariationDegrees": 850.8151671371347,
+          "stepDegreesMedian": 0.5433323761870759,
+          "stepDegreesP99": 3.9707200124804145,
+          "stepDegreesMax": 8.565603405289288,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1671.8572514091356
+        },
+        "recording": {
+          "samples": 1151,
+          "totalAngularVariationDegrees": 850.8151671371347,
+          "stepDegreesMedian": 0.5433323761870759,
+          "stepDegreesP99": 3.9707200124804145,
+          "stepDegreesMax": 8.565603405289288,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1671.8572514091356
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 29.115764291857992,
+        "angularAccelerationRMSReductionPercent": 51.64949204783673,
+        "displayCorrectionDegreesRMS": 0.5769368862978201,
+        "displayCorrectionDegreesP99": 2.2042347016422545,
+        "displayCorrectionDegreesMax": 3.791757488005276
+      }
+    },
+    {
+      "id": "13",
+      "startSeconds": 502.0,
+      "endSeconds": 523.4,
+      "durationSeconds": 21.399999999999977,
+      "sampleIntervalHalfOpen": [
+        25100,
+        26171
+      ],
+      "negativeDepthSamplePercent": 2.6143790849673203,
+      "depthAboveHalfMetreSamplePercent": 88.88888888888889,
+      "presentationRepairOrRecoverySamplePercent": 1.5873015873015872,
+      "profiles": {
+        "raw": {
+          "samples": 1071,
+          "totalAngularVariationDegrees": 1354.2828990783446,
+          "stepDegreesMedian": 0.7345837778893642,
+          "stepDegreesP99": 10.552877063853629,
+          "stepDegreesMax": 18.97038399234248,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 4780.478953916132
+        },
+        "mild": {
+          "samples": 1071,
+          "totalAngularVariationDegrees": 1012.1921765034604,
+          "stepDegreesMedian": 0.5552132091446471,
+          "stepDegreesP99": 8.053476614032355,
+          "stepDegreesMax": 16.441691050233167,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 3008.7467019283727
+        },
+        "recording": {
+          "samples": 1071,
+          "totalAngularVariationDegrees": 878.8763585336949,
+          "stepDegreesMedian": 0.5539276359191136,
+          "stepDegreesP99": 4.044324020706508,
+          "stepDegreesMax": 8.19982485710321,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1902.1281164084464
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 35.1039314509684,
+        "angularAccelerationRMSReductionPercent": 60.210511650715716,
+        "displayCorrectionDegreesRMS": 2.3734096398038234,
+        "displayCorrectionDegreesP99": 11.907955813746696,
+        "displayCorrectionDegreesMax": 32.78702313379731
+      }
+    },
+    {
+      "id": "14",
+      "startSeconds": 523.8,
+      "endSeconds": 695.4,
+      "durationSeconds": 171.60000000000002,
+      "sampleIntervalHalfOpen": [
+        26190,
+        34771
+      ],
+      "negativeDepthSamplePercent": 0.24472672182729288,
+      "depthAboveHalfMetreSamplePercent": 98.7414054306025,
+      "presentationRepairOrRecoverySamplePercent": 0.04661461368138912,
+      "profiles": {
+        "raw": {
+          "samples": 8581,
+          "totalAngularVariationDegrees": 7204.033070703038,
+          "stepDegreesMedian": 0.6135860287721404,
+          "stepDegreesP99": 4.27246262268796,
+          "stepDegreesMax": 15.45722599464178,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 3003.4490086393876
+        },
+        "mild": {
+          "samples": 8581,
+          "totalAngularVariationDegrees": 4927.931414308005,
+          "stepDegreesMedian": 0.3933160344299075,
+          "stepDegreesP99": 3.142132074697382,
+          "stepDegreesMax": 11.416320242672553,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1403.1382166134208
+        },
+        "recording": {
+          "samples": 8581,
+          "totalAngularVariationDegrees": 4900.729445099407,
+          "stepDegreesMedian": 0.3933160344299075,
+          "stepDegreesP99": 3.075148017982186,
+          "stepDegreesMax": 11.416320242672553,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1361.807451786637
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 31.97241882426357,
+        "angularAccelerationRMSReductionPercent": 54.658545962677806,
+        "displayCorrectionDegreesRMS": 0.5629227269666853,
+        "displayCorrectionDegreesP99": 1.6333346324911702,
+        "displayCorrectionDegreesMax": 19.213065959577992
+      }
+    },
+    {
+      "id": "15",
+      "startSeconds": 696.4,
+      "endSeconds": 718.8,
+      "durationSeconds": 22.399999999999977,
+      "sampleIntervalHalfOpen": [
+        34820,
+        35941
+      ],
+      "negativeDepthSamplePercent": 0.8028545941123997,
+      "depthAboveHalfMetreSamplePercent": 88.58162355040142,
+      "presentationRepairOrRecoverySamplePercent": 0.0,
+      "profiles": {
+        "raw": {
+          "samples": 1121,
+          "totalAngularVariationDegrees": 786.2958880022081,
+          "stepDegreesMedian": 0.5849282151115279,
+          "stepDegreesP99": 2.3921937899455754,
+          "stepDegreesMax": 3.7632854089207286,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2355.192016103833
+        },
+        "mild": {
+          "samples": 1121,
+          "totalAngularVariationDegrees": 536.6687549933979,
+          "stepDegreesMedian": 0.3786140447505618,
+          "stepDegreesP99": 1.750402830638411,
+          "stepDegreesMax": 2.501463024575423,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 870.3800005905772
+        },
+        "recording": {
+          "samples": 1121,
+          "totalAngularVariationDegrees": 536.6687549933979,
+          "stepDegreesMedian": 0.3786140447505618,
+          "stepDegreesP99": 1.750402830638411,
+          "stepDegreesMax": 2.501463024575423,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 870.3800005905772
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 31.74722605291168,
+        "angularAccelerationRMSReductionPercent": 63.0442021440597,
+        "displayCorrectionDegreesRMS": 0.33374305239405294,
+        "displayCorrectionDegreesP99": 0.9138123091319967,
+        "displayCorrectionDegreesMax": 1.5705377341728757
+      }
+    },
+    {
+      "id": "16",
+      "startSeconds": 721.6,
+      "endSeconds": 740.4,
+      "durationSeconds": 18.799999999999955,
+      "sampleIntervalHalfOpen": [
+        36080,
+        37021
+      ],
+      "negativeDepthSamplePercent": 0.0,
+      "depthAboveHalfMetreSamplePercent": 94.58023379383634,
+      "presentationRepairOrRecoverySamplePercent": 0.0,
+      "profiles": {
+        "raw": {
+          "samples": 941,
+          "totalAngularVariationDegrees": 563.7735335813719,
+          "stepDegreesMedian": 0.49242837666904243,
+          "stepDegreesP99": 2.004893235641613,
+          "stepDegreesMax": 3.1917033497625784,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2020.1012789939396
+        },
+        "mild": {
+          "samples": 941,
+          "totalAngularVariationDegrees": 380.2910943594741,
+          "stepDegreesMedian": 0.3176466317242347,
+          "stepDegreesP99": 1.3913719077502364,
+          "stepDegreesMax": 1.8937861170190762,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 751.9391629521128
+        },
+        "recording": {
+          "samples": 941,
+          "totalAngularVariationDegrees": 380.2910943594741,
+          "stepDegreesMedian": 0.3176466317242347,
+          "stepDegreesP99": 1.3913719077502364,
+          "stepDegreesMax": 1.8937861170190762,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 751.9391629521128
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 32.54541554235891,
+        "angularAccelerationRMSReductionPercent": 62.77715524606779,
+        "displayCorrectionDegreesRMS": 0.2873399377211768,
+        "displayCorrectionDegreesP99": 0.8634745528833841,
+        "displayCorrectionDegreesMax": 1.4119645913763088
+      }
+    },
+    {
+      "id": "17",
+      "startSeconds": 744.8,
+      "endSeconds": 764.4,
+      "durationSeconds": 19.600000000000023,
+      "sampleIntervalHalfOpen": [
+        37240,
+        38221
+      ],
+      "negativeDepthSamplePercent": 0.0,
+      "depthAboveHalfMetreSamplePercent": 97.45158002038737,
+      "presentationRepairOrRecoverySamplePercent": 2.4464831804281344,
+      "profiles": {
+        "raw": {
+          "samples": 981,
+          "totalAngularVariationDegrees": 1587.9496862002322,
+          "stepDegreesMedian": 0.6827213360978185,
+          "stepDegreesP99": 26.485250006482453,
+          "stepDegreesMax": 158.6735579386985,
+          "stepsOver20Degrees": 12,
+          "stepsOver90Degrees": 1,
+          "angularAccelerationRMSDegreesPerSecondSquared": 28892.447516027456
+        },
+        "mild": {
+          "samples": 981,
+          "totalAngularVariationDegrees": 1267.2518021850576,
+          "stepDegreesMedian": 0.477333425777391,
+          "stepDegreesP99": 20.523415717387607,
+          "stepDegreesMax": 150.75028666917544,
+          "stepsOver20Degrees": 11,
+          "stepsOver90Degrees": 1,
+          "angularAccelerationRMSDegreesPerSecondSquared": 26084.101592928793
+        },
+        "recording": {
+          "samples": 981,
+          "totalAngularVariationDegrees": 654.3366337804359,
+          "stepDegreesMedian": 0.477333425777391,
+          "stepDegreesP99": 2.599349249758141,
+          "stepDegreesMax": 5.892825697972854,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1322.372928077611
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 58.79361673314833,
+        "angularAccelerationRMSReductionPercent": 95.42311904401987,
+        "displayCorrectionDegreesRMS": 7.3631347302671175,
+        "displayCorrectionDegreesP99": 31.33914868466212,
+        "displayCorrectionDegreesMax": 100.94018060135659
+      }
+    },
+    {
+      "id": "18",
+      "startSeconds": 766.6,
+      "endSeconds": 794.6,
+      "durationSeconds": 28.0,
+      "sampleIntervalHalfOpen": [
+        38330,
+        39731
+      ],
+      "negativeDepthSamplePercent": 1.1420413990007139,
+      "depthAboveHalfMetreSamplePercent": 94.28979300499644,
+      "presentationRepairOrRecoverySamplePercent": 0.28551034975017847,
+      "profiles": {
+        "raw": {
+          "samples": 1401,
+          "totalAngularVariationDegrees": 1024.5354586451367,
+          "stepDegreesMedian": 0.49328603266901133,
+          "stepDegreesP99": 3.8787518448047433,
+          "stepDegreesMax": 12.592317597351553,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2807.285788477755
+        },
+        "mild": {
+          "samples": 1401,
+          "totalAngularVariationDegrees": 662.406678670201,
+          "stepDegreesMedian": 0.261086377713759,
+          "stepDegreesP99": 2.719477024274042,
+          "stepDegreesMax": 8.905512577620033,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1346.0065629033452
+        },
+        "recording": {
+          "samples": 1401,
+          "totalAngularVariationDegrees": 631.1166297230918,
+          "stepDegreesMedian": 0.261086377713759,
+          "stepDegreesP99": 2.557908437624161,
+          "stepDegreesMax": 3.46636080509749,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1068.5005606842487
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 38.39972795498057,
+        "angularAccelerationRMSReductionPercent": 61.93830478286855,
+        "displayCorrectionDegreesRMS": 0.976980443909209,
+        "displayCorrectionDegreesP99": 1.4965783203563026,
+        "displayCorrectionDegreesMax": 22.4151142867627
+      }
+    },
+    {
+      "id": "19",
+      "startSeconds": 795.8,
+      "endSeconds": 1001.2,
+      "durationSeconds": 205.4000000000001,
+      "sampleIntervalHalfOpen": [
+        39790,
+        50061
+      ],
+      "negativeDepthSamplePercent": 0.14604225489241554,
+      "depthAboveHalfMetreSamplePercent": 98.97770421575309,
+      "presentationRepairOrRecoverySamplePercent": 0.3018206601109921,
+      "profiles": {
+        "raw": {
+          "samples": 10271,
+          "totalAngularVariationDegrees": 9099.390863233511,
+          "stepDegreesMedian": 0.6404911199246266,
+          "stepDegreesP99": 4.567206188486787,
+          "stepDegreesMax": 28.10910788593769,
+          "stepsOver20Degrees": 3,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 3221.693869919354
+        },
+        "mild": {
+          "samples": 10271,
+          "totalAngularVariationDegrees": 6451.621535368526,
+          "stepDegreesMedian": 0.4273777608568887,
+          "stepDegreesP99": 3.455127302694505,
+          "stepDegreesMax": 23.047618206970043,
+          "stepsOver20Degrees": 3,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1868.560972585313
+        },
+        "recording": {
+          "samples": 10271,
+          "totalAngularVariationDegrees": 6157.699864356828,
+          "stepDegreesMedian": 0.42732174528318934,
+          "stepDegreesP99": 2.964267157077184,
+          "stepDegreesMax": 7.509893105840709,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1279.6940516160516
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 32.32843871739498,
+        "angularAccelerationRMSReductionPercent": 60.27884388506208,
+        "displayCorrectionDegreesRMS": 1.2427653561219931,
+        "displayCorrectionDegreesP99": 1.7143366623601117,
+        "displayCorrectionDegreesMax": 62.25088876461016
+      }
+    },
+    {
+      "id": "20",
+      "startSeconds": 1002.2,
+      "endSeconds": 1017.6,
+      "durationSeconds": 15.399999999999977,
+      "sampleIntervalHalfOpen": [
+        50110,
+        50881
+      ],
+      "negativeDepthSamplePercent": 0.12970168612191957,
+      "depthAboveHalfMetreSamplePercent": 91.69909208819715,
+      "presentationRepairOrRecoverySamplePercent": 0.0,
+      "profiles": {
+        "raw": {
+          "samples": 771,
+          "totalAngularVariationDegrees": 403.216529274975,
+          "stepDegreesMedian": 0.44410788718788685,
+          "stepDegreesP99": 1.5257721261399662,
+          "stepDegreesMax": 1.8971247949861754,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2003.156951557019
+        },
+        "mild": {
+          "samples": 771,
+          "totalAngularVariationDegrees": 241.6573997865434,
+          "stepDegreesMedian": 0.25538231037396386,
+          "stepDegreesP99": 0.9888872589985376,
+          "stepDegreesMax": 1.488396708026016,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 611.7759428770378
+        },
+        "recording": {
+          "samples": 771,
+          "totalAngularVariationDegrees": 241.6573997865434,
+          "stepDegreesMedian": 0.25538231037396386,
+          "stepDegreesP99": 0.9888872589985376,
+          "stepDegreesMax": 1.488396708026016,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 611.7759428770378
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 40.06758596403069,
+        "angularAccelerationRMSReductionPercent": 69.45941043703465,
+        "displayCorrectionDegreesRMS": 0.25042298217251474,
+        "displayCorrectionDegreesP99": 0.7199113048628318,
+        "displayCorrectionDegreesMax": 0.8750334954425635
+      }
+    },
+    {
+      "id": "21",
+      "startSeconds": 1021.2,
+      "endSeconds": 1056.4,
+      "durationSeconds": 35.200000000000045,
+      "sampleIntervalHalfOpen": [
+        51060,
+        52821
+      ],
+      "negativeDepthSamplePercent": 0.2271436683702442,
+      "depthAboveHalfMetreSamplePercent": 96.30891538898354,
+      "presentationRepairOrRecoverySamplePercent": 0.7382169222032936,
+      "profiles": {
+        "raw": {
+          "samples": 1761,
+          "totalAngularVariationDegrees": 1487.3812002987124,
+          "stepDegreesMedian": 0.589736573942983,
+          "stepDegreesP99": 4.246665371494094,
+          "stepDegreesMax": 14.167377825890473,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2942.660706457359
+        },
+        "mild": {
+          "samples": 1761,
+          "totalAngularVariationDegrees": 1057.3530335637975,
+          "stepDegreesMedian": 0.343063062844682,
+          "stepDegreesP99": 3.3475795050742962,
+          "stepDegreesMax": 9.863567893890902,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1462.943238617509
+        },
+        "recording": {
+          "samples": 1761,
+          "totalAngularVariationDegrees": 1023.1674055313265,
+          "stepDegreesMedian": 0.343063062844682,
+          "stepDegreesP99": 2.8304880455776833,
+          "stepDegreesMax": 10.093582185167023,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1297.594680427857
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 31.2101426772207,
+        "angularAccelerationRMSReductionPercent": 55.90403346262713,
+        "displayCorrectionDegreesRMS": 0.8655745307633486,
+        "displayCorrectionDegreesP99": 2.1622602415026138,
+        "displayCorrectionDegreesMax": 16.859798317138775
+      }
+    },
+    {
+      "id": "22",
+      "startSeconds": 1058.0,
+      "endSeconds": 1076.2,
+      "durationSeconds": 18.200000000000045,
+      "sampleIntervalHalfOpen": [
+        52900,
+        53811
+      ],
+      "negativeDepthSamplePercent": 1.8660812294182216,
+      "depthAboveHalfMetreSamplePercent": 85.18111964873765,
+      "presentationRepairOrRecoverySamplePercent": 0.0,
+      "profiles": {
+        "raw": {
+          "samples": 911,
+          "totalAngularVariationDegrees": 956.6198385894086,
+          "stepDegreesMedian": 0.7565388367483934,
+          "stepDegreesP99": 4.757787824932682,
+          "stepDegreesMax": 7.190288384945037,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 3198.8814485106386
+        },
+        "mild": {
+          "samples": 911,
+          "totalAngularVariationDegrees": 677.8434748538364,
+          "stepDegreesMedian": 0.49938802761125944,
+          "stepDegreesP99": 3.5557435550507264,
+          "stepDegreesMax": 5.38413862084085,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1536.6519892880237
+        },
+        "recording": {
+          "samples": 911,
+          "totalAngularVariationDegrees": 677.8434748538364,
+          "stepDegreesMedian": 0.49938802761125944,
+          "stepDegreesP99": 3.5557435550507264,
+          "stepDegreesMax": 5.38413862084085,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 1536.6519892880237
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 29.141812921906794,
+        "angularAccelerationRMSReductionPercent": 51.962834071157246,
+        "displayCorrectionDegreesRMS": 0.5547768322093996,
+        "displayCorrectionDegreesP99": 1.7404071032273056,
+        "displayCorrectionDegreesMax": 2.9116123316871034
+      }
+    },
+    {
+      "id": "23",
+      "startSeconds": 1078.0,
+      "endSeconds": 1105.2,
+      "durationSeconds": 27.200000000000045,
+      "sampleIntervalHalfOpen": [
+        53900,
+        55261
+      ],
+      "negativeDepthSamplePercent": 0.881704628949302,
+      "depthAboveHalfMetreSamplePercent": 90.66862601028656,
+      "presentationRepairOrRecoverySamplePercent": 1.9838354151359296,
+      "profiles": {
+        "raw": {
+          "samples": 1361,
+          "totalAngularVariationDegrees": 2417.0837611284337,
+          "stepDegreesMedian": 0.9905735991540222,
+          "stepDegreesP99": 11.022676880030103,
+          "stepDegreesMax": 26.339825490383326,
+          "stepsOver20Degrees": 1,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 6962.868304294586
+        },
+        "mild": {
+          "samples": 1361,
+          "totalAngularVariationDegrees": 1834.672150846709,
+          "stepDegreesMedian": 0.7104687105167542,
+          "stepDegreesP99": 9.21631619928976,
+          "stepDegreesMax": 20.835438257887457,
+          "stepsOver20Degrees": 1,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 4569.389887506168
+        },
+        "recording": {
+          "samples": 1361,
+          "totalAngularVariationDegrees": 1676.3739001234835,
+          "stepDegreesMedian": 0.7104687105167542,
+          "stepDegreesP99": 6.665695189974776,
+          "stepDegreesMax": 21.099378679075024,
+          "stepsOver20Degrees": 1,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 3844.6866908041466
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 30.644774207541083,
+        "angularAccelerationRMSReductionPercent": 44.783004319745565,
+        "displayCorrectionDegreesRMS": 2.2663006449474876,
+        "displayCorrectionDegreesP99": 10.894421360453073,
+        "displayCorrectionDegreesMax": 26.974567048818106
+      }
+    },
+    {
+      "id": "24",
+      "startSeconds": 1106.8,
+      "endSeconds": 1120.4,
+      "durationSeconds": 13.600000000000136,
+      "sampleIntervalHalfOpen": [
+        55340,
+        56021
+      ],
+      "negativeDepthSamplePercent": 5.580029368575625,
+      "depthAboveHalfMetreSamplePercent": 82.81938325991189,
+      "presentationRepairOrRecoverySamplePercent": 3.3773861967694567,
+      "profiles": {
+        "raw": {
+          "samples": 681,
+          "totalAngularVariationDegrees": 1159.4762935173176,
+          "stepDegreesMedian": 0.9275998648682318,
+          "stepDegreesP99": 16.343952348960794,
+          "stepDegreesMax": 29.20912659886329,
+          "stepsOver20Degrees": 3,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 7100.50534204239
+        },
+        "mild": {
+          "samples": 681,
+          "totalAngularVariationDegrees": 884.5435434638459,
+          "stepDegreesMedian": 0.6488596122000991,
+          "stepDegreesP99": 12.38641276153742,
+          "stepDegreesMax": 23.196173451471765,
+          "stepsOver20Degrees": 2,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 4888.204563665921
+        },
+        "recording": {
+          "samples": 681,
+          "totalAngularVariationDegrees": 706.6308893614379,
+          "stepDegreesMedian": 0.6443052595801879,
+          "stepDegreesP99": 9.07461076408132,
+          "stepDegreesMax": 15.844600592890897,
+          "stepsOver20Degrees": 0,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 3418.9051088464894
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 39.056029578850215,
+        "angularAccelerationRMSReductionPercent": 51.84983400261656,
+        "displayCorrectionDegreesRMS": 4.031196048905611,
+        "displayCorrectionDegreesP99": 21.704579657907768,
+        "displayCorrectionDegreesMax": 48.563060684178495
+      }
+    }
+  ],
+  "pulseConfidenceSummary": {
+    "aboveThresholdSamples": 342,
+    "contiguousRuns": 133,
+    "oneToThreeFrameRuns": 115,
+    "longerRuns": 18
+  },
+  "specificDiscontinuity": {
+    "samples": [
+      33,
+      34
+    ],
+    "timeSeconds": [
+      0.66,
+      0.68
+    ],
+    "rawStepDegrees": 178.25110279042667,
+    "recordingStepDegrees": 0.0
+  },
+  "defaultDiveRecommendation": {
+    "id": "14",
+    "reason": "Long 171.6-second dive, no raw 20-degree per-frame steps, and over 98 percent of readings deeper than half a metre. Full segment, all dives and raw playback remain available."
+  }
+}

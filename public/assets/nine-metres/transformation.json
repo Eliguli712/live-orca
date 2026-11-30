@@ -1,0 +1,167 @@
+{
+  "schema": "orca-live-nine-metres-1",
+  "profile": {
+    "mode": "allometric9",
+    "sourceBodyMetres": 5.96,
+    "sourceSkeletonMetres": 5.45,
+    "targetBodyMetres": 9,
+    "targetSkeletonMetres": 8.229865771812081,
+    "displayMetresPerUnit": 0.5441396740711449,
+    "ratio": 1.5100671140939597,
+    "anchor": [
+      -3.39,
+      0.48,
+      -0.15
+    ],
+    "head": [
+      1.3791676914525883,
+      1.4473035787183366,
+      1.4380278415942964
+    ],
+    "trunk": [
+      1.5352809374680831,
+      1.5100671140939597,
+      1.5100671140939597
+    ],
+    "sourceSpan": 10.015810755397016,
+    "targetSpan": 15.124546442713614,
+    "cranialExponents": {
+      "length": 0.78,
+      "height": 0.8969999999999999,
+      "width": 0.8814
+    },
+    "postcranialAxialClosure": 1.0166971541455307,
+    "scope": "Cranial growth coefficients from Takahashi et al. (2021), applied as a 9 m scenario; postcranial dimensions use isometry and an explicit axial-span closure. Not a measured nine-metre specimen."
+  },
+  "sourceBodyReference": {
+    "boneLengthMetres": 5.45,
+    "discAllowanceMetres": 0.51,
+    "estimatedBodyMetres": 5.96,
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13762349/"
+  },
+  "geometry": {
+    "url": "./assets/orca-occupancy-200m.bin.gz",
+    "dimensions": [
+      1696,
+      349,
+      336
+    ],
+    "spacing": [
+      0.005925916990701102,
+      0.005925916990701102,
+      0.005925916990701102
+    ],
+    "origin": [
+      -5.022037029266357,
+      -1.0310207605361938,
+      -0.992332398891449
+    ],
+    "gridCells": 198879744,
+    "occupiedCells": 4478220,
+    "packedBytes": 24859968,
+    "sha256Packed": "ef1bd3f3cab7c3b34c17bd13741c4912f0a8f5d7109a9915e213f8e2b8cd8bbd",
+    "encoding": "gzip-packed-little-bits",
+    "order": "x-fastest",
+    "source": "Full native museum surface; small boundary holes repaired before geometric occupancy",
+    "surfaceTriangles": 2685356,
+    "surfaceVertices": 1374326,
+    "gaussianSigmaVoxels": 0.55,
+    "sincIterations": 16,
+    "sincPassBand": 0.12,
+    "maximumSincDisplacementDisplayUnits": 0.002370366796280441,
+    "newMeasuredDetail": false
+  },
+  "jawSegmentation": {
+    "method": "Seeded face-adjacency minimum cut with curvature-weighted surface edges and hard upper/lower crown seeds",
+    "sourceFaces": 2486130,
+    "headFaces": 550062,
+    "changedFaceBindings": 121292,
+    "jawFaces": 94835,
+    "cutEdges": 335,
+    "crownSeedViolations": 0,
+    "jawComponents": 3,
+    "largestJawComponentFaces": 94353,
+    "sourceCoordinatesChanged": false,
+    "anatomyStatus": "Geometric reconstruction on fused surface; curator validation still unavailable",
+    "jawAnglesToValidateDegrees": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35
+    ]
+  },
+  "downloads": {
+    "sourceSurface": {
+      "url": "./assets/nine-metres/orca-live-200m-surface.stl.gz",
+      "compressedBytes": 65740132,
+      "decodedBytes": 134267884,
+      "sha256Compressed": "dbedd7297b31c6b26a0e3c4d60a2135f5c4f13fd5c3b10337f8f7e731bbd7c1b",
+      "triangles": 2685356,
+      "units": "metres",
+      "downloadManifest": "./assets/nine-metres/orca-live-200m-surface.stl.gz.download.json",
+      "transport": "Ordered 16 MiB parts, individually SHA-256 checked and assembled unchanged by model-download.js."
+    },
+    "allometric9": {
+      "url": "./assets/nine-metres/orca-live-9m-allometric.stl.gz",
+      "compressedBytes": 65845672,
+      "decodedBytes": 134267884,
+      "sha256Compressed": "f39063f4e50e230b55ec6f253d318f7ce1653ab9aea6bf938fe9951203757504",
+      "triangles": 2685356,
+      "units": "metres",
+      "downloadManifest": "./assets/nine-metres/orca-live-9m-allometric.stl.gz.download.json",
+      "transport": "Ordered 16 MiB parts, individually SHA-256 checked and assembled unchanged by model-download.js."
+    },
+    "animatedGLB": {
+      "url": "./assets/nine-metres/orca-live-9m-allometric.glb",
+      "bytes": 76296340,
+      "sha256": "fd82c3bfd2941dcd2439e56f56a3dd5eb629963a2815e8842a5263ec17915bd4",
+      "triangles": 2685356,
+      "jointCount": 44,
+      "animation": "Inferred local dorsoventral wave, 2.5-second loop",
+      "units": "metres",
+      "downloadManifest": "./assets/nine-metres/orca-live-9m-allometric.glb.download.json",
+      "transport": "Ordered 16 MiB parts, individually SHA-256 checked and assembled unchanged by model-download.js."
+    }
+  },
+  "transformedBoundsMetres": [
+    [
+      -3.0547053283623775,
+      -0.9635637907853832,
+      -0.7566710474403697
+    ],
+    [
+      5.167402019405874,
+      0.6970279290968759,
+      0.839217967285621
+    ]
+  ],
+  "postcranialMethod": "Isometry plus explicit axial-span closure; no fitted postcranial exponent is claimed.",
+  "cranialMethod": {
+    "bodyToSkullLengthExponent": 0.78,
+    "skullLengthToWidthExponent": 1.13,
+    "skullLengthToHeightExponent": 1.15,
+    "heightCoefficientSignificanceP": 0.458,
+    "bodyLengthSampleCount": 14,
+    "bodyLengthFitRangeMetres": [
+      2.18,
+      7.85
+    ],
+    "source": "Takahashi, Nakamura & Kato 2021, CPOPS 3, Table 2 and Results",
+    "url": "https://www.jstage.jst.go.jp/article/cpops/advpub/0/advpub_2020F009/_pdf"
+  },
+  "steps": [
+    "Validate native scan payload and preserve source coordinates.",
+    "Rebind jaw faces with a crown-seeded topology cut.",
+    "Construct 198879744-cell geometric occupancy, Gaussian interpolation and bounded windowed-sinc surface smoothing.",
+    "Apply anchored regional scaling to positions and inverse-transpose scaling to normals.",
+    "Use identical cranial scaling for the mandible to retain occlusal alignment.",
+    "Convert display units to metres using the 5.45 m skeletal reference; the 9 m value is a body-length scenario.",
+    "Export metric STL and exact floating-point indexed GLB with rigid-joint weights.",
+    "Bake an explicitly inferred local wave animation for independent viewing."
+  ],
+  "interpretation": "The transformed model is a source-derived 9 m body-length scenario, not a scan of a measured 9 m individual. The height fit is uncertain and the 9 m body reference extrapolates beyond the growth-study sample."
+}

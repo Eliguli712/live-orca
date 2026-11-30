@@ -1,0 +1,154 @@
+{
+  "recordings": 144,
+  "audioGroups": [
+    100,
+    14,
+    30
+  ],
+  "movementWindows": 502,
+  "movementGroups": [
+    350,
+    140,
+    12
+  ],
+  "heldOutDiveStability": [
+    {
+      "dive": "1",
+      "windows": 36,
+      "labelAgreement": 0.9722222222222222
+    },
+    {
+      "dive": "10",
+      "windows": 62,
+      "labelAgreement": 0.9838709677419355
+    },
+    {
+      "dive": "11",
+      "windows": 11,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "12",
+      "windows": 10,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "13",
+      "windows": 9,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "14",
+      "windows": 84,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "15",
+      "windows": 10,
+      "labelAgreement": 0.9
+    },
+    {
+      "dive": "16",
+      "windows": 8,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "17",
+      "windows": 8,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "18",
+      "windows": 13,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "19",
+      "windows": 101,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "2",
+      "windows": 12,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "20",
+      "windows": 6,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "21",
+      "windows": 16,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "22",
+      "windows": 8,
+      "labelAgreement": 0.875
+    },
+    {
+      "dive": "23",
+      "windows": 12,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "24",
+      "windows": 5,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "3",
+      "windows": 1,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "4",
+      "windows": 13,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "5",
+      "windows": 9,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "6",
+      "windows": 34,
+      "labelAgreement": 0.9705882352941176
+    },
+    {
+      "dive": "7",
+      "windows": 10,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "8",
+      "windows": 8,
+      "labelAgreement": 1.0
+    },
+    {
+      "dive": "9",
+      "windows": 16,
+      "labelAgreement": 1.0
+    }
+  ],
+  "acousticBootstrapAdjustedRand": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.6814629872273423,
+    1.0,
+    1.0
+  ],
+  "acousticSilhouette": 0.6584576251920118,
+  "movementSilhouette": 0.4021365914999117,
+  "pairedSoundMotionSamples": 0,
+  "behaviourAccuracy": null,
+  "bridge": "Unpaired monotone activity-rank transport; not paired supervision",
+  "transportMarginalsVerified": true,
+  "listeningBytes": 32165520,
+  "result": "PASS"
+}

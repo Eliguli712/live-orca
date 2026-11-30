@@ -1,0 +1,350 @@
+{
+  "schema": "orca-learned-quaternion-stabilizer-1",
+  "modelType": "Constrained nonnegative temporal ridge regression in quaternion tangent neighborhoods",
+  "radiusSamples": 12,
+  "sampleRateHz": 50,
+  "lookAheadSeconds": 0.24,
+  "maxCorrectionDegrees": 4,
+  "weights": {
+    "center": 0.4483077973219022,
+    "symmetricPairs": [
+      0.4040388320383831,
+      0.07327558253828276,
+      0,
+      3.3021077610498174e-19,
+      0.011337994862639028,
+      0.02298910148117901,
+      0,
+      2.9534611895149346e-19,
+      0,
+      0.024770266714277202,
+      0.015280425043336742,
+      0
+    ],
+    "interpretation": "Each pair weight multiplies the mean short-arc rotation vector of the two equidistant neighbouring samples; center weight enforces DC preservation."
+  },
+  "source": {
+    "record": "oo11_224b",
+    "samples": 58291,
+    "sha256": "8b83e663a55bf52deb7b52884014d9da26a352609aba92c74fd4e70967df7ce2",
+    "doi": "10.5281/zenodo.13308835",
+    "unchanged": true
+  },
+  "training": {
+    "seed": 712202611,
+    "algorithm": "SLSQP constrained least squares with ridge 1e-8",
+    "temporalTrainingSamples": [
+      12,
+      34962
+    ],
+    "trainingCenters": 18000,
+    "syntheticNoiseRMSDegreesPerAxis": [
+      0.65,
+      1.25,
+      2.25
+    ],
+    "timeSplitGuardSamples": 400,
+    "target": "Calibrated author-provided orientation; no independent clean ground truth exists here.",
+    "fitSucceeded": true
+  },
+  "output": {
+    "url": "./assets/motion/oo11_224b.stabilized-quaternion.f32.gz",
+    "samples": 58291,
+    "channels": [
+      "quaternion_x",
+      "quaternion_y",
+      "quaternion_z",
+      "quaternion_w"
+    ],
+    "format": "float32 little-endian, sample-major, normalized absolute orientation",
+    "bytes": 932656,
+    "sha256": "b99fcaf3c8d220d8f74fad3000cedefafdbff3b4bc69410e0f6f45a86c0cbefa",
+    "encoding": "gzip",
+    "compressedBytes": 855920,
+    "compressedSha256": "117d064de8b36ed1d1921754adfa099b06ec006b0ba948991c217e43430c7cfb"
+  },
+  "validation": {
+    "validation": {
+      "startSample": 35374,
+      "endSampleExclusive": 43318,
+      "rawAngularRMSEDeg": 2.7601953054984536,
+      "stabilizedAngularRMSEDeg": 1.5616931594636267,
+      "rawAngularP95Deg": 4.390423192388765,
+      "stabilizedAngularP95Deg": 2.500853489504905,
+      "syntheticJitterReductionPercent": 72.37781297613013,
+      "orientationRMSEImprovementPercent": 43.42091820993057
+    },
+    "test": {
+      "startSample": 44118,
+      "endSampleExclusive": 58279,
+      "rawAngularRMSEDeg": 2.764902556884349,
+      "stabilizedAngularRMSEDeg": 1.7127636180766086,
+      "rawAngularP95Deg": 4.408458434717213,
+      "stabilizedAngularP95Deg": 2.7780583343831298,
+      "syntheticJitterReductionPercent": 66.74596920468758,
+      "orientationRMSEImprovementPercent": 38.05338224987397
+    },
+    "uncorruptedHoldout": {
+      "angularRMSEDeg": 0.8329461817264834,
+      "angularP95Deg": 1.631764623462734,
+      "maxCorrectionDeg": 4.000000000000018,
+      "meaning": "Difference from calibrated orientation, which itself is not clean motion-capture ground truth."
+    },
+    "constantAngularVelocityMaxErrorDeg": 1.0931638620127881e-13
+  },
+  "limits": [
+    "Performance numbers measure removal of known synthetic disturbances on time-separated calibrated recordings; they do not prove real sensor-noise removal.",
+    "This is optional display stabilization of prerecorded orientation, not a replacement for the measured record or a live causal tracking model.",
+    "Depth, acceleration and inferred tail-stroke signals remain unchanged. No anatomical surface or per-vertebra measurement is generated.",
+    "The 0.24-second symmetric context is available because the recording is prerecorded. Large motions are preserved by short-arc quaternion inference and a four-degree correction bound."
+  ],
+  "build": {
+    "runtime": "Node built-ins; no package installation or model fitting during deployment",
+    "script": "scripts/rebuild-motion-stabilizer.mjs",
+    "input": "Unchanged oo11_224b.f32 + learned stabilizer-model.json coefficients",
+    "deterministic": true
+  },
+  "outlierStage": {
+    "modelType": "Standardized logistic regression fitted to synthetic returning angular pulses, with sustained turns and persistent steps as negative controls",
+    "featureNames": [
+      "minAdjacentAngleOverPi",
+      "maxAdjacentAngleOverPi",
+      "minThreeSampleAngleOverPi",
+      "maxThreeSampleAngleOverPi",
+      "adjacentClosureRatio",
+      "threeSampleClosureRatio",
+      "threeSampleMidpointDeviationOverPi",
+      "returnEvidence",
+      "midpointReturnEvidence"
+    ],
+    "means": [
+      0.007967511248340785,
+      0.044718475779251386,
+      0.034221523761327206,
+      0.07318903543666504,
+      0.6232820837637139,
+      0.5545012111458294,
+      0.05021444570310999,
+      0.028478677609291115,
+      0.02941666671879223
+    ],
+    "scales": [
+      0.05179778973340176,
+      0.15341635925659458,
+      0.129080011679914,
+      0.18900420097906415,
+      0.4002970750701891,
+      0.397387849701935,
+      0.14545616182137705,
+      0.12817484996551548,
+      0.12893729506451396
+    ],
+    "coefficients": [
+      2.8967518679749737,
+      0.3629213074115011,
+      4.384783209508979,
+      -0.35320070515638274,
+      1.6100779501305271,
+      -3.690462511532757,
+      1.7927668568779254,
+      4.061193920041418,
+      4.153502042967932
+    ],
+    "intercept": -7.4227024793680405,
+    "threshold": 0.85,
+    "training": {
+      "timeSamples": [
+        12,
+        34962
+      ],
+      "seed": 712861,
+      "positivePulseDurationFrames": [
+        1,
+        3
+      ],
+      "positivePulseAngleDegrees": [
+        15,
+        175
+      ],
+      "referenceWindows": "Calibrated temporal windows with local angular steps below 10 degrees; no independent clean motion-capture truth."
+    },
+    "ambiguousBurst": {
+      "stepThresholdDegrees": 30,
+      "windowRadiusSamples": 4,
+      "minimumLargeSteps": 3,
+      "minimumClassifierProbability": 0.25
+    },
+    "repair": {
+      "expandedContextFrames": 1,
+      "recordingRecoveryStepDegrees": 3,
+      "meaning": "Optional recording presentation repairs classified pulse runs and low-confidence rapid bursts between neighbouring trusted attitudes. An unclassified step above 30 degrees per 20 ms is treated as ambiguous and visually slewed while rejoining the measured track. This is visual processing, not a recovered animal trajectory. Mild/raw retain the original observation."
+    },
+    "validation": {
+      "syntheticPulseTest": {
+        "temporalStartSample": 44118,
+        "testSamples": 13490,
+        "pulsesPositiveSamples": 356,
+        "auc": 0.9999997861284632,
+        "precisionAtThreshold": 0.9971910112359551,
+        "recallAtThreshold": 0.9971910112359551,
+        "falsePositiveRate": 0.00007613826709304096,
+        "threshold": 0.85
+      },
+      "sustainedTurnAndPersistentStepControls": {
+        "samples": 5700,
+        "falsePositiveRate": 0,
+        "maxPulseProbability": 0.0003663041641346399
+      },
+      "fullRepairSyntheticTest": {
+        "schema": "orca-synthetic-pulse-repair-validation-1",
+        "meaning": "Known synthetic angular pulses are added to time-separated calibrated reference orientations. This validates injected-disturbance removal only; it is not an independently measured clean animal trajectory.",
+        "seed": 923516,
+        "heldOutStartSample": 44118,
+        "pulses": 120,
+        "positiveFrames": 235,
+        "pulseDurationFrames": [
+          1,
+          3
+        ],
+        "pulseAngleDegrees": [
+          15,
+          175
+        ],
+        "injectedFrames": {
+          "before": {
+            "samples": 235,
+            "orientationRMSEDegrees": 101.39841100016369,
+            "maxErrorDegrees": 170.93215856701136
+          },
+          "after": {
+            "samples": 235,
+            "orientationRMSEDegrees": 1.909541852715253,
+            "maxErrorDegrees": 13.873226735550775
+          },
+          "rmseImprovementPercent": 98.1167931194581
+        },
+        "pulseAndNeighbouring14FrameContext": {
+          "before": {
+            "samples": 3595,
+            "orientationRMSEDegrees": 25.924813037439467,
+            "maxErrorDegrees": 170.93215856701136
+          },
+          "after": {
+            "samples": 3595,
+            "orientationRMSEDegrees": 0.7914363332479945,
+            "maxErrorDegrees": 13.873226735550775
+          },
+          "rmseImprovementPercent": 96.94718595615313
+        },
+        "sustainedConstantTurn": {
+          "stepRadians": 0.16,
+          "axes": 4,
+          "maxOrientationErrorDegrees": 0.000004182619578303746,
+          "maxSyntheticPulseScore": 0.00392156862745098
+        },
+        "persistentOrientationStep": {
+          "angleRadians": 2.1,
+          "pulseLabel": false,
+          "presentationRecoveryFlagged": true,
+          "rejoinsMeasuredNewAttitude": true
+        }
+      }
+    },
+    "probabilityMeaning": "Scores fitted to a balanced synthetic-pulse problem; not a calibrated probability that a real biological observation is wrong."
+  },
+  "profiles": {
+    "mild": "Learned small-noise regression with a strength-scaled four-degree correction bound.",
+    "recording": "Pulse-confidence repair plus the learned regression and uncertainty-triggered recovery. Larger visual corrections are permitted; raw attitude and readouts remain available."
+  },
+  "recommendedDefaultDive": "14",
+  "recordingOutput": {
+    "samples": 58291,
+    "format": "float32 little-endian; xyzw normalized quaternions",
+    "url": "./assets/motion/oo11_224b.recording-quaternion.f32.gz",
+    "encoding": "gzip",
+    "bytes": 932656,
+    "sha256": "07202bdc89eb75b3c6aa36b6f9d2f6ceb8426bc5cff71b511872687b3d8f15bd",
+    "compressedBytes": 855492,
+    "compressedSha256": "5dd799eed425ef83d43146931a01ded8539513d471983d105edf0b9a961de8aa"
+  },
+  "qualityOutput": {
+    "samples": 58291,
+    "format": "uint8 interleaved: fitted synthetic-pulse probability * 255, presentation repair/recovery flag (0 or 255)",
+    "url": "./assets/motion/oo11_224b.recording-quality.u8.gz",
+    "encoding": "gzip",
+    "bytes": 116582,
+    "sha256": "50a2ea561d26e5e86bc207d619d0d9bc87d7b7c5c78966ab728e32fca9836ca1",
+    "compressedBytes": 5347,
+    "compressedSha256": "aa4ac14b9cee0e3e9c7cc30dcb7dbeb14bc751266d04620d29fc23fb90f05ad9"
+  },
+  "recordingValidation": {
+    "report": "./assets/motion/stabilizer-recording-validation.json",
+    "meaning": "Actual-track figures quantify presentation variation and correction only. There is no independently measured clean body-orientation ground truth; none of these reductions proves more accurate animal motion.",
+    "wholeRecord": {
+      "sampleIntervalHalfOpen": [
+        0,
+        58291
+      ],
+      "negativeDepthSamplePercent": 1.6023056732600232,
+      "depthAboveHalfMetreSamplePercent": 92.74845173354377,
+      "presentationRepairOrRecoverySamplePercent": 1.214595735190681,
+      "profiles": {
+        "raw": {
+          "samples": 58291,
+          "totalAngularVariationDegrees": 78566.94060081386,
+          "stepDegreesMedian": 0.7641722461251608,
+          "stepDegreesP99": 9.182197531656547,
+          "stepDegreesMax": 178.25110279042667,
+          "stepsOver20Degrees": 201,
+          "stepsOver90Degrees": 16,
+          "angularAccelerationRMSDegreesPerSecondSquared": 11913.43486005264
+        },
+        "mild": {
+          "samples": 58291,
+          "totalAngularVariationDegrees": 54434.37784713361,
+          "stepDegreesMedian": 0.4938169698994732,
+          "stepDegreesP99": 7.013881694704994,
+          "stepDegreesMax": 170.26784380054525,
+          "stepsOver20Degrees": 166,
+          "stepsOver90Degrees": 15,
+          "angularAccelerationRMSDegreesPerSecondSquared": 10185.30113205865
+        },
+        "recording": {
+          "samples": 58291,
+          "totalAngularVariationDegrees": 43432.75205240008,
+          "stepDegreesMedian": 0.4926313604540933,
+          "stepDegreesP99": 3.9776620336382127,
+          "stepDegreesMax": 21.099378679075024,
+          "stepsOver20Degrees": 2,
+          "stepsOver90Degrees": 0,
+          "angularAccelerationRMSDegreesPerSecondSquared": 2033.210384808275
+        }
+      },
+      "recordingVersusRaw": {
+        "totalAngularVariationReductionPercent": 44.718794291513795,
+        "angularAccelerationRMSReductionPercent": 82.93346621950396,
+        "displayCorrectionDegreesRMS": 5.412586982693699,
+        "displayCorrectionDegreesP99": 8.11665094560576,
+        "displayCorrectionDegreesMax": 178.84197280392215
+      }
+    },
+    "specificDiscontinuity": {
+      "samples": [
+        33,
+        34
+      ],
+      "timeSeconds": [
+        0.66,
+        0.68
+      ],
+      "rawStepDegrees": 178.25110279042667,
+      "recordingStepDegrees": 0
+    },
+    "pulseConfidenceSummary": {
+      "aboveThresholdSamples": 342,
+      "contiguousRuns": 133,
+      "oneToThreeFrameRuns": 115,
+      "longerRuns": 18
+    }
+  }
+}

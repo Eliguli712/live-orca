@@ -1,0 +1,54 @@
+{
+  "schema": "orca-synthetic-pulse-repair-validation-1",
+  "meaning": "Known synthetic angular pulses are added to time-separated calibrated reference orientations. This validates injected-disturbance removal only; it is not an independently measured clean animal trajectory.",
+  "seed": 923516,
+  "heldOutStartSample": 44118,
+  "pulses": 120,
+  "positiveFrames": 235,
+  "pulseDurationFrames": [
+    1,
+    3
+  ],
+  "pulseAngleDegrees": [
+    15,
+    175
+  ],
+  "injectedFrames": {
+    "before": {
+      "samples": 235,
+      "orientationRMSEDegrees": 101.39841100016369,
+      "maxErrorDegrees": 170.93215856701136
+    },
+    "after": {
+      "samples": 235,
+      "orientationRMSEDegrees": 1.909541852715253,
+      "maxErrorDegrees": 13.873226735550775
+    },
+    "rmseImprovementPercent": 98.1167931194581
+  },
+  "pulseAndNeighbouring14FrameContext": {
+    "before": {
+      "samples": 3595,
+      "orientationRMSEDegrees": 25.924813037439467,
+      "maxErrorDegrees": 170.93215856701136
+    },
+    "after": {
+      "samples": 3595,
+      "orientationRMSEDegrees": 0.7914363332479945,
+      "maxErrorDegrees": 13.873226735550775
+    },
+    "rmseImprovementPercent": 96.94718595615313
+  },
+  "sustainedConstantTurn": {
+    "stepRadians": 0.16,
+    "axes": 4,
+    "maxOrientationErrorDegrees": 0.000004182619578303746,
+    "maxSyntheticPulseScore": 0.00392156862745098
+  },
+  "persistentOrientationStep": {
+    "angleRadians": 2.1,
+    "pulseLabel": false,
+    "presentationRecoveryFlagged": true,
+    "rejoinsMeasuredNewAttitude": true
+  }
+}

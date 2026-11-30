@@ -1,0 +1,8 @@
+const $=id=>document.getElementById(id);
+try{
+ const [model,validation]=await Promise.all(['groups','validation'].map(async name=>{const r=await fetch('./assets/acoustics/'+name+'.json');if(!r.ok)throw Error('Recording metadata unavailable');return r.json();}));
+ $('research-recording').replaceChildren(...model.recordings.map(r=>new Option(`${r.id.padStart(3,'0')} · A${r.group} · ${r.duration.toFixed(2)} s`,r.id)));
+ const select=()=>{const r=model.recordings.find(r=>r.id===$('research-recording').value);$('research-player').src=new URL(r.url,document.baseURI).href;$('research-provenance').textContent=`${r.sourceFile} · source ${r.sourceSampleRate/1000} kHz · listening 48 kHz · gain ×${r.listeningGain.toFixed(2)} · group A${r.group}`;};$('research-recording').addEventListener('change',select);select();
+ for(let i=0;i<3;i++){const tr=document.createElement('tr');for(const text of [`A${i} / M${i}`,model.acoustic.counts[i],model.motion.counts[i]]){const td=document.createElement('td');td.textContent=text;tr.append(td);}$('group-counts').append(tr);const tt=document.createElement('tr');for(const text of [`M${i}`,...model.motionToAcoustic[i].map(p=>(p*100).toFixed(1)+'%')]){const td=document.createElement('td');td.textContent=text;tt.append(td);}$('transport-table').append(tt);}
+ $('model-diagnostics').textContent=`${model.recordings.length} recordings · ${model.motionWindows.length} movement windows · 0 paired samples. Acoustic silhouette ${validation.acousticSilhouette.toFixed(3)}; movement silhouette ${validation.movementSilhouette.toFixed(3)}. These describe clustering, not behavioural prediction accuracy.`;
+}catch(error){$('research-provenance').textContent=error.message;}

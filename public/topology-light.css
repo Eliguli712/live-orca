@@ -1,0 +1,11 @@
+.canvas-mount .topology-light-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.canvas-mount .topology-light-layer[hidden] { display: none; }
+
+#viewport { scroll-margin-block-start: 1rem; }

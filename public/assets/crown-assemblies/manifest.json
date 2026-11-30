@@ -1,0 +1,489 @@
+{
+  "schema": "orca-whole-crown-assembly-1",
+  "method": "Observed-tip-bounded, curvature-weighted surface-connected visible crown sides and basal collars; opposing rows compete by surface distance. No root geometry added.",
+  "sourceGeometrySha256": "1be0fba2b2c19ad5ff704d00fefa01e82e07b83fcf721e0b1730e0b5a5f301fa",
+  "coordinateDisplacement": 0,
+  "sourceFaces": 2486130,
+  "crowns": [
+    {
+      "id": "upper-near-01",
+      "parentJoint": 0,
+      "assemblyFaces": 2446,
+      "changedFaces": 0,
+      "landmark": [
+        -4.8851647,
+        0.0277328,
+        -0.010793
+      ]
+    },
+    {
+      "id": "upper-near-02",
+      "parentJoint": 0,
+      "assemblyFaces": 1092,
+      "changedFaces": 0,
+      "landmark": [
+        -4.8395181,
+        0.0483249,
+        0.0101191
+      ]
+    },
+    {
+      "id": "upper-near-03",
+      "parentJoint": 0,
+      "assemblyFaces": 1338,
+      "changedFaces": 0,
+      "landmark": [
+        -4.7848172,
+        0.0665597,
+        0.0221917
+      ]
+    },
+    {
+      "id": "upper-near-04",
+      "parentJoint": 0,
+      "assemblyFaces": 1288,
+      "changedFaces": 0,
+      "landmark": [
+        -4.7368169,
+        0.0749916,
+        0.0385868
+      ]
+    },
+    {
+      "id": "upper-near-05",
+      "parentJoint": 0,
+      "assemblyFaces": 1426,
+      "changedFaces": 0,
+      "landmark": [
+        -4.6699796,
+        0.0831954,
+        0.0409176
+      ]
+    },
+    {
+      "id": "upper-near-06",
+      "parentJoint": 0,
+      "assemblyFaces": 1246,
+      "changedFaces": 0,
+      "landmark": [
+        -4.6137948,
+        0.0984237,
+        0.0544964
+      ]
+    },
+    {
+      "id": "upper-near-07",
+      "parentJoint": 0,
+      "assemblyFaces": 1132,
+      "changedFaces": 0,
+      "landmark": [
+        -4.5528698,
+        0.1048388,
+        0.0548064
+      ]
+    },
+    {
+      "id": "upper-near-08",
+      "parentJoint": 0,
+      "assemblyFaces": 1128,
+      "changedFaces": 0,
+      "landmark": [
+        -4.4986959,
+        0.1253202,
+        0.0517986
+      ]
+    },
+    {
+      "id": "upper-far-01",
+      "parentJoint": 0,
+      "assemblyFaces": 3120,
+      "changedFaces": 0,
+      "landmark": [
+        -4.879416,
+        -0.0594935,
+        -0.2724151
+      ]
+    },
+    {
+      "id": "upper-far-02",
+      "parentJoint": 0,
+      "assemblyFaces": 1444,
+      "changedFaces": 0,
+      "landmark": [
+        -4.8200393,
+        -0.0309944,
+        -0.3022701
+      ]
+    },
+    {
+      "id": "upper-far-03",
+      "parentJoint": 0,
+      "assemblyFaces": 1232,
+      "changedFaces": 0,
+      "landmark": [
+        -4.7551422,
+        -0.023135,
+        -0.3167398
+      ]
+    },
+    {
+      "id": "upper-far-04",
+      "parentJoint": 0,
+      "assemblyFaces": 1410,
+      "changedFaces": 0,
+      "landmark": [
+        -4.7074857,
+        -0.0194932,
+        -0.3320621
+      ]
+    },
+    {
+      "id": "upper-far-05",
+      "parentJoint": 0,
+      "assemblyFaces": 1520,
+      "changedFaces": 0,
+      "landmark": [
+        -4.6517463,
+        -0.037647,
+        -0.3385728
+      ]
+    },
+    {
+      "id": "upper-far-06",
+      "parentJoint": 0,
+      "assemblyFaces": 2048,
+      "changedFaces": 943,
+      "landmark": [
+        -4.5582337,
+        -0.0265794,
+        -0.3403864
+      ]
+    },
+    {
+      "id": "upper-far-07",
+      "parentJoint": 0,
+      "assemblyFaces": 2678,
+      "changedFaces": 545,
+      "landmark": [
+        -4.4803462,
+        0.0299994,
+        -0.3697023
+      ]
+    },
+    {
+      "id": "upper-far-08",
+      "parentJoint": 0,
+      "assemblyFaces": 1472,
+      "changedFaces": 0,
+      "landmark": [
+        -4.421062,
+        0.0382297,
+        -0.3709012
+      ]
+    },
+    {
+      "id": "upper-far-09",
+      "parentJoint": 0,
+      "assemblyFaces": 1824,
+      "changedFaces": 0,
+      "landmark": [
+        -4.3652678,
+        0.0521816,
+        -0.3832906
+      ]
+    },
+    {
+      "id": "lower-near-01",
+      "parentJoint": 1,
+      "assemblyFaces": 1534,
+      "changedFaces": 0,
+      "landmark": [
+        -4.8222213,
+        -0.06869,
+        0.0098898
+      ]
+    },
+    {
+      "id": "lower-near-02",
+      "parentJoint": 1,
+      "assemblyFaces": 1326,
+      "changedFaces": 0,
+      "landmark": [
+        -4.7696319,
+        -0.04061,
+        0.0252466
+      ]
+    },
+    {
+      "id": "lower-near-03",
+      "parentJoint": 1,
+      "assemblyFaces": 1588,
+      "changedFaces": 0,
+      "landmark": [
+        -4.7179885,
+        -0.012016,
+        0.0375692
+      ]
+    },
+    {
+      "id": "lower-near-04",
+      "parentJoint": 1,
+      "assemblyFaces": 1620,
+      "changedFaces": 0,
+      "landmark": [
+        -4.669096,
+        0.0210755,
+        0.047635
+      ]
+    },
+    {
+      "id": "lower-near-05",
+      "parentJoint": 1,
+      "assemblyFaces": 1756,
+      "changedFaces": 0,
+      "landmark": [
+        -4.6212692,
+        0.053198,
+        0.0614326
+      ]
+    },
+    {
+      "id": "lower-near-06",
+      "parentJoint": 1,
+      "assemblyFaces": 1560,
+      "changedFaces": 0,
+      "landmark": [
+        -4.568912,
+        0.0848683,
+        0.0594894
+      ]
+    },
+    {
+      "id": "lower-near-07",
+      "parentJoint": 1,
+      "assemblyFaces": 1464,
+      "changedFaces": 0,
+      "landmark": [
+        -4.5193095,
+        0.1141953,
+        0.0604089
+      ]
+    },
+    {
+      "id": "lower-near-08",
+      "parentJoint": 1,
+      "assemblyFaces": 1666,
+      "changedFaces": 0,
+      "landmark": [
+        -4.4756899,
+        0.1400596,
+        0.0569627
+      ]
+    },
+    {
+      "id": "lower-far-01",
+      "parentJoint": 1,
+      "assemblyFaces": 2252,
+      "changedFaces": 0,
+      "landmark": [
+        -4.7628555,
+        -0.0853585,
+        -0.2714733
+      ]
+    },
+    {
+      "id": "lower-far-02",
+      "parentJoint": 1,
+      "assemblyFaces": 1398,
+      "changedFaces": 0,
+      "landmark": [
+        -4.7051516,
+        -0.0762698,
+        -0.2870765
+      ]
+    },
+    {
+      "id": "lower-far-03",
+      "parentJoint": 1,
+      "assemblyFaces": 2172,
+      "changedFaces": 6,
+      "landmark": [
+        -4.6523852,
+        -0.0562539,
+        -0.3037091
+      ]
+    },
+    {
+      "id": "lower-far-04",
+      "parentJoint": 1,
+      "assemblyFaces": 2146,
+      "changedFaces": 59,
+      "landmark": [
+        -4.5586166,
+        -0.0110729,
+        -0.3418188
+      ]
+    },
+    {
+      "id": "lower-far-05",
+      "parentJoint": 1,
+      "assemblyFaces": 1360,
+      "changedFaces": 0,
+      "landmark": [
+        -4.500176,
+        0.0184908,
+        -0.3537829
+      ]
+    },
+    {
+      "id": "lower-far-06",
+      "parentJoint": 1,
+      "assemblyFaces": 1176,
+      "changedFaces": 0,
+      "landmark": [
+        -4.4472942,
+        0.0214205,
+        -0.3448238
+      ]
+    },
+    {
+      "id": "lower-far-07",
+      "parentJoint": 1,
+      "assemblyFaces": 1114,
+      "changedFaces": 0,
+      "landmark": [
+        -4.4004216,
+        0.0210931,
+        -0.3381602
+      ]
+    }
+  ],
+  "assets": {
+    "originalRig": {
+      "url": "./assets/crown-assemblies/originalRig.bin.gz",
+      "bytes": 7777,
+      "compressedBytes": 2592,
+      "sha256": "befa92f6f643706abb9a4858ff7a6af0e754c1337d4bd0236bf83b6446f30819",
+      "sourceGeometrySha256": "1be0fba2b2c19ad5ff704d00fefa01e82e07b83fcf721e0b1730e0b5a5f301fa",
+      "sourceVertices": 1299486,
+      "triangles": 2486130,
+      "changedFaces": 1553,
+      "ownershipUrl": "./assets/crown-assemblies/originalRig-assemblies.u16.gz",
+      "ownershipSha256": "d2a12dd756e4b9211dbb905022e453e4a9e17e49ead9d7de9c682a4e8563e670",
+      "boundary": {
+        "url": "./assets/crown-assemblies/originalRig-edges.u32.gz",
+        "bytes": 275408,
+        "sha256": "0e8582aada923f1a3bab7ff0f15d24a59405c3b6259e7fdbc783ff622013b108"
+      },
+      "runtimeVertices": 1300643
+    },
+    "repaired": {
+      "url": "./assets/crown-assemblies/repaired.bin.gz",
+      "bytes": 622,
+      "compressedBytes": 304,
+      "sha256": "c73078abdbcabbcdb32ca41374513fe2b9f3283e39a34ac864a11987cd93acec",
+      "sourceGeometrySha256": "b3ea61937fc156bcca1109a51a958d34e451490cacab4f6e23f7fb9574ec314e",
+      "sourceVertices": 115094,
+      "triangles": 199997,
+      "changedFaces": 122,
+      "ownershipUrl": "./assets/crown-assemblies/repaired-assemblies.u16.gz",
+      "ownershipSha256": "be0536633c50e296efa706cd215643e3223c41ac5fb732260151599564b859f1",
+      "boundary": {
+        "url": "./assets/crown-assemblies/repaired-edges.u32.gz",
+        "bytes": 72456,
+        "sha256": "75c0fd9fed5974991c808975f39475bf46140a984d6e657beade07cdc6854c71"
+      },
+      "runtimeVertices": 115251
+    },
+    "compat": {
+      "url": "./assets/crown-assemblies/compat.bin.gz",
+      "bytes": 182,
+      "compressedBytes": 122,
+      "sha256": "c8d1568a5dbdb84939250e57482709afdd81d4bd0fecb16e231c946b958251cc",
+      "sourceGeometrySha256": "8fee1ad6fe401ab4ac512945b0c83adf301442154773a469b44446e2ba141363",
+      "sourceVertices": 23499,
+      "triangles": 34997,
+      "changedFaces": 34,
+      "ownershipUrl": "./assets/crown-assemblies/compat-assemblies.u16.gz",
+      "ownershipSha256": "ae7019980b42bd8442568d620fa10711ead563fac73db4b4cdb259f95c60c51f",
+      "boundary": {
+        "url": "./assets/crown-assemblies/compat-edges.u32.gz",
+        "bytes": 30896,
+        "sha256": "09babeeab6ab6e58105e1601791f97308a27b248d7be345be0283ddb44a403f2"
+      },
+      "runtimeVertices": 23573
+    },
+    "voxelSurface": {
+      "url": "./assets/crown-assemblies/voxelSurface.bin.gz",
+      "bytes": 387,
+      "compressedBytes": 206,
+      "sha256": "73492b902f30d15ec1affe285a5a9f6b2351d6dae1b4eb86e8ca0c05e641b8ed",
+      "sourceGeometrySha256": "2972a9e4d07775385792714a167d9ed72f389daac0180564e01e4acd8afa891e",
+      "sourceVertices": 105990,
+      "triangles": 179998,
+      "changedFaces": 75,
+      "ownershipUrl": "./assets/crown-assemblies/voxelSurface-assemblies.u16.gz",
+      "ownershipSha256": "2a2094661ed0fbcca37c545ee2e8b6c5f6da5f5d0bafb81a9dd626ec5deadb6b",
+      "boundary": {
+        "url": "./assets/crown-assemblies/voxelSurface-edges.u32.gz",
+        "bytes": 79456,
+        "sha256": "e8b1ed02865ede0612fe141dd3e7509ba43b0543dfee073322f2e77926c3d01a"
+      },
+      "runtimeVertices": 106096
+    },
+    "voxelCompat": {
+      "url": "./assets/crown-assemblies/voxelCompat.bin.gz",
+      "bytes": 97,
+      "compressedBytes": 87,
+      "sha256": "c10ef799ca35e495c65501957cbc8c84b29a4eb089b0622fcf175b0e1f726e6f",
+      "sourceGeometrySha256": "a36e80492f28ab9cd65373a2fba788a7ab7ba7d922197e2c5401b35e88ec0d9b",
+      "sourceVertices": 20615,
+      "triangles": 29998,
+      "changedFaces": 17,
+      "ownershipUrl": "./assets/crown-assemblies/voxelCompat-assemblies.u16.gz",
+      "ownershipSha256": "e0e54c96ca883de2b47f614905bfddb652f252dc1cb1653e1250578e31d1c1f1",
+      "boundary": {
+        "url": "./assets/crown-assemblies/voxelCompat-edges.u32.gz",
+        "bytes": 30472,
+        "sha256": "686270d9448b519ef29d95a016e4b43ebbcf39e6ee83109f4b9ab60a89e5a885"
+      },
+      "runtimeVertices": 20656
+    },
+    "voxelFull": {
+      "url": "./assets/crown-assemblies/voxelFull.bin.gz",
+      "bytes": 3242,
+      "compressedBytes": 1058,
+      "sha256": "71e711cd2d517d4fe63ea25fd464d4e6d3f0ecf180f2617361ff5c85ae7a449c",
+      "sourceGeometrySha256": "4d9a2b46af85c7c23c3bffd62471bda036329f99eb0cb2c3dcd4a389dd6b11da",
+      "sourceVertices": 893229,
+      "triangles": 1686664,
+      "changedFaces": 646,
+      "ownershipUrl": "./assets/crown-assemblies/voxelFull-assemblies.u16.gz",
+      "ownershipSha256": "e5e714243005fad9050b686dab8ce3480d4b838cddfb5c2c8c6143568a77eecc",
+      "boundary": {
+        "url": "./assets/crown-assemblies/voxelFull-edges.u32.gz",
+        "bytes": 261544,
+        "sha256": "d1541dc64a8185ae3a8d8f74f873cb191b15f0d7c5e90acb56849c43f7480406"
+      },
+      "runtimeVertices": 893763
+    },
+    "ultra200M": {
+      "url": "./assets/crown-assemblies/ultra200M.bin.gz",
+      "bytes": 4897,
+      "compressedBytes": 1555,
+      "sha256": "9667199637167b05add669ee43b11affb85eb023f7b45c35124487b6d57683a4",
+      "sourceGeometrySha256": "0cf55b0d85e83043c235e8da9e3f9f1bd6aa0a6e9f3033e26c1e879cb7812c39",
+      "sourceVertices": 1374326,
+      "triangles": 2685356,
+      "changedFaces": 977,
+      "ownershipUrl": "./assets/crown-assemblies/ultra200M-assemblies.u16.gz",
+      "ownershipSha256": "e7d7de3746faa52088aa1c211a52932de2dd1e15ea2eabd85694b19b19a8a897",
+      "boundary": {
+        "url": "./assets/crown-assemblies/ultra200M-edges.u32.gz",
+        "bytes": 336320,
+        "sha256": "89869cc57f6c7b3338f33f570cb1ef4cdd54b8fcd7b71584a9eab126dadef706"
+      },
+      "runtimeVertices": 1375011
+    }
+  }
+}

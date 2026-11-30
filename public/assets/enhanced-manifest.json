@@ -1,0 +1,2207 @@
+{
+  "format": "ORCAENH1",
+  "specimen": "MSNUP C-301",
+  "sourceTransform": {
+    "originalCenter": [
+      -0.5678784251213074,
+      1.322092890739441,
+      -0.1884482502937317
+    ],
+    "rotation": [
+      [
+        -0.44444004845892254,
+        0.0,
+        0.8958085974837653
+      ],
+      [
+        0.8958085974837653,
+        0.0,
+        0.44444004845892254
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "scale": 0.9600756117702257,
+    "offset": [
+      -0.018239953917786978,
+      -0.0,
+      -0.07093414337235164
+    ],
+    "formula": "(source-originalCenter) @ rotation * scale + offset"
+  },
+  "normalizedToEnhanced": {
+    "rotation": [
+      [
+        0.8958085974837653,
+        0.0,
+        0.44444004845892254
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        -0.44444004845892254,
+        0.0,
+        0.8958085974837653
+      ]
+    ],
+    "center": [
+      0.020198229722981242,
+      0.0,
+      0.07854976660003965
+    ],
+    "scale": 0.9030471565056928
+  },
+  "displayBounds": [
+    [
+      -5.00765186350787,
+      -1.0104974435247138,
+      -0.9719265295036296
+    ],
+    [
+      5.008158891889147,
+      1.010479386793105,
+      0.9716598040593424
+    ]
+  ],
+  "assets": {
+    "repaired": {
+      "encoding": "gzip",
+      "parts": [
+        {
+          "url": "./assets/orca-repaired-00.bin",
+          "bytes": 3494049
+        }
+      ],
+      "bytes": 5507518,
+      "vertices": 115094,
+      "triangles": 199997,
+      "compressedBytes": 3494049,
+      "sha256": "b3ea61937fc156bcca1109a51a958d34e451490cacab4f6e23f7fb9574ec314e",
+      "rigidFaces": true,
+      "jawBinding": "crown-seeded surface minimum cut"
+    },
+    "compat": {
+      "encoding": "gzip",
+      "parts": [
+        {
+          "url": "./assets/orca-compat-00.bin",
+          "bytes": 609501
+        }
+      ],
+      "bytes": 1054453,
+      "vertices": 23499,
+      "triangles": 34997,
+      "compressedBytes": 609501,
+      "sha256": "8fee1ad6fe401ab4ac512945b0c83adf301442154773a469b44446e2ba141363",
+      "rigidFaces": true,
+      "jawBinding": "crown-seeded surface minimum cut"
+    },
+    "voxelSurface": {
+      "encoding": "gzip",
+      "parts": [
+        {
+          "url": "./assets/orca-voxelSurface-00.bin",
+          "bytes": 2986003
+        }
+      ],
+      "bytes": 5021722,
+      "vertices": 105990,
+      "triangles": 179998,
+      "compressedBytes": 2986003,
+      "sha256": "2972a9e4d07775385792714a167d9ed72f389daac0180564e01e4acd8afa891e",
+      "rigidFaces": true,
+      "jawBinding": "crown-seeded surface minimum cut"
+    },
+    "voxelCompat": {
+      "encoding": "gzip",
+      "parts": [
+        {
+          "url": "./assets/orca-voxelCompat-00.bin",
+          "bytes": 517543
+        }
+      ],
+      "bytes": 916597,
+      "vertices": 20615,
+      "triangles": 29998,
+      "compressedBytes": 517543,
+      "sha256": "a36e80492f28ab9cd65373a2fba788a7ab7ba7d922197e2c5401b35e88ec0d9b",
+      "rigidFaces": true,
+      "jawBinding": "crown-seeded surface minimum cut"
+    },
+    "voxelFull": {
+      "encoding": "gzip",
+      "parts": [
+        {
+          "url": "./assets/orca-voxelFull-00.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "./assets/orca-voxelFull-01.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "./assets/orca-voxelFull-02.bin",
+          "bytes": 3869547
+        }
+      ],
+      "bytes": 44357167,
+      "vertices": 893229,
+      "triangles": 1686664,
+      "compressedBytes": 20646763,
+      "sha256": "4d9a2b46af85c7c23c3bffd62471bda036329f99eb0cb2c3dcd4a389dd6b11da",
+      "rigidFaces": true,
+      "jawBinding": "crown-seeded surface minimum cut"
+    },
+    "originalRig": {
+      "encoding": "gzip",
+      "parts": [
+        {
+          "url": "./assets/orca-originalRig-00.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "./assets/orca-originalRig-01.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "./assets/orca-originalRig-02.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "./assets/orca-originalRig-03.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "./assets/orca-originalRig-04.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "./assets/orca-originalRig-05.bin",
+          "bytes": 3038926
+        }
+      ],
+      "bytes": 64919698,
+      "vertices": 1299486,
+      "triangles": 2486130,
+      "compressedBytes": 44981966,
+      "sha256": "1be0fba2b2c19ad5ff704d00fefa01e82e07b83fcf721e0b1730e0b5a5f301fa",
+      "rigidFaces": true,
+      "jawBinding": "crown-seeded surface minimum cut",
+      "sourceFacesPreserved": true,
+      "sourceSTLSHA256": "ed413aea63b776c3bc2d2e941ced3273d6de1d2784a158289a7e768ab718a7fd",
+      "decimation": false
+    },
+    "ultra200M": {
+      "encoding": "gzip",
+      "parts": [
+        {
+          "url": "./assets/orca-ultra200M-00.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "./assets/orca-ultra200M-01.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "./assets/orca-ultra200M-02.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "./assets/orca-ultra200M-03.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "./assets/orca-ultra200M-04.bin",
+          "bytes": 6874591
+        }
+      ],
+      "bytes": 69331090,
+      "vertices": 1374326,
+      "triangles": 2685356,
+      "compressedBytes": 40429023,
+      "sha256": "0cf55b0d85e83043c235e8da9e3f9f1bd6aa0a6e9f3033e26c1e879cb7812c39",
+      "rigidFaces": true,
+      "jawBinding": "crown-seeded surface minimum cut",
+      "sourceGridCells": 198879744,
+      "decimation": false,
+      "interpolatedReconstruction": true
+    }
+  },
+  "regions": [
+    {
+      "id": 0,
+      "name": "head",
+      "label": "Skull / fused neck"
+    },
+    {
+      "id": 1,
+      "name": "mandible",
+      "label": "Mandible"
+    },
+    {
+      "id": 2,
+      "name": "thorax",
+      "label": "Thoracic region"
+    },
+    {
+      "id": 3,
+      "name": "lumbar",
+      "label": "Lumbar region"
+    },
+    {
+      "id": 4,
+      "name": "caudal",
+      "label": "Caudal region"
+    },
+    {
+      "id": 5,
+      "name": "forelimb-left",
+      "label": "Left forelimb"
+    },
+    {
+      "id": 6,
+      "name": "forelimb-right",
+      "label": "Right forelimb"
+    }
+  ],
+  "semanticClasses": [
+    {
+      "id": 0,
+      "name": "unclassified",
+      "estimated": false
+    },
+    {
+      "id": 1,
+      "name": "cranium",
+      "estimated": true
+    },
+    {
+      "id": 2,
+      "name": "mandible",
+      "estimated": true
+    },
+    {
+      "id": 3,
+      "name": "tooth-crown estimate",
+      "estimated": true
+    },
+    {
+      "id": 4,
+      "name": "alveolar-rim estimate",
+      "estimated": true
+    },
+    {
+      "id": 5,
+      "name": "vertebral region",
+      "estimated": true
+    },
+    {
+      "id": 6,
+      "name": "rib / thoracic region",
+      "estimated": true
+    },
+    {
+      "id": 7,
+      "name": "forelimb region",
+      "estimated": true
+    },
+    {
+      "id": 8,
+      "name": "annulus reconstruction",
+      "estimated": true
+    },
+    {
+      "id": 9,
+      "name": "nucleus reconstruction",
+      "estimated": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": 0,
+      "name": "Skull and fused-neck block",
+      "region": "head",
+      "regionId": 0,
+      "parent": null,
+      "restPosition": [
+        -3.39,
+        0.48,
+        -0.15
+      ],
+      "radius": 0.2,
+      "gap": 0,
+      "estimated": true
+    },
+    {
+      "id": 1,
+      "name": "Mandible",
+      "region": "mandible",
+      "regionId": 1,
+      "parent": 0,
+      "restPosition": [
+        -3.48,
+        0.32,
+        -0.1
+      ],
+      "radius": 0.12,
+      "gap": 0,
+      "estimated": true
+    },
+    {
+      "id": 2,
+      "name": "Left forelimb",
+      "region": "forelimb-left",
+      "regionId": 5,
+      "parent": 4,
+      "restPosition": [
+        -2.92,
+        0.27,
+        0.46
+      ],
+      "radius": 0.14,
+      "gap": 0,
+      "estimated": true
+    },
+    {
+      "id": 3,
+      "name": "Right forelimb",
+      "region": "forelimb-right",
+      "regionId": 6,
+      "parent": 4,
+      "restPosition": [
+        -2.92,
+        0.27,
+        -0.61
+      ],
+      "radius": 0.14,
+      "gap": 0,
+      "estimated": true
+    },
+    {
+      "id": 4,
+      "name": "Thoracic surface guide 1",
+      "region": "thorax",
+      "regionId": 2,
+      "parent": 0,
+      "restPosition": [
+        -3.02,
+        0.5896508863706237,
+        -0.23748206225344573
+      ],
+      "radius": 0.185,
+      "gap": 0.025,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 5,
+      "name": "Thoracic surface guide 2",
+      "region": "thorax",
+      "regionId": 2,
+      "parent": 4,
+      "restPosition": [
+        -2.8164116828929067,
+        0.5494621021342859,
+        -0.28369710071229326
+      ],
+      "radius": 0.185,
+      "gap": 0.02551211599803715,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 6,
+      "name": "Thoracic surface guide 3",
+      "region": "thorax",
+      "regionId": 2,
+      "parent": 5,
+      "restPosition": [
+        -2.5605006954102922,
+        0.5259226164886731,
+        -0.32784015809838724
+      ],
+      "radius": 0.185,
+      "gap": 0.03129059548752908,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 7,
+      "name": "Thoracic surface guide 4",
+      "region": "thorax",
+      "regionId": 2,
+      "parent": 6,
+      "restPosition": [
+        -2.3490959666203057,
+        0.5465987495413935,
+        -0.3675069289262601
+      ],
+      "radius": 0.185,
+      "gap": 0.025930252011617097,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 8,
+      "name": "Thoracic surface guide 5",
+      "region": "thorax",
+      "regionId": 2,
+      "parent": 7,
+      "restPosition": [
+        -2.1154381084840055,
+        0.5597214233543153,
+        -0.38207181651883093
+      ],
+      "radius": 0.185,
+      "gap": 0.028137463046603237,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 9,
+      "name": "Thoracic surface guide 6",
+      "region": "thorax",
+      "regionId": 2,
+      "parent": 8,
+      "restPosition": [
+        -1.9819193324061197,
+        0.580739367935686,
+        -0.3648867606293648
+      ],
+      "radius": 0.185,
+      "gap": 0.016350123833227745,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 10,
+      "name": "Thoracic surface guide 7",
+      "region": "thorax",
+      "regionId": 2,
+      "parent": 9,
+      "restPosition": [
+        -1.7148817802503478,
+        0.6062283449450133,
+        -0.30772388874095763
+      ],
+      "radius": 0.185,
+      "gap": 0.03291290385719819,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 11,
+      "name": "Thoracic surface guide 8",
+      "region": "thorax",
+      "regionId": 2,
+      "parent": 10,
+      "restPosition": [
+        -1.5591098748261474,
+        0.5889809437292073,
+        -0.2827292292832014
+      ],
+      "radius": 0.185,
+      "gap": 0.01904453018906365,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 12,
+      "name": "Thoracic surface guide 9",
+      "region": "thorax",
+      "regionId": 2,
+      "parent": 11,
+      "restPosition": [
+        -1.3365785813630042,
+        0.5827985232229947,
+        -0.2682506830517088
+      ],
+      "radius": 0.185,
+      "gap": 0.026770498531093628,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 13,
+      "name": "Thoracic surface guide 10",
+      "region": "thorax",
+      "regionId": 2,
+      "parent": 12,
+      "restPosition": [
+        -1.036161335187761,
+        0.5659908089364208,
+        -0.27529228966865554
+      ],
+      "radius": 0.185,
+      "gap": 0.03611633309283173,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 14,
+      "name": "Lumbar surface guide 1",
+      "region": "lumbar",
+      "regionId": 3,
+      "parent": 13,
+      "restPosition": [
+        -0.8247566063977749,
+        0.5572470992469937,
+        -0.27843535618401744
+      ],
+      "radius": 0.185,
+      "gap": 0.02539305782702618,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 15,
+      "name": "Lumbar surface guide 2",
+      "region": "lumbar",
+      "regionId": 3,
+      "parent": 14,
+      "restPosition": [
+        -0.635605006954103,
+        0.5726441880204556,
+        -0.27658758170341174
+      ],
+      "radius": 0.185,
+      "gap": 0.02277434731158564,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 16,
+      "name": "Lumbar surface guide 3",
+      "region": "lumbar",
+      "regionId": 3,
+      "parent": 15,
+      "restPosition": [
+        -0.424200278164117,
+        0.565569372538354,
+        -0.27722520728995975
+      ],
+      "radius": 0.185,
+      "gap": 0.025382884640398385,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 17,
+      "name": "Lumbar surface guide 4",
+      "region": "lumbar",
+      "regionId": 3,
+      "parent": 16,
+      "restPosition": [
+        -0.20166898470097383,
+        0.5628964128062627,
+        -0.28349708341446905
+      ],
+      "radius": 0.185,
+      "gap": 0.02671628475452591,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 18,
+      "name": "Lumbar surface guide 5",
+      "region": "lumbar",
+      "regionId": 3,
+      "parent": 17,
+      "restPosition": [
+        0.020862308762169546,
+        0.6265721392689402,
+        -0.28921615664456457
+      ],
+      "radius": 0.185,
+      "gap": 0.02778394767014551,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 19,
+      "name": "Lumbar surface guide 6",
+      "region": "lumbar",
+      "regionId": 3,
+      "parent": 18,
+      "restPosition": [
+        0.18776077885952702,
+        0.6448979171883791,
+        -0.28820621488109455
+      ],
+      "radius": 0.185,
+      "gap": 0.02014855154917139,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 20,
+      "name": "Lumbar surface guide 7",
+      "region": "lumbar",
+      "regionId": 3,
+      "parent": 19,
+      "restPosition": [
+        0.3657858136300416,
+        0.6261731590794841,
+        -0.28103110566409917
+      ],
+      "radius": 0.185,
+      "gap": 0.02149809687844943,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 21,
+      "name": "Lumbar surface guide 8",
+      "region": "lumbar",
+      "regionId": 3,
+      "parent": 20,
+      "restPosition": [
+        0.5994436717663421,
+        0.5826648154091687,
+        -0.26564709587596635
+      ],
+      "radius": 0.185,
+      "gap": 0.028580573697655612,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 22,
+      "name": "Lumbar surface guide 9",
+      "region": "lumbar",
+      "regionId": 3,
+      "parent": 21,
+      "restPosition": [
+        0.8499999999999974,
+        0.510273839222625,
+        -0.2481377490134423
+      ],
+      "radius": 0.185,
+      "gap": 0.031366977246997,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 23,
+      "name": "Lumbar surface guide 10",
+      "region": "lumbar",
+      "regionId": 3,
+      "parent": 22,
+      "restPosition": [
+        1.0222531293463142,
+        0.4936712046865843,
+        -0.24013321582217154
+      ],
+      "radius": 0.185,
+      "gap": 0.020788371570768797,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 24,
+      "name": "Lumbar surface guide 11",
+      "region": "lumbar",
+      "regionId": 3,
+      "parent": 23,
+      "restPosition": [
+        1.3004172461752432,
+        0.4904042137065393,
+        -0.23021852284388267
+      ],
+      "radius": 0.185,
+      "gap": 0.03340319151993042,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 25,
+      "name": "Lumbar surface guide 12",
+      "region": "lumbar",
+      "regionId": 3,
+      "parent": 24,
+      "restPosition": [
+        1.4673157162726005,
+        0.4355954709251823,
+        -0.21932640432807257
+      ],
+      "radius": 0.185,
+      "gap": 0.021120591759394042,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 26,
+      "name": "Lumbar surface guide 13",
+      "region": "lumbar",
+      "regionId": 3,
+      "parent": 25,
+      "restPosition": [
+        1.66759388038943,
+        0.3538147946176676,
+        -0.20255643193929726
+      ],
+      "radius": 0.1787990264255911,
+      "gap": 0.026037692251631883,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 27,
+      "name": "Caudal surface guide 1",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 26,
+      "restPosition": [
+        1.9123783031988868,
+        0.3255913273570707,
+        -0.18726348863556963
+      ],
+      "radius": 0.16974200278164117,
+      "gap": 0.02962562854889907,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 28,
+      "name": "Caudal surface guide 2",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 27,
+      "restPosition": [
+        2.1682892906815017,
+        0.2972306564822958,
+        -0.1711663164882909
+      ],
+      "radius": 0.16027329624478442,
+      "gap": 0.030957646449596945,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 29,
+      "name": "Caudal surface guide 3",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 28,
+      "restPosition": [
+        2.4130737134909594,
+        0.1595926027451262,
+        -0.13839061444457446
+      ],
+      "radius": 0.1512162726008345,
+      "gap": 0.033927948294715723,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 30,
+      "name": "Caudal surface guide 4",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 29,
+      "restPosition": [
+        2.591098748261474,
+        0.09157873754909723,
+        -0.1130484847155812
+      ],
+      "radius": 0.14462934631432547,
+      "gap": 0.02307029957771084,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 31,
+      "name": "Caudal surface guide 5",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 30,
+      "restPosition": [
+        2.8025034770514603,
+        0.03924892552460932,
+        -0.09253846227360316
+      ],
+      "radius": 0.13680737134909596,
+      "gap": 0.0262498538332451,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 32,
+      "name": "Caudal surface guide 6",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 31,
+      "restPosition": [
+        3.025034770514603,
+        -0.05003383952444015,
+        -0.08259451753564477
+      ],
+      "radius": 0.1285737134909597,
+      "gap": 0.02879761758699388,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 33,
+      "name": "Caudal surface guide 7",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 32,
+      "restPosition": [
+        3.158553546592489,
+        -0.1012430353565789,
+        -0.0851051148036135
+      ],
+      "radius": 0.12363351877607791,
+      "gap": 0.017162915165706612,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 34,
+      "name": "Caudal surface guide 8",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 33,
+      "restPosition": [
+        3.280945757997218,
+        -0.1184070363260093,
+        -0.09325802246854607
+      ],
+      "radius": 0.11910500695410295,
+      "gap": 0.014863019139160244,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 35,
+      "name": "Caudal surface guide 9",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 34,
+      "restPosition": [
+        3.5034770514603615,
+        -0.072442438314846,
+        -0.10940773640304782
+      ],
+      "radius": 0.11087134909596663,
+      "gap": 0.02733623549526494,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 36,
+      "name": "Caudal surface guide 10",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 35,
+      "restPosition": [
+        3.7371349095966617,
+        -0.11112065286821274,
+        -0.10271402040079955
+      ],
+      "radius": 0.10222600834492351,
+      "gap": 0.028431848144056648,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 37,
+      "name": "Caudal surface guide 11",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 36,
+      "restPosition": [
+        4.026425591098748,
+        -0.23771732154859754,
+        -0.06543527440616631
+      ],
+      "radius": 0.09152225312934631,
+      "gap": 0.03815651301574832,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 38,
+      "name": "Caudal surface guide 12",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 37,
+      "restPosition": [
+        4.226703755215577,
+        -0.25690769652778983,
+        -0.04459014068060994
+      ],
+      "radius": 0.08411196105702366,
+      "gap": 0.024272690762252816,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 39,
+      "name": "Caudal surface guide 13",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 38,
+      "restPosition": [
+        4.37134909596662,
+        -0.24658200848080308,
+        -0.037698150074914005
+      ],
+      "radius": 0.07876008344923506,
+      "gap": 0.017421253489791944,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 40,
+      "name": "Caudal surface guide 14",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 39,
+      "restPosition": [
+        4.48,
+        -0.23770366188848222,
+        -0.03496256002824377
+      ],
+      "radius": 0.07473999999999999,
+      "gap": 0.013085683593637078,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 41,
+      "name": "Caudal surface guide 15",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 40,
+      "restPosition": [
+        4.625,
+        -0.2406180406077675,
+        -0.03270043369035319
+      ],
+      "radius": 0.06937499999999999,
+      "gap": 0.017405631151784912,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 42,
+      "name": "Caudal surface guide 16",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 41,
+      "restPosition": [
+        4.77,
+        -0.26424876198450503,
+        -0.03177105644560689
+      ],
+      "radius": 0.06401000000000001,
+      "gap": 0.01762990516655748,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    },
+    {
+      "id": 43,
+      "name": "Caudal surface guide 17",
+      "region": "caudal",
+      "regionId": 4,
+      "parent": 42,
+      "restPosition": [
+        4.915,
+        -0.28515804514758386,
+        -0.0318190340396427
+      ],
+      "radius": 0.05864500000000001,
+      "gap": 0.017579979695924168,
+      "estimated": true,
+      "maskMethod": "Curvature-weighted surface-geodesic propagation from an estimated centrum landmark; not a confirmed individual vertebra."
+    }
+  ],
+  "axialNodeIds": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "jawHinge": {
+    "jointId": 1,
+    "position": [
+      -3.48,
+      0.32,
+      -0.1
+    ],
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "maxOpenDegrees": 35,
+    "estimated": true
+  },
+  "cartilage": [
+    {
+      "id": 0,
+      "between": [
+        4,
+        5
+      ],
+      "center": [
+        -2.9182058414464533,
+        0.5695564942524548,
+        -0.2605895814828695
+      ],
+      "normal": [
+        0.9576076737316042,
+        -0.18903387350275358,
+        -0.21737924896109698
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.02551211599803715,
+      "estimated": true
+    },
+    {
+      "id": 1,
+      "between": [
+        5,
+        6
+      ],
+      "center": [
+        -2.6884561891515997,
+        0.5376923593114795,
+        -0.3057686294053402
+      ],
+      "normal": [
+        0.9814232685393598,
+        -0.09027435347465157,
+        -0.16928942398819072
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.03129059548752908,
+      "estimated": true
+    },
+    {
+      "id": 2,
+      "between": [
+        6,
+        7
+      ],
+      "center": [
+        -2.454798331015299,
+        0.5362606830150334,
+        -0.34767354351232366
+      ],
+      "normal": [
+        0.9783386387233308,
+        0.09568499238707241,
+        -0.1835698510454967
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.025930252011617097,
+      "estimated": true
+    },
+    {
+      "id": 3,
+      "between": [
+        7,
+        8
+      ],
+      "center": [
+        -2.2322670375521554,
+        0.5531600864478544,
+        -0.37478937272254553
+      ],
+      "normal": [
+        0.9964986157393069,
+        0.05596527501226561,
+        -0.06211599490024014
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.028137463046603237,
+      "estimated": true
+    },
+    {
+      "id": 4,
+      "between": [
+        8,
+        9
+      ],
+      "center": [
+        -2.0486787204450625,
+        0.5702303956450007,
+        -0.37347928857409785
+      ],
+      "normal": [
+        0.979946897820117,
+        0.1542589753747804,
+        0.1261278952851102
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.016350123833227745,
+      "estimated": true
+    },
+    {
+      "id": 5,
+      "between": [
+        9,
+        10
+      ],
+      "center": [
+        -1.8484005563282337,
+        0.5934838564403497,
+        -0.3363053246851612
+      ],
+      "normal": [
+        0.9736152846836811,
+        0.09293246364374892,
+        0.20841505375432415
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.03291290385719819,
+      "estimated": true
+    },
+    {
+      "id": 6,
+      "between": [
+        10,
+        11
+      ],
+      "center": [
+        -1.6369958275382475,
+        0.5976046443371104,
+        -0.2952265590120795
+      ],
+      "normal": [
+        0.9815221727884007,
+        -0.10867625115190532,
+        0.1574918942685778
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.01904453018906365,
+      "estimated": true
+    },
+    {
+      "id": 7,
+      "between": [
+        11,
+        12
+      ],
+      "center": [
+        -1.4478442280945758,
+        0.5858897334761011,
+        -0.2754899561674551
+      ],
+      "normal": [
+        0.997506833298643,
+        -0.027712986363844037,
+        0.06490075430463538
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.026770498531093628,
+      "estimated": true
+    },
+    {
+      "id": 8,
+      "between": [
+        12,
+        13
+      ],
+      "center": [
+        -1.1863699582753826,
+        0.5743946660797078,
+        -0.27177148636018217
+      ],
+      "normal": [
+        0.9981652746519913,
+        -0.05584525176475301,
+        -0.023396417124121657
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.03611633309283173,
+      "estimated": true
+    },
+    {
+      "id": 9,
+      "between": [
+        13,
+        14
+      ],
+      "center": [
+        -0.930458970792768,
+        0.5616189540917073,
+        -0.2768638229263365
+      ],
+      "normal": [
+        0.9990355485190212,
+        -0.04132015804786355,
+        -0.014853192727423397
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.02539305782702618,
+      "estimated": true
+    },
+    {
+      "id": 10,
+      "between": [
+        14,
+        15
+      ],
+      "center": [
+        -0.730180806675939,
+        0.5649456436337246,
+        -0.2775114689437146
+      ],
+      "normal": [
+        0.9966560895334079,
+        0.08112858856225058,
+        0.009736083086775624
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.02277434731158564,
+      "estimated": true
+    },
+    {
+      "id": 11,
+      "between": [
+        15,
+        16
+      ],
+      "center": [
+        -0.52990264255911,
+        0.5691067802794048,
+        -0.27690639449668575
+      ],
+      "normal": [
+        0.9994359512008627,
+        -0.03344686271397953,
+        -0.0030144355722273803
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.025382884640398385,
+      "estimated": true
+    },
+    {
+      "id": 12,
+      "between": [
+        16,
+        17
+      ],
+      "center": [
+        -0.3129346314325454,
+        0.5642328926723084,
+        -0.2803611453522144
+      ],
+      "normal": [
+        0.9995310149197818,
+        -0.012005979528894843,
+        -0.02817102534489256
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.02671628475452591,
+      "estimated": true
+    },
+    {
+      "id": 13,
+      "between": [
+        17,
+        18
+      ],
+      "center": [
+        -0.09040333796940214,
+        0.5947342760376014,
+        -0.2863566200295168
+      ],
+      "normal": [
+        0.961121707131309,
+        0.27501805237460275,
+        -0.024700909883619424
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.02778394767014551,
+      "estimated": true
+    },
+    {
+      "id": 14,
+      "between": [
+        18,
+        19
+      ],
+      "center": [
+        0.10431154381084828,
+        0.6357350282286596,
+        -0.28871118576282956
+      ],
+      "normal": [
+        0.9940077510190325,
+        0.10914399206145942,
+        0.006014973896294143
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.02014855154917139,
+      "estimated": true
+    },
+    {
+      "id": 15,
+      "between": [
+        19,
+        20
+      ],
+      "center": [
+        0.2767732962447843,
+        0.6355355381339316,
+        -0.28461866027259686
+      ],
+      "normal": [
+        0.9937160620890538,
+        -0.10451952960170396,
+        0.040050666387244735
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.02149809687844943,
+      "estimated": true
+    },
+    {
+      "id": 16,
+      "between": [
+        20,
+        21
+      ],
+      "center": [
+        0.4826147426981918,
+        0.6044189872443264,
+        -0.27333910077003276
+      ],
+      "normal": [
+        0.9810489905825793,
+        -0.1826765724043571,
+        0.06459216648710472
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.028580573697655612,
+      "estimated": true
+    },
+    {
+      "id": 17,
+      "between": [
+        21,
+        22
+      ],
+      "center": [
+        0.7247218358831697,
+        0.5464693273158969,
+        -0.25689242244470434
+      ],
+      "normal": [
+        0.9585481938944932,
+        -0.2769446693565891,
+        0.06698514832837593
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.031366977246997,
+      "estimated": true
+    },
+    {
+      "id": 18,
+      "between": [
+        22,
+        23
+      ],
+      "center": [
+        0.9361265646731558,
+        0.5019725219546047,
+        -0.24413548241780691
+      ],
+      "normal": [
+        0.9943239397655993,
+        -0.09583800912652274,
+        0.046205830970576976
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.020788371570768797,
+      "estimated": true
+    },
+    {
+      "id": 19,
+      "between": [
+        23,
+        24
+      ],
+      "center": [
+        1.1613351877607787,
+        0.4920377091965618,
+        -0.2351758693330271
+      ],
+      "normal": [
+        0.9992965492400655,
+        -0.011736570661862863,
+        0.0356182479355237
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.03340319151993042,
+      "estimated": true
+    },
+    {
+      "id": 20,
+      "between": [
+        24,
+        25
+      ],
+      "center": [
+        1.3838664812239219,
+        0.4629998423158608,
+        -0.22477246358597763
+      ],
+      "normal": [
+        0.9482601926991404,
+        -0.31140458604042154,
+        0.061885303062867936
+      ],
+      "radiusY": 0.1591,
+      "radiusZ": 0.185,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.021120591759394042,
+      "estimated": true
+    },
+    {
+      "id": 21,
+      "between": [
+        25,
+        26
+      ],
+      "center": [
+        1.5674547983310152,
+        0.39470513277142494,
+        -0.21094141813368492
+      ],
+      "normal": [
+        0.9230226496940512,
+        -0.37690287841414594,
+        0.07728782824548948
+      ],
+      "radiusY": 0.15643358136300417,
+      "radiusZ": 0.18189951321279554,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.026037692251631883,
+      "estimated": true
+    },
+    {
+      "id": 22,
+      "between": [
+        26,
+        27
+      ],
+      "center": [
+        1.7899860917941584,
+        0.33970306098736913,
+        -0.19490996028743346
+      ],
+      "normal": [
+        0.9915108025016539,
+        -0.1143204798399962,
+        0.0619447851855117
+      ],
+      "radiusY": 0.14987264255910987,
+      "radiusZ": 0.17427051460361614,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.02962562854889907,
+      "estimated": true
+    },
+    {
+      "id": 23,
+      "between": [
+        27,
+        28
+      ],
+      "center": [
+        2.0403337969401942,
+        0.31141099191968324,
+        -0.17921490256193026
+      ],
+      "normal": [
+        0.9919784615381705,
+        -0.10993343794768018,
+        0.062396883458774616
+      ],
+      "radiusY": 0.141906578581363,
+      "radiusZ": 0.16500764951321278,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.030957646449596945,
+      "estimated": true
+    },
+    {
+      "id": 24,
+      "between": [
+        28,
+        29
+      ],
+      "center": [
+        2.2906815020862306,
+        0.228411629613711,
+        -0.15477846546643267
+      ],
+      "normal": [
+        0.8657797542597042,
+        -0.48681300457631277,
+        0.11592461209505409
+      ],
+      "radiusY": 0.13394051460361614,
+      "radiusZ": 0.15574478442280948,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.033927948294715723,
+      "estimated": true
+    },
+    {
+      "id": 25,
+      "between": [
+        29,
+        30
+      ],
+      "center": [
+        2.5020862308762166,
+        0.12558567014711172,
+        -0.12571954958007783
+      ],
+      "normal": [
+        0.9259959585917727,
+        -0.3537736385273815,
+        0.13181690845563526
+      ],
+      "radiusY": 0.12721361613351878,
+      "radiusZ": 0.14792280945758,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.02307029957771084,
+      "estimated": true
+    },
+    {
+      "id": 26,
+      "between": [
+        30,
+        31
+      ],
+      "center": [
+        2.696801112656467,
+        0.06541383153685328,
+        -0.10279347349459217
+      ],
+      "normal": [
+        0.9664269986398711,
+        -0.23922332988329045,
+        0.09376062467518517
+      ],
+      "radiusY": 0.12101778859527121,
+      "radiusZ": 0.14071835883171072,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.0262498538332451,
+      "estimated": true
+    },
+    {
+      "id": 27,
+      "between": [
+        31,
+        32
+      ],
+      "center": [
+        2.9137691237830317,
+        -0.005392456999915415,
+        -0.08756648990462396
+      ],
+      "normal": [
+        0.9272904307069337,
+        -0.37204229737132016,
+        0.04143653081544963
+      ],
+      "radiusY": 0.11411386648122392,
+      "radiusZ": 0.1326905424200278,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.02879761758699388,
+      "estimated": true
+    },
+    {
+      "id": 28,
+      "between": [
+        32,
+        33
+      ],
+      "center": [
+        3.091794158553546,
+        -0.07563843744050952,
+        -0.08384981616962914
+      ],
+      "normal": [
+        0.9335391438256675,
+        -0.35804543928150623,
+        -0.01755364221331245
+      ],
+      "radiusY": 0.10844910987482617,
+      "radiusZ": 0.1261036161335188,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.017162915165706612,
+      "estimated": true
+    },
+    {
+      "id": 29,
+      "between": [
+        33,
+        34
+      ],
+      "center": [
+        3.2197496522948534,
+        -0.1098250358412941,
+        -0.08918156863607979
+      ],
+      "normal": [
+        0.9881616400446404,
+        -0.13857750548843192,
+        -0.06582437327381283
+      ],
+      "radiusY": 0.10437756606397776,
+      "radiusZ": 0.12136926286509042,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.014863019139160244,
+      "estimated": true
+    },
+    {
+      "id": 30,
+      "between": [
+        34,
+        35
+      ],
+      "center": [
+        3.3922114047287897,
+        -0.09542473732042764,
+        -0.10133287943579694
+      ],
+      "normal": [
+        0.9768629341886791,
+        0.20177437241843374,
+        -0.0708936558757659
+      ],
+      "radiusY": 0.09888983310152992,
+      "radiusZ": 0.11498817802503479,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.02733623549526494,
+      "estimated": true
+    },
+    {
+      "id": 31,
+      "between": [
+        35,
+        36
+      ],
+      "center": [
+        3.620305980528512,
+        -0.09178154559152937,
+        -0.10606087840192369
+      ],
+      "normal": [
+        0.9861808080252161,
+        -0.16324600929518673,
+        0.028251625297094945
+      ],
+      "radiusY": 0.09163186369958276,
+      "radiusZ": 0.10654867872044507,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.028431848144056648,
+      "estimated": true
+    },
+    {
+      "id": 32,
+      "between": [
+        36,
+        37
+      ],
+      "center": [
+        3.8817802503477052,
+        -0.17441898720840515,
+        -0.08407464740348293
+      ],
+      "normal": [
+        0.9098022601258802,
+        -0.39813911285279535,
+        0.11723947409737528
+      ],
+      "radiusY": 0.08331175243393603,
+      "radiusZ": 0.09687413073713491,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.03815651301574832,
+      "estimated": true
+    },
+    {
+      "id": 33,
+      "between": [
+        37,
+        38
+      ],
+      "center": [
+        4.126564673157162,
+        -0.24731250903819368,
+        -0.05501270754338812
+      ],
+      "normal": [
+        0.9901407276771493,
+        -0.09487390664920833,
+        0.10305474871194716
+      ],
+      "radiusY": 0.0755227121001391,
+      "radiusZ": 0.08781710709318499,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.024272690762252816,
+      "estimated": true
+    },
+    {
+      "id": 34,
+      "between": [
+        38,
+        39
+      ],
+      "center": [
+        4.299026425591098,
+        -0.25174485250429646,
+        -0.04114414537776197
+      ],
+      "normal": [
+        0.9963370833387984,
+        0.07112476529685165,
+        0.04747298311043569
+      ],
+      "radiusY": 0.07003497913769124,
+      "radiusZ": 0.08143602225312936,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.017421253489791944,
+      "estimated": true
+    },
+    {
+      "id": 35,
+      "between": [
+        39,
+        40
+      ],
+      "center": [
+        4.42567454798331,
+        -0.24214283518464264,
+        -0.03633035505157889
+      ],
+      "normal": [
+        0.9963643389899364,
+        0.08141734311813534,
+        0.025086255773450757
+      ],
+      "radiusY": 0.06600503588317107,
+      "radiusZ": 0.07675004172461752,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.013085683593637078,
+      "estimated": true
+    },
+    {
+      "id": 36,
+      "between": [
+        40,
+        41
+      ],
+      "center": [
+        4.5525,
+        -0.23916085124812486,
+        -0.03383149685929848
+      ],
+      "normal": [
+        0.9996764752891832,
+        -0.02009266100519265,
+        0.015595824028422686
+      ],
+      "radiusY": 0.061969449999999995,
+      "radiusZ": 0.0720575,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.017405631151784912,
+      "estimated": true
+    },
+    {
+      "id": 37,
+      "between": [
+        41,
+        42
+      ],
+      "center": [
+        4.6975,
+        -0.2524334012961363,
+        -0.03223574506798004
+      ],
+      "normal": [
+        0.986959364535117,
+        -0.16084525347235407,
+        0.006325914309573866
+      ],
+      "radiusY": 0.05735555,
+      "radiusZ": 0.0666925,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.01762990516655748,
+      "estimated": true
+    },
+    {
+      "id": 38,
+      "between": [
+        42,
+        43
+      ],
+      "center": [
+        4.842499999999999,
+        -0.27470340356604445,
+        -0.031795045242624796
+      ],
+      "normal": [
+        0.9897622352791545,
+        -0.14272564718326639,
+        -0.0003274924876979326
+      ],
+      "radiusY": 0.05274165000000001,
+      "radiusZ": 0.06132750000000001,
+      "innerRadiusRatio": 0.45,
+      "thickness": 0.017579979695924168,
+      "estimated": true
+    }
+  ],
+  "repair": {
+    "boundaryEdgesBefore": 86,
+    "boundaryEdgesAfter": 57,
+    "smallHoleMaximumRadius": 0.05,
+    "smoothing": "8 iterations windowed-sinc, passband 0.20; boundaries and feature edges preserved",
+    "sampledNearestSourceDisplacementP95": 0.0051823996884575105,
+    "sourceConnectedComponents": 1,
+    "boneCompletion": "No missing bone invented; only small mesh boundary repair and smoothing"
+  },
+  "limitations": [
+    "Source STL is one connected, unlabeled surface. Bone separation, dental masks and joint boundaries are geometric estimates.",
+    "Skull-only and jaw controls use estimated region masks, not curator-validated segmentation.",
+    "Axial control nodes are motion guides, not an anatomical vertebral census.",
+    "Intervertebral annulus and nucleus shapes are inferred, not preserved or measured tissue. No discs are placed within the rigid skull/fused cervical block.",
+    "Voxel values are geometric occupancy from this surface; they are not CT intensity, tissue density, or newly measured anatomical resolution.",
+    "Display coordinates are normalized units. Mechanical and fluid nodes are coupling/export guides, not a validated force or CFD solution."
+  ],
+  "license": "CC BY-SA 4.0",
+  "originalDownloadUnmodified": true,
+  "voxel": {
+    "url": "./assets/enhanced-voxel-100m.bin.gz",
+    "dimensions": [
+      1347,
+      278,
+      267
+    ],
+    "origin": [
+      -5.028914996577475,
+      -1.0317605765943192,
+      -0.9931896625732349
+    ],
+    "spacing": [
+      0.007473733860789273,
+      0.007473733860789273,
+      0.007473733860789273
+    ],
+    "gridCells": 99982422,
+    "encoding": "gzip-packed-little-bits",
+    "dtype": "uint8 occupancy (0 outside,1 inside)",
+    "order": "x-fastest",
+    "packedBytes": 12497803,
+    "compressedBytes": 338294,
+    "occupiedCells": 2242607,
+    "isoLevel": 0.5,
+    "interpolation": "Gaussian interpolation sigma 0.55 voxel; isovalue 0.5",
+    "sha256Packed": "881e056366c117286e5d5007090aed15fb7ded2ea8c8c44e85289229a5de80d2",
+    "extractedSurfaceTriangles": 1686664,
+    "isosurfaceBoundaryEdges": 0
+  },
+  "dentalMaskMethod": "Conservative visible crown / alveolar-margin candidates on the native surface; remote rim strips rejected using crown adjacency. Shared canonical continuous confidence is transferred unchanged to every display level. Internal sockets and tooth roots are not available.",
+  "segmentation": {
+    "method": "Surface-geodesic Voronoi on the welded native mesh, curvature-weighted edges; no regularly spaced cutting planes. Lower levels inherit the canonical source labels. Skull, jaw and forelimb region seeds retained.",
+    "canonicalVertices": 1242883,
+    "axialVerticesReached": 828409,
+    "sourceFaceCoordinateSHA256": "ccd539b3ffeff8d5bd21a421a2a8fd375cc8140610178bad0f5cb5b36a68e1c6",
+    "sourceFacesPreserved": true,
+    "validation": "Topology-guided regional estimate; fusion and mounting hardware prevent a definitive individual-bone census.",
+    "anatomicalGroups": [
+      "cranium / fused cervical complex",
+      "mandible",
+      "thoracic series with attached rib regions",
+      "lumbar series",
+      "caudal series",
+      "left pectoral limb",
+      "right pectoral limb"
+    ],
+    "reference": "https://doi.org/10.1111/j.1096-3642.2003.00105.x",
+    "jaw": "Upper/lower crown, cranial-vault and hyoid-exclusion seeded topology cut"
+  },
+  "dentalAnatomy": {
+    "url": "./assets/dental-anatomy/manifest.json",
+    "surfaceOnly": true,
+    "internalSocketData": false
+  },
+  "ultraVoxel": {
+    "url": "./assets/orca-occupancy-200m.bin.gz",
+    "dimensions": [
+      1696,
+      349,
+      336
+    ],
+    "spacing": [
+      0.005925916990701102,
+      0.005925916990701102,
+      0.005925916990701102
+    ],
+    "origin": [
+      -5.022037029266357,
+      -1.0310207605361938,
+      -0.992332398891449
+    ],
+    "gridCells": 198879744,
+    "occupiedCells": 4478220,
+    "packedBytes": 24859968,
+    "sha256Packed": "ef1bd3f3cab7c3b34c17bd13741c4912f0a8f5d7109a9915e213f8e2b8cd8bbd",
+    "encoding": "gzip-packed-little-bits",
+    "order": "x-fastest",
+    "source": "Full native museum surface; small boundary holes repaired before geometric occupancy",
+    "surfaceTriangles": 2685356,
+    "surfaceVertices": 1374326,
+    "gaussianSigmaVoxels": 0.55,
+    "sincIterations": 16,
+    "sincPassBand": 0.12,
+    "maximumSincDisplacementDisplayUnits": 0.002370366796280441,
+    "newMeasuredDetail": false
+  },
+  "jawSegmentation": {
+    "method": "Seeded face-adjacency minimum cut with curvature-weighted surface edges and hard upper/lower crown seeds",
+    "sourceFaces": 2486130,
+    "headFaces": 550062,
+    "changedFaceBindings": 121292,
+    "jawFaces": 94835,
+    "cutEdges": 335,
+    "crownSeedViolations": 0,
+    "jawComponents": 3,
+    "largestJawComponentFaces": 94353,
+    "sourceCoordinatesChanged": false,
+    "anatomyStatus": "Geometric reconstruction on fused surface; curator validation still unavailable",
+    "jawAnglesToValidateDegrees": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35
+    ]
+  },
+  "preferredSurface": "ultra200M",
+  "crownAssemblies": {
+    "schema": "orca-whole-crown-assembly-1",
+    "assets": {
+      "originalRig": {
+        "url": "./assets/crown-assemblies/originalRig.bin.gz",
+        "bytes": 7777,
+        "compressedBytes": 2592,
+        "sha256": "befa92f6f643706abb9a4858ff7a6af0e754c1337d4bd0236bf83b6446f30819",
+        "sourceGeometrySha256": "1be0fba2b2c19ad5ff704d00fefa01e82e07b83fcf721e0b1730e0b5a5f301fa",
+        "sourceVertices": 1299486,
+        "triangles": 2486130,
+        "changedFaces": 1553,
+        "ownershipUrl": "./assets/crown-assemblies/originalRig-assemblies.u16.gz",
+        "ownershipSha256": "d2a12dd756e4b9211dbb905022e453e4a9e17e49ead9d7de9c682a4e8563e670",
+        "boundary": {
+          "url": "./assets/crown-assemblies/originalRig-edges.u32.gz",
+          "bytes": 275408,
+          "sha256": "0e8582aada923f1a3bab7ff0f15d24a59405c3b6259e7fdbc783ff622013b108"
+        },
+        "runtimeVertices": 1300643
+      },
+      "repaired": {
+        "url": "./assets/crown-assemblies/repaired.bin.gz",
+        "bytes": 622,
+        "compressedBytes": 304,
+        "sha256": "c73078abdbcabbcdb32ca41374513fe2b9f3283e39a34ac864a11987cd93acec",
+        "sourceGeometrySha256": "b3ea61937fc156bcca1109a51a958d34e451490cacab4f6e23f7fb9574ec314e",
+        "sourceVertices": 115094,
+        "triangles": 199997,
+        "changedFaces": 122,
+        "ownershipUrl": "./assets/crown-assemblies/repaired-assemblies.u16.gz",
+        "ownershipSha256": "be0536633c50e296efa706cd215643e3223c41ac5fb732260151599564b859f1",
+        "boundary": {
+          "url": "./assets/crown-assemblies/repaired-edges.u32.gz",
+          "bytes": 72456,
+          "sha256": "75c0fd9fed5974991c808975f39475bf46140a984d6e657beade07cdc6854c71"
+        },
+        "runtimeVertices": 115251
+      },
+      "compat": {
+        "url": "./assets/crown-assemblies/compat.bin.gz",
+        "bytes": 182,
+        "compressedBytes": 122,
+        "sha256": "c8d1568a5dbdb84939250e57482709afdd81d4bd0fecb16e231c946b958251cc",
+        "sourceGeometrySha256": "8fee1ad6fe401ab4ac512945b0c83adf301442154773a469b44446e2ba141363",
+        "sourceVertices": 23499,
+        "triangles": 34997,
+        "changedFaces": 34,
+        "ownershipUrl": "./assets/crown-assemblies/compat-assemblies.u16.gz",
+        "ownershipSha256": "ae7019980b42bd8442568d620fa10711ead563fac73db4b4cdb259f95c60c51f",
+        "boundary": {
+          "url": "./assets/crown-assemblies/compat-edges.u32.gz",
+          "bytes": 30896,
+          "sha256": "09babeeab6ab6e58105e1601791f97308a27b248d7be345be0283ddb44a403f2"
+        },
+        "runtimeVertices": 23573
+      },
+      "voxelSurface": {
+        "url": "./assets/crown-assemblies/voxelSurface.bin.gz",
+        "bytes": 387,
+        "compressedBytes": 206,
+        "sha256": "73492b902f30d15ec1affe285a5a9f6b2351d6dae1b4eb86e8ca0c05e641b8ed",
+        "sourceGeometrySha256": "2972a9e4d07775385792714a167d9ed72f389daac0180564e01e4acd8afa891e",
+        "sourceVertices": 105990,
+        "triangles": 179998,
+        "changedFaces": 75,
+        "ownershipUrl": "./assets/crown-assemblies/voxelSurface-assemblies.u16.gz",
+        "ownershipSha256": "2a2094661ed0fbcca37c545ee2e8b6c5f6da5f5d0bafb81a9dd626ec5deadb6b",
+        "boundary": {
+          "url": "./assets/crown-assemblies/voxelSurface-edges.u32.gz",
+          "bytes": 79456,
+          "sha256": "e8b1ed02865ede0612fe141dd3e7509ba43b0543dfee073322f2e77926c3d01a"
+        },
+        "runtimeVertices": 106096
+      },
+      "voxelCompat": {
+        "url": "./assets/crown-assemblies/voxelCompat.bin.gz",
+        "bytes": 97,
+        "compressedBytes": 87,
+        "sha256": "c10ef799ca35e495c65501957cbc8c84b29a4eb089b0622fcf175b0e1f726e6f",
+        "sourceGeometrySha256": "a36e80492f28ab9cd65373a2fba788a7ab7ba7d922197e2c5401b35e88ec0d9b",
+        "sourceVertices": 20615,
+        "triangles": 29998,
+        "changedFaces": 17,
+        "ownershipUrl": "./assets/crown-assemblies/voxelCompat-assemblies.u16.gz",
+        "ownershipSha256": "e0e54c96ca883de2b47f614905bfddb652f252dc1cb1653e1250578e31d1c1f1",
+        "boundary": {
+          "url": "./assets/crown-assemblies/voxelCompat-edges.u32.gz",
+          "bytes": 30472,
+          "sha256": "686270d9448b519ef29d95a016e4b43ebbcf39e6ee83109f4b9ab60a89e5a885"
+        },
+        "runtimeVertices": 20656
+      },
+      "voxelFull": {
+        "url": "./assets/crown-assemblies/voxelFull.bin.gz",
+        "bytes": 3242,
+        "compressedBytes": 1058,
+        "sha256": "71e711cd2d517d4fe63ea25fd464d4e6d3f0ecf180f2617361ff5c85ae7a449c",
+        "sourceGeometrySha256": "4d9a2b46af85c7c23c3bffd62471bda036329f99eb0cb2c3dcd4a389dd6b11da",
+        "sourceVertices": 893229,
+        "triangles": 1686664,
+        "changedFaces": 646,
+        "ownershipUrl": "./assets/crown-assemblies/voxelFull-assemblies.u16.gz",
+        "ownershipSha256": "e5e714243005fad9050b686dab8ce3480d4b838cddfb5c2c8c6143568a77eecc",
+        "boundary": {
+          "url": "./assets/crown-assemblies/voxelFull-edges.u32.gz",
+          "bytes": 261544,
+          "sha256": "d1541dc64a8185ae3a8d8f74f873cb191b15f0d7c5e90acb56849c43f7480406"
+        },
+        "runtimeVertices": 893763
+      },
+      "ultra200M": {
+        "url": "./assets/crown-assemblies/ultra200M.bin.gz",
+        "bytes": 4897,
+        "compressedBytes": 1555,
+        "sha256": "9667199637167b05add669ee43b11affb85eb023f7b45c35124487b6d57683a4",
+        "sourceGeometrySha256": "0cf55b0d85e83043c235e8da9e3f9f1bd6aa0a6e9f3033e26c1e879cb7812c39",
+        "sourceVertices": 1374326,
+        "triangles": 2685356,
+        "changedFaces": 977,
+        "ownershipUrl": "./assets/crown-assemblies/ultra200M-assemblies.u16.gz",
+        "ownershipSha256": "e7d7de3746faa52088aa1c211a52932de2dd1e15ea2eabd85694b19b19a8a897",
+        "boundary": {
+          "url": "./assets/crown-assemblies/ultra200M-edges.u32.gz",
+          "bytes": 336320,
+          "sha256": "89869cc57f6c7b3338f33f570cb1ef4cdd54b8fcd7b71584a9eab126dadef706"
+        },
+        "runtimeVertices": 1375011
+      }
+    },
+    "manifestUrl": "./assets/crown-assemblies/manifest.json",
+    "method": "Observed-tip-bounded, curvature-weighted surface-connected visible crown sides and basal collars; opposing rows compete by surface distance. No root geometry added."
+  }
+}
