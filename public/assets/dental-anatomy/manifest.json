@@ -17,20 +17,22 @@
   ],
   "assets": {
     "originalRig": {
-      "url": "./assets/orca-dental-originalRig.u8.gz",
-      "vertices": 1299486,
-      "bytes": 3898458,
-      "decompressedBytes": 3898458,
-      "sha256": "08f45bd23de043fa734fae5691b1806edc923e4efd9308b56c016b66159af8b1",
-      "compressedBytes": 53986
+      "url": "./assets/orca-dental-rebuilt-native.u8.gz",
+      "vertices": 1267281,
+      "bytes": 3801843,
+      "decompressedBytes": 3801843,
+      "sha256": "4c78759ee97d2df9060dd55c5a67fa8a2f6a8833761bd62ef9e4131a564a93a3",
+      "compressedBytes": 58687,
+      "sourceGeometrySha256": "138f0db5c4fed125e9526336a4a7085dfe9558cd0709a7dde42d8ff561b533da",
+      "provenance": "Same-joint inverse-distance interpolation of the verified compatible-view crown, margin and recess visualization weights. Inferred from the proxy and attenuated where the dense display is farther from its samples."
     },
     "repaired": {
-      "url": "./assets/orca-dental-repaired.u8.gz",
-      "vertices": 115094,
-      "bytes": 345282,
-      "decompressedBytes": 345282,
-      "sha256": "2ba625e9ae0c6947db7bd2b199f2c580726d94e33c6388177411c082a601fcf3",
-      "compressedBytes": 5599
+      "url": "./assets/orca-dental-compat.u8.gz",
+      "vertices": 23499,
+      "bytes": 70497,
+      "decompressedBytes": 70497,
+      "sha256": "270aae96debe0d13afe9a447ab4857d5433a8fd5d94eaa75ee30887493ec7764",
+      "compressedBytes": 1390
     },
     "compat": {
       "url": "./assets/orca-dental-compat.u8.gz",

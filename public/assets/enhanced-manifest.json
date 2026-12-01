@@ -74,15 +74,15 @@
       "encoding": "gzip",
       "parts": [
         {
-          "url": "./assets/orca-repaired-00.bin",
-          "bytes": 3494049
+          "url": "./assets/orca-compat-00.bin",
+          "bytes": 609501
         }
       ],
-      "bytes": 5507518,
-      "vertices": 115094,
-      "triangles": 199997,
-      "compressedBytes": 3494049,
-      "sha256": "b3ea61937fc156bcca1109a51a958d34e451490cacab4f6e23f7fb9574ec314e",
+      "bytes": 1054453,
+      "vertices": 23499,
+      "triangles": 34997,
+      "compressedBytes": 609501,
+      "sha256": "8fee1ad6fe401ab4ac512945b0c83adf301442154773a469b44446e2ba141363",
       "rigidFaces": true,
       "jawBinding": "crown-seeded surface minimum cut"
     },
@@ -162,40 +162,74 @@
       "encoding": "gzip",
       "parts": [
         {
-          "url": "./assets/orca-originalRig-00.bin",
+          "url": "./assets/orca-rebuilt-native-00.bin",
           "bytes": 8388608
         },
         {
-          "url": "./assets/orca-originalRig-01.bin",
+          "url": "./assets/orca-rebuilt-native-01.bin",
           "bytes": 8388608
         },
         {
-          "url": "./assets/orca-originalRig-02.bin",
+          "url": "./assets/orca-rebuilt-native-02.bin",
           "bytes": 8388608
         },
         {
-          "url": "./assets/orca-originalRig-03.bin",
+          "url": "./assets/orca-rebuilt-native-03.bin",
           "bytes": 8388608
         },
         {
-          "url": "./assets/orca-originalRig-04.bin",
+          "url": "./assets/orca-rebuilt-native-04.bin",
           "bytes": 8388608
         },
         {
-          "url": "./assets/orca-originalRig-05.bin",
-          "bytes": 3038926
+          "url": "./assets/orca-rebuilt-native-05.bin",
+          "bytes": 2877610
         }
       ],
-      "bytes": 64919698,
-      "vertices": 1299486,
+      "bytes": 64050163,
+      "compressedBytes": 44820650,
+      "sha256": "138f0db5c4fed125e9526336a4a7085dfe9558cd0709a7dde42d8ff561b533da",
+      "vertices": 1267281,
       "triangles": 2486130,
-      "compressedBytes": 44981966,
-      "sha256": "1be0fba2b2c19ad5ff704d00fefa01e82e07b83fcf721e0b1730e0b5a5f301fa",
       "rigidFaces": true,
-      "jawBinding": "crown-seeded surface minimum cut",
+      "jawBinding": "nearest compatible articulated surface triangle in registered pose",
       "sourceFacesPreserved": true,
+      "sourceFaceOrderPreserved": true,
       "sourceSTLSHA256": "ed413aea63b776c3bc2d2e941ced3273d6de1d2784a158289a7e768ab718a7fd",
-      "decimation": false
+      "decimation": false,
+      "rebuild": {
+        "method": "proper similarity alignment, nearest compatible triangle labels, joint-side vertex duplication and area-weighted normals",
+        "alignment": {
+          "medianNearestProxyFaceCenter": 0.01137822287956841,
+          "p95NearestProxyFaceCenter": 0.024064228388403417
+        },
+        "coordinateTransform": {
+          "rotation": [
+            [
+              0.8958052909478518,
+              -3.1337213174714204e-05,
+              0.4444467119102289
+            ],
+            [
+              -3.081913349755085e-05,
+              0.9999999907302726,
+              0.0001326259237700887
+            ],
+            [
+              -0.444446711946456,
+              -0.0001325044667770947,
+              0.8958052816781948
+            ]
+          ],
+          "scale": 0.9044678160358629,
+          "shift": [
+            -0.018148178973199425,
+            -0.00015658249454458817,
+            -0.07095628587231864
+          ]
+        },
+        "referenceGeometrySHA256": "8fee1ad6fe401ab4ac512945b0c83adf301442154773a469b44446e2ba141363"
+      }
     },
     "ultra200M": {
       "encoding": "gzip",
@@ -2074,41 +2108,23 @@
   "crownAssemblies": {
     "schema": "orca-whole-crown-assembly-1",
     "assets": {
-      "originalRig": {
-        "url": "./assets/crown-assemblies/originalRig.bin.gz",
-        "bytes": 7777,
-        "compressedBytes": 2592,
-        "sha256": "befa92f6f643706abb9a4858ff7a6af0e754c1337d4bd0236bf83b6446f30819",
-        "sourceGeometrySha256": "1be0fba2b2c19ad5ff704d00fefa01e82e07b83fcf721e0b1730e0b5a5f301fa",
-        "sourceVertices": 1299486,
-        "triangles": 2486130,
-        "changedFaces": 1553,
-        "ownershipUrl": "./assets/crown-assemblies/originalRig-assemblies.u16.gz",
-        "ownershipSha256": "d2a12dd756e4b9211dbb905022e453e4a9e17e49ead9d7de9c682a4e8563e670",
-        "boundary": {
-          "url": "./assets/crown-assemblies/originalRig-edges.u32.gz",
-          "bytes": 275408,
-          "sha256": "0e8582aada923f1a3bab7ff0f15d24a59405c3b6259e7fdbc783ff622013b108"
-        },
-        "runtimeVertices": 1300643
-      },
       "repaired": {
-        "url": "./assets/crown-assemblies/repaired.bin.gz",
-        "bytes": 622,
-        "compressedBytes": 304,
-        "sha256": "c73078abdbcabbcdb32ca41374513fe2b9f3283e39a34ac864a11987cd93acec",
-        "sourceGeometrySha256": "b3ea61937fc156bcca1109a51a958d34e451490cacab4f6e23f7fb9574ec314e",
-        "sourceVertices": 115094,
-        "triangles": 199997,
-        "changedFaces": 122,
-        "ownershipUrl": "./assets/crown-assemblies/repaired-assemblies.u16.gz",
-        "ownershipSha256": "be0536633c50e296efa706cd215643e3223c41ac5fb732260151599564b859f1",
+        "url": "./assets/crown-assemblies/compat.bin.gz",
+        "bytes": 182,
+        "compressedBytes": 122,
+        "sha256": "c8d1568a5dbdb84939250e57482709afdd81d4bd0fecb16e231c946b958251cc",
+        "sourceGeometrySha256": "8fee1ad6fe401ab4ac512945b0c83adf301442154773a469b44446e2ba141363",
+        "sourceVertices": 23499,
+        "triangles": 34997,
+        "changedFaces": 34,
+        "ownershipUrl": "./assets/crown-assemblies/compat-assemblies.u16.gz",
+        "ownershipSha256": "ae7019980b42bd8442568d620fa10711ead563fac73db4b4cdb259f95c60c51f",
         "boundary": {
-          "url": "./assets/crown-assemblies/repaired-edges.u32.gz",
-          "bytes": 72456,
-          "sha256": "75c0fd9fed5974991c808975f39475bf46140a984d6e657beade07cdc6854c71"
+          "url": "./assets/crown-assemblies/compat-edges.u32.gz",
+          "bytes": 30896,
+          "sha256": "09babeeab6ab6e58105e1601791f97308a27b248d7be345be0283ddb44a403f2"
         },
-        "runtimeVertices": 115251
+        "runtimeVertices": 23573
       },
       "compat": {
         "url": "./assets/crown-assemblies/compat.bin.gz",
@@ -2203,5 +2219,9 @@
     },
     "manifestUrl": "./assets/crown-assemblies/manifest.json",
     "method": "Observed-tip-bounded, curvature-weighted surface-connected visible crown sides and basal collars; opposing rows compete by surface distance. No root geometry added."
+  },
+  "assetRecovery": {
+    "nativeBindingRebuilt": true,
+    "voxelRenderingAvailable": false
   }
 }

@@ -105,6 +105,11 @@ export class OrcaStudio{
  }
  async loadSurface(mode,{background=false}={}){
   if(!this.manifest)return;
+  if(this.manifest.assetRecovery?.voxelRenderingAvailable===false&&['ultra','volume','voxel'].includes(mode)){
+   $('surface-mode').value=this.mode;
+   this.onToast(this.language==='zh'?'旧版体素渲染档案暂不可用。':'Legacy voxel rendering files are temporarily unavailable.');
+   return;
+  }
   if((mode==='original'||mode==='ultra')&&this.renderer.compatibility){$('surface-mode').value=this.mode;this.onToast(this.t('needsWebGL'));return;}
 
   if(mode==='volume'&&this.renderer.compatibility){this.rendererNotice='volumeUnavailable';$('surface-mode').value='voxel';this.onToast(this.t('volumeUnavailable'));mode='voxel';}
@@ -157,7 +162,7 @@ export class OrcaStudio{
   $('repair-summary').textContent=this.language==='zh'?`源表面小孔边界边数 ${r.boundaryEdgesBefore} → ${r.boundaryEdgesAfter}；体素完整等值面闭合，边界边数为 0。${this.manifest.nodes.length} 个表面测地分区节点、${this.manifest.cartilage.length} 个连续推定软骨。原始三角面坐标保持不变；各清晰度共用牙冠与牙槽缘候选置信度。`:`Native surface small-hole repair: ${r.boundaryEdgesBefore} → ${r.boundaryEdgesAfter} boundary edges. The complete voxel isosurface is closed (zero boundary edges). ${this.manifest.nodes.length} surface-geodesic guides and ${this.manifest.cartilage.length} continuous inferred discs. Native face coordinates are preserved; visible dental candidates share one canonical confidence field.`;
   if(this.mode==='volume'&&this.volume.level){const l=this.volume.level;$('voxel-grid-label').textContent=`${formatCount(l.gridCells)} ${this.language==='zh'?'当前体素单元':'active voxel cells'} · ${l.dimensions.join(' × ')} · ${l.bricks.length} ${this.language==='zh'?'稀疏块':'sparse bricks'}`;}
   if(this.volume.manifest){const levels=this.volume.manifest.levels;for(const l of levels){const o=$('volume-level').querySelector(`[value="${l.id}"]`);if(o)o.textContent=(this.language==='zh'?{full:'完整',medium:'中等',low:'轻量'}[l.id]:{full:'Full',medium:'Medium',low:'Light'}[l.id])+` · ${formatCount(l.gridCells)}`;}const body=$('resolution-table-body');body.replaceChildren(...levels.map(l=>{const row=document.createElement('tr');for(const value of [this.language==='zh'?{full:'完整',medium:'中等',low:'轻量'}[l.id]:{full:'Full',medium:'Medium',low:'Light'}[l.id],formatCount(l.gridCells),(l.dimensions||l.gridDimensions||[]).join(' × '),`${l.stride}×`,`${((l.bytes+(l.dentalConfidence?.bytes||0))/1048576).toFixed(1)} MiB`]){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}return row;}));}
-  $('download-voxel').href=v.url;$('download-voxel').download='Live_Orca_occupancy_'+v.gridCells+'_cells.bin.gz';
+  $('download-voxel').hidden=this.manifest.assetRecovery?.voxelRenderingAvailable===false;$('download-voxel').href=v.url;$('download-voxel').download='Live_Orca_occupancy_'+v.gridCells+'_cells.bin.gz';
  }
  syncBoneFinish(){
   const zh=this.language==='zh';
