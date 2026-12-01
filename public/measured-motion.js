@@ -13,4 +13,15 @@ export class MeasuredMotion {
   return {seconds,pitch:value(0,true),roll:value(1,true),heading:value(2,true),depth:value(3),acceleration:[value(4),value(5),value(6)],stroke:value(7),sample:i};
  }
  sample(elapsed){const t=Math.max(this.clip.start,Math.min(this.clip.end,this.clip.start+elapsed)),s=this.at(t);return {...s,relativeHeading:Math.atan2(Math.sin(s.heading-this.initialHeading),Math.cos(s.heading-this.initialHeading)),ended:t>=this.clip.end};}
+ rates(seconds){
+  const start=Math.max(this.clip.start,seconds-.1),end=Math.min(this.clip.end,seconds+.1);
+  const dt=end-start;
+  if(dt<=0)return null;
+  const a=this.at(start),b=this.at(end);
+  const angleRate=key=>{
+   const angle=b[key]-a[key];
+   return Math.atan2(Math.sin(angle),Math.cos(angle))*180/(Math.PI*dt);
+  };
+  return {depth:(b.depth-a.depth)/dt,pitch:angleRate('pitch'),roll:angleRate('roll'),heading:angleRate('heading')};
+ }
 }

@@ -12,3 +12,14 @@
 
 .tank-toolbar p { margin: 0; font-size: .83rem; color: #a9c7cb; }
 [data-tank-active="true"] :is(.height-label, .ground-plane-label) { display: none; }
+
+.tank-options { display: flex; flex-wrap: wrap; gap: .55rem 1rem; align-items: center; min-width: 0; }
+.tank-options[hidden] { display: none; }
+.tank-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .77rem; color: #c3d9df; }
+.tank-legend-ramp { display: inline-block; width: clamp(4rem, 12vw, 8rem); height: .55rem; border-radius: .3rem; background: linear-gradient(90deg,#173674,#416add 26%,#25cfd4 49%,#a4ed8b 68%,#ffc35f 86%,#ff876c); }
+.tank-legend output { font-variant-numeric: tabular-nums; }
+[data-floor-visible="false"] .ground-plane-label { display: none; }
+.measured-kinematics { margin-top: .65rem; font-size: .8rem; }
+.measured-kinematics summary { cursor: pointer; }
+.measured-kinematics pre { margin: .55rem 0; font-size: .75rem; white-space: pre-wrap; font-variant-numeric: tabular-nums; }
+.measured-kinematics p { margin: 0; color: #abc4ca; font-size: .75rem; }

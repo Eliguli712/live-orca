@@ -2,6 +2,8 @@ import * as THREE from 'three';
 
 const STEP = 1 / 20;
 const clamp = THREE.MathUtils.clamp;
+const SPEED_SCALE = 4;
+const TRAIL_SAMPLES = 11;
 
 // Velocities live on positive cell faces. The walls have zero normal flux.
 // A semi-Lagrangian step transports momentum, then a Jacobi pressure solve
@@ -130,28 +132,32 @@ const wallVertex = `
  varying vec2 vUv;
  varying vec3 vNormal;
  varying vec3 vLocal;
+ varying float vBottom;
  void main() {
    vUv = uv;
    vNormal = normalize(normalMatrix * normal);
    vLocal = position;
+   vBottom = step(.5, -normal.y);
    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
  }`;
 const wallFragment = `
  uniform float uTime;
+ uniform float uShowBottom;
  varying vec2 vUv;
  varying vec3 vNormal;
  varying vec3 vLocal;
+ varying float vBottom;
  void main() {
+   if (vBottom > .5 && uShowBottom < .5) discard;
    vec3 n = normalize(vNormal);
    float rim = pow(1.0 - abs(n.z), 2.5);
-   float floorFace = 1.0 - step(-.499, vLocal.y);
    float topFace = step(.499, vLocal.y);
    vec2 grid = abs(fract(vUv * 10.0 + .5) - .5);
    float line = 1.0 - smoothstep(0.0, max(fwidth(vUv.x) * 12.0, .025), min(grid.x, grid.y));
    float wave = sin(38.0 * vUv.x + 17.0 * vUv.y - .7 * uTime + sin(vUv.y * 25.0 + .9 * uTime));
    float caustic = smoothstep(.89, 1.0, wave) * smoothstep(.30, .92, sin(vUv.y * 30.0 - .55 * uTime));
    float waterline = 1.0 - smoothstep(.001, .005, abs(vLocal.y - .466));
-   float alpha = .020 + rim * .030 + line * (.012 + floorFace * .090) +
+   float alpha = .020 + rim * .030 + line * (.012 + vBottom * .090) +
      topFace * (.022 + caustic * .110) + waterline * .095;
    vec3 deep = vec3(.03, .36, .45);
    vec3 nearSurface = vec3(.36, .81, .83);
@@ -165,13 +171,72 @@ const tracerVertex = `
    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
    gl_PointSize = 2.4 + 3.8 * strength;
  }`;
+const flowPalette = `
+ vec3 speedColor(float speed) {
+   vec3 navy = vec3(23.0,54.0,116.0) / 255.0;
+   vec3 blue = vec3(65.0,106.0,221.0) / 255.0;
+   vec3 aqua = vec3(37.0,207.0,212.0) / 255.0;
+   vec3 green = vec3(164.0,237.0,139.0) / 255.0;
+   vec3 gold = vec3(255.0,195.0,95.0) / 255.0;
+   vec3 coral = vec3(255.0,135.0,108.0) / 255.0;
+   if (speed < .26) return mix(navy, blue, speed / .26);
+   if (speed < .49) return mix(blue, aqua, (speed - .26) / .23);
+   if (speed < .68) return mix(aqua, green, (speed - .49) / .19);
+   if (speed < .86) return mix(green, gold, (speed - .68) / .18);
+   return mix(gold, coral, (speed - .86) / .14);
+ }`;
 const tracerFragment = `
  varying float vStrength;
+ ${flowPalette}
  void main() {
    float disk = 1.0 - smoothstep(.15, .5, length(gl_PointCoord - .5));
-   vec3 color = mix(vec3(.22,.66,.76), vec3(.78,1.,.95), vStrength);
-   gl_FragColor = vec4(color, disk * (.15 + .65 * vStrength));
+   gl_FragColor = vec4(speedColor(vStrength), disk * (.15 + .75 * sqrt(vStrength)));
  }`;
+const trailVertex = `
+ attribute vec2 flow;
+ varying vec2 vFlow;
+ void main() {
+   vFlow = flow;
+   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+ }`;
+const trailFragment = `
+ varying vec2 vFlow;
+ ${flowPalette}
+ void main() {
+   gl_FragColor = vec4(speedColor(vFlow.x), vFlow.y * (.4 + .5 * vFlow.x));
+ }`;
+
+function referenceBox(box) {
+  const group = new THREE.Group();
+  group.name = '1 m display reference';
+  const fill = new THREE.Mesh(box, new THREE.MeshBasicMaterial({
+    color: '#f7d694', transparent: true, opacity: .10, depthWrite: false
+  }));
+  const outline = new THREE.LineSegments(new THREE.EdgesGeometry(box),
+    new THREE.LineBasicMaterial({color: '#fff3be', transparent: true, opacity: .94, depthWrite: false}));
+  group.add(fill, outline);
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.font = '600 38px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = '#081d2a';
+    ctx.fillStyle = '#fff3be';
+    ctx.strokeText('1 m', 64, 32);
+    ctx.fillText('1 m', 64, 32);
+    const label = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: new THREE.CanvasTexture(canvas), transparent: true, depthWrite: false
+    }));
+    label.position.y = .92;
+    label.scale.set(1.8, .9, 1);
+    group.add(label);
+  }
+  return group;
+}
 
 export class CubicTank {
   constructor(scene, {compact = false} = {}) {
@@ -185,7 +250,9 @@ export class CubicTank {
     this.poseElapsed = 0;
     this.frameBounds = null;
     this.reflectionBounds = null;
-    this.stats = {edge: 0, cells: this.flow.n ** 3, steps: 0};
+    this.stats = {edge: 0, cells: this.flow.n ** 3, steps: 0, referenceMetres: 1,
+      maxSpeedMetresPerSecond: 0, speedScaleMetresPerSecond: SPEED_SCALE, trailCount: 0};
+    this.options = {showBottom: true, showReference: true, showTrails: true};
     this.sampledPose = [];
     this.previousPose = [];
     this.velocity = new THREE.Vector3();
@@ -193,12 +260,24 @@ export class CubicTank {
     this.seed = 841;
     this.tracers = new Float32Array(this.count * 3);
     this.seeds = new Float32Array(this.tracers.length);
-    this.trails = new Float32Array(this.count * 6);
     this.strength = new Float32Array(this.count);
+    this.trailSeeds = new Uint16Array(compact ? 32 : 72);
+    const nearCount = this.trailSeeds.length / 2;
+    this.trailSeeds.forEach((_, i) => {
+      this.trailSeeds[i] = Math.floor(this.count * (i < nearCount
+        ? .35 * i / nearCount : .35 + .65 * (i - nearCount) / nearCount));
+    });
+    const historySize = this.trailSeeds.length * TRAIL_SAMPLES;
+    this.history = new Float32Array(historySize * 4);
+    this.historySize = 0;
+    this.historyNext = 0;
+    const trailVertices = this.trailSeeds.length * (TRAIL_SAMPLES - 1) * 2;
+    this.trails = new Float32Array(trailVertices * 3);
+    this.trailAppearance = new Float32Array(trailVertices * 2);
     const box = new THREE.BoxGeometry(1, 1, 1);
     this.wallMaterial = new THREE.ShaderMaterial({
       vertexShader: wallVertex, fragmentShader: wallFragment,
-      uniforms: {uTime: {value: 0}},
+      uniforms: {uTime: {value: 0}, uShowBottom: {value: 1}},
       side: THREE.DoubleSide, transparent: true, depthWrite: false
     });
     // The same material also renders in the compatibility canvas renderer.
@@ -222,13 +301,43 @@ export class CubicTank {
     this.points.frustumCulled = false;
     const trailGeometry = new THREE.BufferGeometry();
     trailGeometry.setAttribute('position', new THREE.BufferAttribute(this.trails, 3).setUsage(THREE.DynamicDrawUsage));
+    trailGeometry.setAttribute('flow', new THREE.BufferAttribute(this.trailAppearance, 2).setUsage(THREE.DynamicDrawUsage));
+    trailGeometry.setDrawRange(0, 0);
     this.wake = new THREE.LineSegments(trailGeometry,
-      new THREE.LineBasicMaterial({color: '#60e0da', transparent: true, opacity: .4, depthWrite: false}));
+      new THREE.ShaderMaterial({vertexShader: trailVertex, fragmentShader: trailFragment, transparent: true,
+        depthWrite: false, blending: THREE.AdditiveBlending}));
     this.wake.frustumCulled = false;
+    this.reference = referenceBox(box);
+    this.reference.visible = false;
     walls.renderOrder = 3;
     edges.renderOrder = 4;
     corners.renderOrder = 5;
-    this.group.add(walls, this.wake, this.points, edges, corners);
+    this.group.add(walls, this.wake, this.points, edges, corners, this.reference);
+  }
+
+  setOptions({showBottom = this.options.showBottom, showReference = this.options.showReference,
+    showTrails = this.options.showTrails} = {}) {
+    if (showTrails !== this.options.showTrails) this.clearTrails();
+    this.options = {showBottom, showReference, showTrails};
+    this.wallMaterial.uniforms.uShowBottom.value = Number(showBottom);
+    this.reference.visible = showReference && Number.isFinite(this.displayMetresPerUnit) &&
+      this.reference.scale.x < .8;
+    this.wake.visible = showTrails && !this.reducedMotion;
+  }
+
+  updateReference(metresPerUnit) {
+    if (!(metresPerUnit > 0 && Number.isFinite(metresPerUnit))) {
+      this.displayMetresPerUnit = null;
+      this.reference.visible = false;
+      return;
+    }
+    if (metresPerUnit === this.displayMetresPerUnit) return;
+    this.displayMetresPerUnit = metresPerUnit;
+    const side = 1 / (this.wallSize * metresPerUnit);
+    this.reference.scale.setScalar(side);
+    const outer = .46 - side / 2;
+    this.reference.position.set(outer, -outer, outer);
+    this.reference.visible = this.options.showReference && side < .8;
   }
 
   setActive(enabled, studio) {
@@ -258,6 +367,8 @@ export class CubicTank {
     this.reflectionBounds = this.frameBounds;
     this.stats.edge = this.wallSize;
     this.stats.steps = 0;
+    this.displayMetresPerUnit = null;
+    this.updateReference(studio.metresPerUnit);
     this.flow.reset();
     this.seed = 841;
     const random = () => {
@@ -281,10 +392,20 @@ export class CubicTank {
     this.strength.fill(0);
     this.points.geometry.attributes.position.needsUpdate = true;
     this.points.geometry.attributes.strength.needsUpdate = true;
+    this.stats.maxSpeedMetresPerSecond = 0;
+    this.clearTrails();
+  }
+
+  clearTrails() {
+    this.historySize = 0;
+    this.historyNext = 0;
+    this.wake.geometry.setDrawRange(0, 0);
+    this.stats.trailCount = 0;
   }
 
   tick(dt, studio, reducedMotion) {
     if (!this.group.visible || !studio) return;
+    this.updateReference(studio.metresPerUnit);
     if (reducedMotion) {
       if (this.reducedMotion !== true) {
         this.resetTracers();
@@ -322,32 +443,64 @@ export class CubicTank {
     }
     this.flow.step(STEP);
     this.advectTracers();
-    this.wake.visible = true;
+    this.wake.visible = this.options.showTrails;
+    if (this.wake.visible && this.flow.steps % 2 === 0) this.recordTrails();
     this.stats.steps = this.flow.steps;
     this.wallMaterial.uniforms.uTime.value += STEP;
   }
 
   advectTracers() {
     const n = this.flow.n;
-    const toCell = n;
+    const metresPerCell = this.wallSize / n * (this.displayMetresPerUnit || 0);
+    let peak = 0;
     for (let i = 0; i < this.count; i++) {
-      const at = i * 3, line = at * 2;
+      const at = i * 3;
       const x = this.tracers[at], y = this.tracers[at + 1], z = this.tracers[at + 2];
-      const px = (x + .5) * toCell, py = (y + .5) * toCell, pz = (z + .5) * toCell;
+      const px = (x + .5) * n, py = (y + .5) * n, pz = (z + .5) * n;
       const u = this.flow.sample(0, px, py, pz), v = this.flow.sample(1, px, py, pz), w = this.flow.sample(2, px, py, pz);
-      this.strength[i] = clamp(Math.hypot(u, v, w) / 4.5, 0, 1);
+      const speed = Math.hypot(u, v, w) * metresPerCell;
+      peak = Math.max(peak, speed);
+      this.strength[i] = clamp(speed / SPEED_SCALE, 0, 1);
       this.tracers[at] = clamp(x + u * STEP / n, -.494, .494);
       this.tracers[at + 1] = clamp(y + v * STEP / n, -.494, .494);
       this.tracers[at + 2] = clamp(z + w * STEP / n, -.494, .494);
-      this.trails[line] = this.tracers[at];
-      this.trails[line + 1] = this.tracers[at + 1];
-      this.trails[line + 2] = this.tracers[at + 2];
-      this.trails[line + 3] = clamp(x - u * .16 / n, -.494, .494);
-      this.trails[line + 4] = clamp(y - v * .16 / n, -.494, .494);
-      this.trails[line + 5] = clamp(z - w * .16 / n, -.494, .494);
     }
+    this.stats.maxSpeedMetresPerSecond = peak;
     this.points.geometry.attributes.position.needsUpdate = true;
     this.points.geometry.attributes.strength.needsUpdate = true;
+  }
+
+  recordTrails() {
+    const count = this.trailSeeds.length;
+    const slot = this.historyNext;
+    this.historyNext = (slot + 1) % TRAIL_SAMPLES;
+    this.historySize = Math.min(TRAIL_SAMPLES, this.historySize + 1);
+    let vertices = 0, activeTracks = 0;
+    for (let i = 0; i < count; i++) {
+      const at = this.trailSeeds[i] * 3;
+      const current = (slot * count + i) * 4;
+      for (let k = 0; k < 3; k++) this.history[current + k] = this.tracers[at + k];
+      this.history[current + 3] = this.strength[this.trailSeeds[i]];
+      const start = vertices;
+      for (let age = 0; age < this.historySize - 1; age++) {
+        const a = (((slot + TRAIL_SAMPLES - age) % TRAIL_SAMPLES) * count + i) * 4;
+        const b = (((slot + TRAIL_SAMPLES - age - 1) % TRAIL_SAMPLES) * count + i) * 4;
+        if (Math.max(this.history[a + 3], this.history[b + 3]) < .008) continue;
+        for (let k = 0; k < 3; k++) {
+          this.trails[vertices * 3 + k] = this.history[a + k];
+          this.trails[(vertices + 1) * 3 + k] = this.history[b + k];
+        }
+        this.trailAppearance[vertices * 2] = this.history[a + 3];
+        this.trailAppearance[vertices * 2 + 1] = 1 - age / (TRAIL_SAMPLES - 1);
+        this.trailAppearance[vertices * 2 + 2] = this.history[b + 3];
+        this.trailAppearance[vertices * 2 + 3] = 1 - (age + 1) / (TRAIL_SAMPLES - 1);
+        vertices += 2;
+      }
+      if (vertices > start) activeTracks++;
+    }
+    this.wake.geometry.setDrawRange(0, vertices);
     this.wake.geometry.attributes.position.needsUpdate = true;
+    this.wake.geometry.attributes.flow.needsUpdate = true;
+    this.stats.trailCount = activeTracks;
   }
 }

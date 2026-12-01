@@ -1,4 +1,4 @@
-import { BlobPreconditionFailedError, get, put } from '@vercel/blob';
+import { BlobNotFoundError, BlobPreconditionFailedError, get, head, put } from '@vercel/blob';
 
 const origins = new Set([
   'https://liveorca.com', 'https://www.liveorca.com', 'https://live-orca.vercel.app',
@@ -9,6 +9,31 @@ const lease = 150_000;
 const object = 'liveorca-traffic/aggregates-v1.json';
 const id = /^[0-9a-f]{32}$/;
 const pathPattern = /^\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]*$/i;
+
+async function readMetadata(options) {
+  try {
+    return await head(object, options);
+  } catch (error) {
+    if (error instanceof BlobNotFoundError) return null;
+    throw error;
+  }
+}
+
+function counts(state, path, registered) {
+  const active = Object.values(state.active);
+  return {
+    siteOnline: active.length,
+    pageOnline: active.filter(entry => entry.path === path).length,
+    siteVisits: state.total,
+    pageVisits: state.pages[path] || 0,
+    registered
+  };
+}
+
+function waitToRetry(attempt) {
+  const spread = 20 * 2 ** attempt;
+  return new Promise(resolve => setTimeout(resolve, spread + Math.random() * spread));
+}
 
 export default async function handler(req, res) {
   const origin = req.headers.origin;
@@ -30,15 +55,36 @@ export default async function handler(req, res) {
   if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(503).json({error:'Visitor storage unavailable'});
   const options = { access:'private' };
   const now = Date.now();
+  let snapshot;
   try {
     for (let attempt = 0; attempt < 4; attempt++) {
-      const record = await get(object, {...options, useCache:false});
+      // Read the storage API's ETag before the uncached body. CDN responses may
+      // use weak or encoding-specific ETags that the write API will reject.
+      const metadata = await readMetadata(options);
+      const record = await get(object, {
+        ...options, useCache:false, headers:{'Accept-Encoding':'identity'}
+      });
+      if (Boolean(metadata) !== Boolean(record)) {
+        await waitToRetry(attempt);
+        continue;
+      }
       const state = record ? await new Response(record.stream).json() : { total:0, pages:{}, active:{} };
       const previous = state.active[session];
       for (const [key, entry] of Object.entries(state.active)) {
         if (entry.at < now - lease) delete state.active[key];
       }
       const register = count && (previous?.view !== view);
+      if (record) snapshot = counts(state, path, !register);
+      const write = register || !previous || previous.path !== path || now - previous.at >= 45_000;
+      if (!write) return res.status(200).json(snapshot);
+
+      if (metadata && record.blob.etag !== metadata.etag) {
+        const current = await readMetadata(options);
+        if (!metadata.etag || current?.etag !== metadata.etag) {
+          await waitToRetry(attempt);
+          continue;
+        }
+      }
       if (register) {
         if (!Object.hasOwn(state.pages,path) && Object.keys(state.pages).length >= 4000)
           return res.status(429).json({error:'Page count capacity reached'});
@@ -47,28 +93,25 @@ export default async function handler(req, res) {
       }
       if (!Object.hasOwn(state.active,session) && Object.keys(state.active).length >= 1400)
         return res.status(429).json({error:'Presence capacity reached'});
-      const write = register || !previous || previous.path !== path || now - previous.at >= 45_000;
-      if (write) {
-        state.active[session] = { at:now, path, view };
-        try {
-          await put(object, JSON.stringify(state), {
-            ...options, contentType:'application/json', addRandomSuffix:false,
-            ...(record ? { allowOverwrite:true, ifMatch:record.blob.etag } : { allowOverwrite:false })
-          });
-        } catch (error) {
-          // A simultaneous session may have changed or created the same object.
-          if (error instanceof BlobPreconditionFailedError || (!record && /already exists/i.test(error.message))) continue;
-          throw error;
+      state.active[session] = { at:now, path, view };
+      try {
+        await put(object, JSON.stringify(state), {
+          ...options, contentType:'application/json', addRandomSuffix:false,
+          ...(metadata ? { allowOverwrite:true, ifMatch:metadata.etag } : { allowOverwrite:false })
+        });
+      } catch (error) {
+        if (error instanceof BlobPreconditionFailedError || (!metadata && /already exists/i.test(error.message))) {
+          await waitToRetry(attempt);
+          continue;
         }
+        throw error;
       }
-      const active = Object.values(state.active);
-      return res.status(200).json({
-        siteOnline:active.length, pageOnline:active.filter(entry => entry.path === path).length,
-        siteVisits:state.total, pageVisits:state.pages[path] || 0
-      });
+      return res.status(200).json(counts(state, path, true));
     }
+    console.warn('Visitor storage contention');
   } catch (error) {
-    console.error('Visitor storage request failed', error.name);
+    console.error('Visitor storage request failed', error.constructor?.name || error.name);
   }
+  if (snapshot) return res.status(200).json(snapshot);
   return res.status(503).json({error:'Visitor counts temporarily unavailable'});
 }

@@ -18,6 +18,16 @@ function makeProjection() {
   return {x: 0, y: 0, inDepth: false, inView: false};
 }
 
+function placeOnEdge(points, progress, out) {
+  const last = points.length - 1;
+  const distance = progress * last;
+  const index = Math.min(last - 1, Math.floor(distance));
+  const fraction = distance - index;
+  const a = points[index], b = points[index + 1];
+  out.x = a.x + (b.x - a.x) * fraction;
+  out.y = a.y + (b.y - a.y) * fraction;
+}
+
 export class TopologyLight {
   constructor(mount) {
     this.mount = mount;
@@ -27,12 +37,16 @@ export class TopologyLight {
     this.canvas.hidden = true;
     this.context = this.canvas.getContext('2d');
     this.vector = new Vector3();
+    this.wavePoint = {x: 0, y: 0};
     if (this.context) {
       this.mint = makeLightSprite([
         [0, '#edfff9'], [.19, '#bcfff1'], [.38, '#6ff0dc85'], [.68, '#48d9ce35'], [1, '#48d9ce00'],
       ]);
       this.amber = makeLightSprite([
         [0, '#fff9df'], [.19, '#ffe5a5'], [.42, '#ffd17790'], [.69, '#ffc77835'], [1, '#ffc77800'],
+      ]);
+      this.ivory = makeLightSprite([
+        [0, '#ffffff'], [.18, '#f1fffd'], [.45, '#b7ffe4a8'], [.72, '#65ebdd30'], [1, '#65ebdd00'],
       ]);
     }
     mount.append(this.canvas);
@@ -66,7 +80,7 @@ export class TopologyLight {
       if (!from) continue;
       const index = axialEdges.get(to);
       if (index === undefined || axialGuides[index] !== from) {
-        this.branches.push({from, to});
+        this.branches.push({from, to, points: [from, to]});
         continue;
       }
       const samples = Array.from({length: samplesPerSegment}, (_, sample) => ({
@@ -89,6 +103,29 @@ export class TopologyLight {
   stamp(sprite, x, y, radius, opacity) {
     this.context.globalAlpha = opacity;
     this.context.drawImage(sprite, x - radius, y - radius, radius * 2, radius * 2);
+  }
+
+  drawWavePair(edge, seconds, scale, reduced) {
+    const {from, to, points} = edge;
+    if (!from.inView || !to.inView) return false;
+    const separation = Math.hypot(to.x - from.x, to.y - from.y);
+    if (separation < 4) return false;
+    const phase = seconds * .76 - to.node.id * .053;
+    const travel = reduced ? .28 : phase - Math.floor(phase);
+    const envelope = reduced ? .65 : .45 + .55 * Math.sin(Math.PI * travel);
+    const radius = Math.min(9.5, 4.8 + separation * .07) * scale;
+    placeOnEdge(points, travel, this.wavePoint);
+    this.stamp(this.mint, this.wavePoint.x, this.wavePoint.y, radius, .83 * envelope);
+    placeOnEdge(points, 1 - travel, this.wavePoint);
+    this.stamp(this.amber, this.wavePoint.x, this.wavePoint.y, radius, .83 * envelope);
+
+    // The meeting point brightens smoothly as both fronts cross.
+    const overlap = Math.exp(-((travel - .5) ** 2) / .006);
+    if (!reduced && overlap >= .025) {
+      placeOnEdge(points, .5, this.wavePoint);
+      this.stamp(this.ivory, this.wavePoint.x, this.wavePoint.y, radius * (1 + .75 * overlap), overlap * .9);
+    }
+    return true;
   }
 
   draw(studio, camera, time, enabled, reduced, opacity = .5) {
@@ -176,11 +213,9 @@ export class TopologyLight {
           (3.1 + 3.5 * glint) * scale, .53 + .47 * glint);
       }
     }
-    for (const {from, to} of this.branches) {
-      if (!from.inView || !to.inView) continue;
-      const phase = .5 - .5 * Math.cos(tau * (seconds * .47 + to.node.id * .052));
-      this.stamp(this.mint, from.x + (to.x - from.x) * phase, from.y + (to.y - from.y) * phase, 5.5 * scale, .76);
-    }
+    let visibleWavePairs = 0;
+    for (const edge of this.spine) if (this.drawWavePair(edge, seconds, scale, reduced)) visibleWavePairs++;
+    for (const edge of this.branches) if (this.drawWavePair(edge, seconds, scale, reduced)) visibleWavePairs++;
     for (const guide of this.guides) {
       if (!guide.inView) continue;
       const {x, y, node: {id}} = guide;
@@ -208,7 +243,7 @@ export class TopologyLight {
         ctx.stroke();
       }
     }
-    const counts = {visibleNodes, visibleEdges, visibleSpineLights};
+    const counts = {visibleNodes, visibleEdges, visibleSpineLights, visibleWavePairs};
     for (const [key, count] of Object.entries(counts)) {
       const value = String(count);
       if (this.canvas.dataset[key] !== value) this.canvas.dataset[key] = value;

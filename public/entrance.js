@@ -48,6 +48,7 @@ export class Entrance{
   this.canvas=$('entrance-canvas');
   this.context=this.canvas.getContext('2d');
   this.layer=document.createElement('canvas');
+  this.whiteLayer=document.createElement('canvas');
   this.outline=document.createElement('canvas');
   this.root.hidden=false;
   document.body.classList.add('entrance-active');
@@ -122,14 +123,15 @@ export class Entrance{
   if(!w||!h||(this.width===w&&this.height===h))return;
   const ratio=Math.min(devicePixelRatio||1,2);
   this.width=w;this.height=h;this.ratio=ratio;
-  this.canvas.width=this.layer.width=Math.round(w*ratio);
-  this.canvas.height=this.layer.height=Math.round(h*ratio);
+  this.canvas.width=this.layer.width=this.whiteLayer.width=Math.round(w*ratio);
+  this.canvas.height=this.layer.height=this.whiteLayer.height=Math.round(h*ratio);
   this.outline.width=w;this.outline.height=h;
   const maskCanvas=document.createElement('canvas');
   maskCanvas.width=w;maskCanvas.height=h;
   const mask=maskCanvas.getContext('2d',{willReadFrequently:true});
   const outline=this.outline.getContext('2d');
   const points=this.layer.getContext('2d');
+  const whitePoints=this.whiteLayer.getContext('2d');
   const scale=Math.min(w/11.4,h/3.9);
   const projected=new Float32Array(src.length);
   for(let i=0;i<src.length;i+=3){
@@ -154,14 +156,19 @@ export class Entrance{
   traceOutline(mask,outline,w,h);
   this.canvas.dataset.edgeLighting='silhouette-and-gaps';
   points.setTransform(ratio,0,0,ratio,0,0);
+  whitePoints.setTransform(ratio,0,0,ratio,0,0);
+  whitePoints.fillStyle='#f3f5ee';
   const order=[];
   const stride=Math.max(1,Math.ceil(src.length/54000));
   for(let i=0;i<src.length;i+=3*stride)order.push(i);
   order.sort((a,b)=>projected[a+2]-projected[b+2]);
+  const stain=this.data.stainColors;
   for(const i of order){
    const alpha=Math.max(.22,Math.min(.9,.55+projected[i+2]*.24));
-   points.fillStyle=`rgba(184,235,215,${alpha})`;
+   points.fillStyle=stain?`rgba(${stain[i]},${stain[i+1]},${stain[i+2]},${alpha})`:`rgba(212,178,136,${alpha})`;
    points.fillRect(projected[i],projected[i+1],1.15,1.15);
+   whitePoints.globalAlpha=alpha;
+   whitePoints.fillRect(projected[i],projected[i+1],1.15,1.15);
   }
   if(this.reduced&&this.modelReady)this.draw(performance.now());
  }
@@ -179,8 +186,12 @@ export class Entrance{
   ctx.beginPath();
   ctx.rect(0,0,t===1?w:edge,h);
   ctx.clip();
-  ctx.globalAlpha=.88;
+  const fade=Math.min(1,Math.max(0,(t-.2)/.76));
+  const white=fade*fade*(3-2*fade);
+  ctx.globalAlpha=.94*(1-white);
   ctx.drawImage(this.layer,0,0,w,h);
+  ctx.globalAlpha=.94*white;
+  ctx.drawImage(this.whiteLayer,0,0,w,h);
   ctx.globalCompositeOperation='lighter';
   ctx.filter='blur(3px)';
   ctx.globalAlpha=.8;

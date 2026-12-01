@@ -30,8 +30,8 @@ Object.assign(words.en,{dentalLandmarks:'Dental evidence & source landmarks',pro
 Object.assign(words.zh,{dentalLandmarks:'牙部证据与原始表面定位',processingEvidence:'防抖与解剖证据',processingBody:'拟合后的四元数模型平滑显示体姿。录制防抖另处理孤立角度跳变，轻度模式保留较小校正。原始角度、加速度与深度保持可用。合成扰动测试评价显示处理效果，目前没有独立的无噪声运动追踪真值。',modelEvidence:'学习权重、源数据校验与处理范围',validationEvidence:'验证与原始轨迹对照'});
 Object.assign(words.en,{dentalHeading:'DENTAL ANATOMY',dentalInvite:'Follow the crowns into the bone. Inspect the original surface at close range.',inspectDental:'Inspect dentition',dentalInspector:'Dental landmark inspector',dentalLandmark:'Native-surface landmark',nearDental:'Near side',farDental:'Opposite side',dentalScope:'Overlays follow visible surface relief. Socket interiors and tooth roots are unrecorded in this surface scan.',surfaceFinish:'Surface finish',refinedNormals:'Edge-aware smooth lighting',scanNormals:'Source scan lighting',smoothShading:'Smooth shading',stabilizationNote:'Learned orientation correction with continuous rotation interpolation and a fixed suspension anchor. Switch off to compare the calibrated source record.',processingBody:'A fitted quaternion model and continuous rotation interpolation smooth display orientation. Recording stabilization also handles isolated angular jumps. Original angles, acceleration and depth remain available. Synthetic disturbance tests evaluate the display treatment; no independent clean animal tracking ground truth is available.'});
 Object.assign(words.zh,{dentalHeading:'牙部骨结构',dentalInvite:'从牙冠到牙槽缘，放大检查原始骨骼表面的细节。',inspectDental:'检查牙部结构',dentalInspector:'牙部原始表面定位',dentalLandmark:'原始表面位置',nearDental:'近侧观察',farDental:'另一侧观察',dentalScope:'叠色沿扫描可见的真实表面起伏分布。此表面扫描没有记录牙槽内部和牙根。',surfaceFinish:'表面光照',refinedNormals:'保留锐边的平滑光照',scanNormals:'原始扫描光照',smoothShading:'平滑着色',stabilizationNote:'学习模型校正体姿，连续插值旋转并固定悬浮锚点。关闭后可对比原始标定记录。',processingBody:'拟合后的四元数模型与连续旋转插值共同平滑体姿。录制防抖另处理孤立角度跳变。原始角度、加速度与深度保持可用。合成扰动测试评价显示效果，目前没有独立的无噪声动物运动追踪真值。'});
-Object.assign(words.en,{loopRecording:'Replay recording automatically'});
-Object.assign(words.zh,{loopRecording:'自动回放实测记录'});
+Object.assign(words.en,{loopRecording:'Replay recording automatically',kinematics:'Derived dive rates',kinematicsNote:'Derived from the 50 Hz record over a 0.2 s window. Positive depth rate is downward.'});
+Object.assign(words.zh,{loopRecording:'自动回放实测记录',kinematics:'潜水运动参数',kinematicsNote:'以 50 Hz 原始记录的 0.2 秒时间窗计算。深度变化率向下为正。'});
 const formatCount=n=>Number(n).toLocaleString('en-US');
 const regionWords={head:'skull',mandible:'mandible',thorax:'thorax',lumbar:'lumbar',caudal:'caudal','forelimb-left':'leftFin','forelimb-right':'rightFin'};
 const binaryGeometry=(buffer,prepared={})=>{
@@ -49,7 +49,7 @@ export class OrcaStudio{
  constructor(options){
   Object.assign(this,options);this.language=options.language||'en';this.initializing=true;this.surfaceLoader=new SurfaceLoader();this.upright=false;this.clearance=1.2;this.lift=0;this.skullOnly=false;this.teeth=false;this.alveoli=false;this.discsVisible=false;this.nodesVisible=false;this.editing=false;this.selectedRegion=4;this.selectedNode=28;this.playing=false;this.quality='interactive';this.volumeLevel='full';this.mode='repaired';this.rawMode=false;this.cache=new Map();this.time=0;this.lastTick=0;this.dirty=true;this.chart=[];this.lastReadout=0;
   this.maskColors=false;this.maskBoundaries=false;this.anatomySelected=-1;this.maskSelected=-1;this.maskIsolate=false;this.concavities=false;this.boneStained=true;this.boneStainMix=1;this.stainFade=null;this.boneColor=new THREE.Color(WHITE_BONE);this.maskPalette=Array.from({length:44},(_,i)=>new THREE.Color().setHSL(.37+((i*.381966)%1)*.4,.58,.5+(i%3)*.07));
-  this.gpuRig=this.renderer.compatibility?null:new GpuRig(44);if(this.gpuRig)this.gpuRig.uniforms.uBoneWhite.value.copy(this.boneColor);this.adaptivePixels=$('adaptive-pixels').checked;this.frameMs=16.7;this.lastPerformance=0;this.pixelRatio=Math.min(Math.max(window.devicePixelRatio,2),3);
+  this.gpuRig=this.renderer.compatibility?null:new GpuRig(44);if(this.gpuRig)this.gpuRig.uniforms.uBoneWhite.value.copy(this.boneColor);this.adaptivePixels=$('adaptive-pixels').checked;this.frameMs=16.7;this.lastPerformance=0;this.pixelRatio=this.renderer.getPixelRatio?.()||1;
   this.ground=new THREE.GridHelper(16,16,0x5a949a,0x345f68);this.ground.material.transparent=true;this.ground.material.opacity=.55;this.scene.add(this.ground);
   const floorGeometry=new THREE.PlaneGeometry(16,16);floorGeometry.rotateX(-Math.PI/2);this.floor=new THREE.Mesh(floorGeometry,new THREE.MeshBasicMaterial({color:0x2c5860,transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide}));this.floor.position.y=-.002;this.scene.add(this.floor);
   this.heightGuide=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x8cc9c6,transparent:true,opacity:.8}));this.heightGuide.geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(18),3));this.scene.add(this.heightGuide);
@@ -303,7 +303,7 @@ export class OrcaStudio{
    button.style.left=((v.x+1)*.5*this.viewport.clientWidth)+'px';button.style.top=((1-v.y)*.5*this.viewport.clientHeight)+'px';button.classList.toggle('selected',region.id===this.selectedRegion);
   }
  }
- tick(timestamp){
+ tick(timestamp,rendering=true){
   if(!this.solver||!this.data)return;const frameElapsed=this.lastTick?timestamp-this.lastTick:0,dt=Math.min(.1,Math.max(0,frameElapsed/1000));this.lastTick=timestamp;this.tickBoneFinish(dt);
   if(this.playing&&!this.rawMode){this.time+=(this.solver.settings.mode==='recorded'?Math.max(0,frameElapsed/1000)*this.playbackRate:dt);let rewound=false;
    if(this.solver.settings.mode==='recorded'&&$('motion-loop').checked&&this.measured.clip){
@@ -313,14 +313,30 @@ export class OrcaStudio{
    this.sampleMeasured();this.solver.step(rewound?0:dt,this.time,rewound);this.updatePose();}else if(this.dirty&&!this.rawMode){this.sampleMeasured();this.solver.step(0,this.time,true);this.updatePose();this.dirty=false;}
   this.updateHandles();this.experience?.tick(dt);this.acoustics?.tick(timestamp);
   if(this.heightAnchor){const p=this.heightAnchor.clone().project(this.camera),label=$('height-label'),x=(p.x+1)*.5*this.viewport.clientWidth;label.style.left=clamp(x,label.offsetWidth*1.15+8,this.viewport.clientWidth-8)+'px';label.style.top=clamp((1-p.y)*.5*this.viewport.clientHeight,20,this.viewport.clientHeight-100)+'px';}
-  if(frameElapsed>0&&frameElapsed<1000)this.frameMs=this.frameMs*.92+frameElapsed*.08;
-  if(timestamp-this.lastPerformance>1500){this.lastPerformance=timestamp;const fps=Math.round(1000/this.frameMs);this.viewport.dataset.fps=String(fps);$('performance-readout').textContent=`${this.renderer.compatibility?'Canvas preview':this.volume.visible?'GPU voxels':'GPU surface'} · ${fps} FPS · ${Math.round(this.pixelRatio*100)}% px`;if(this.adaptivePixels&&!this.renderer.compatibility){const next=fps<28?Math.max(1,this.pixelRatio*.85):fps>50?Math.min(Math.min(Math.max(window.devicePixelRatio,2),3),this.pixelRatio*1.08):this.pixelRatio;if(Math.abs(next-this.pixelRatio)>.02){this.pixelRatio=next;this.renderer.setPixelRatio(next);this.renderer.setSize(this.viewport.clientWidth,this.viewport.clientHeight,false);}}}
+  if(rendering&&frameElapsed>0&&frameElapsed<1000)this.frameMs=this.frameMs*.92+frameElapsed*.08;
+  if(rendering&&timestamp-this.lastPerformance>1500){this.lastPerformance=timestamp;const fps=Math.round(1000/this.frameMs);this.viewport.dataset.fps=String(fps);$('performance-readout').textContent=`${this.renderer.compatibility?'Canvas preview':this.volume.visible?'GPU voxels':'GPU surface'} · ${fps} FPS · ${Math.round(this.pixelRatio*100)}% px`;if(this.adaptivePixels&&!this.renderer.compatibility){const next=fps<28?Math.max(1,this.pixelRatio*.85):fps>50?Math.min(Math.min(Math.max(window.devicePixelRatio,2),3),this.pixelRatio*1.08):this.pixelRatio;if(Math.abs(next-this.pixelRatio)>.02){this.pixelRatio=next;this.renderer.setPixelRatio(next);this.renderer.setSize(this.viewport.clientWidth,this.viewport.clientHeight,false);}}}
   if(timestamp-this.lastReadout>160){this.updateReadout();this.lastReadout=timestamp;}
  }
  beforeRender(inView=true){if(this.volume.visible)this.volume.update(this,this.camera);if(inView)this.detailSurface?.tick();}
  updateReadout(){
   if(!this.solver)return;const s=this.solver,id=this.selectedNode,f=length(s.forces[id]),v=length(s.velocities[id]),st=s.settings.waterSpeed>0?s.settings.frequency*s.settings.amplitude*s.settings.bodyLength/s.settings.waterSpeed:0;
   $('node-readout').textContent=`${this.t('node')} ${id} · ${this.t('speed')} ${v.toFixed(2)} m/s\n${this.t('drag')} ${f.toFixed(1)} N · ${this.t('torque')} ${s.driveTorques[id].toFixed(1)} N·m\n${s.settings.mode==='recorded'?'Measured orientation; local loads inferred':'St '+st.toFixed(3)} · ${this.manifest.nodes.length} ${this.language==='zh'?'推定节点':'estimated nodes'}`;
+  const sample=this.recordedSample;
+  $('measured-kinematics').hidden=!sample;
+  if(sample){
+   const rates=this.measured.rates(sample.seconds);
+   if(rates){
+    const zh=this.language==='zh', signed=n=>(n>0?'+':'')+n.toFixed(2);
+    $('measured-rates').textContent=[
+     `${zh?'深度变化率':'Depth rate'}  ${signed(rates.depth)} m/s`,
+     `${zh?'俯仰变化率':'Pitch rate'}  ${signed(rates.pitch)} °/s`,
+     `${zh?'横滚变化率':'Roll rate'}  ${signed(rates.roll)} °/s`,
+     `${zh?'航向变化率':'Heading rate'}  ${signed(rates.heading)} °/s`,
+     `${zh?'带通俯仰信号':'Filtered pitch'}  ${signed(sample.stroke*180/Math.PI)}°`,
+     `${zh?'源采样点':'Source sample'}  ${formatCount(sample.sample+1)} / ${formatCount(this.measured.meta.samples)}`
+    ].join('\n');
+   }
+  }
   const tail=s.transforms[this.manifest.axialNodeIds.at(-1)].position;this.chart.push(tail[1]);if(this.chart.length>140)this.chart.shift();
   const ctx=$('motion-chart').getContext('2d'),w=280,h=76;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#35535d';ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();ctx.strokeStyle='#a6e2c8';ctx.lineWidth=1.5;ctx.beginPath();this.chart.forEach((y,i)=>{const x=i/139*w,py=h/2-y/2.5*h/2;i?ctx.lineTo(x,py):ctx.moveTo(x,py);});ctx.stroke();
  }

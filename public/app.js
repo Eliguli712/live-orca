@@ -38,10 +38,12 @@ strings.zh.topologyOpacity='脊柱框架不透明度';
 Object.assign(strings.en,{cameraMode:'Camera tracking',cameraFollow:'Track skeleton center',cameraGyro:'Gyroscope and center tracking',cameraManual:'Manual camera',observerDistance:'Observer distance',gyroEnable:'Enable gyroscope',gyroWaiting:'Move your device slightly to calibrate the gyroscope.',gyroReady:'Gyroscope active. Dragging temporarily pauses sensor control.',gyroDenied:'Gyroscope permission was denied. Center tracking is selected.',gyroUnavailable:'Gyroscope data is unavailable. Center tracking is selected.'});
 Object.assign(strings.zh,{cameraMode:'相机追踪',cameraFollow:'追踪虎鲸骨架中心',cameraGyro:'陀螺仪与中心追踪',cameraManual:'手动相机',observerDistance:'观察者距离',gyroEnable:'启用陀螺仪',gyroWaiting:'轻微转动设备以校准陀螺仪。',gyroReady:'陀螺仪已启用。拖动时会暂时暂停感应控制。',gyroDenied:'未获得陀螺仪权限，已切回中心追踪。',gyroUnavailable:'未收到可用的陀螺仪数据，已切回中心追踪。'});
 const t = (key) => strings[lang][key] ?? strings.en[key] ?? key;
-Object.assign(strings.en,{tankMode:'Cubic water tank',recoveredScanNotice:'The native scan retains every source triangle. Display joints were rebuilt from the archived articulated preview. Legacy voxel rendering is temporarily unavailable.',tankScope:'Closed cubic tank · real-time flow and reflected sound fronts (illustrative).'});
-Object.assign(strings.zh,{tankMode:'立方水池',recoveredScanNotice:'原始扫描保留全部三角面。展示关节由存档中的可动预览重新绑定。旧版实时体素选项暂不可用。',tankScope:'封闭立方水池 · 实时流场与声波反射示意。'});
+Object.assign(strings.en,{tankMode:'Cubic water tank',recoveredScanNotice:'The native scan retains every source triangle. Display joints were rebuilt from the archived articulated preview. Legacy voxel rendering is temporarily unavailable.',tankScope:'Closed cubic tank · illustrative flow and reflected sound fronts.',floorVisible:'Show bottom plane',tankReference:'1 m reference cube',tankTrails:'Flow trails',tankSpeed:'Simulated flow speed'});
+Object.assign(strings.zh,{tankMode:'立方水池',recoveredScanNotice:'原始扫描保留全部三角面。展示关节由存档中的可动预览重新绑定。旧版实时体素选项暂不可用。',tankScope:'封闭立方水池 · 流场与声波反射示意。',floorVisible:'显示底面',tankReference:'1 米参照箱',tankTrails:'水流轨迹',tankSpeed:'模拟流速'});
 let meta, renderer, camera, controls, scene, mesh, studio, studioReady, topology, soundWaves, viewerCapture, tank;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const compactDevice=matchMedia('(max-width: 720px), (pointer: coarse)');
+const floorToggle=$('floor-visible');
 const topologyOpacity=$('topology-opacity');
 const cameraMode=$('motion-camera-mode');
 const gyroEnable=$('gyro-enable');
@@ -53,6 +55,7 @@ const acousticOrigin=new THREE.Vector3();
 const acousticHeading=new THREE.Vector3();
 const acousticSpine=new THREE.Vector3();
 let observerMetres=null;
+let tankReadoutAt=0;
 let topologyEnabled=true, orbitEnabled=!reducedMotion.matches, inView=true;
 let orbitSpeed=0, orbitHoldUntil=0, interacting=false;
 
@@ -161,7 +164,7 @@ function applyLanguage(){
   if(meta) $('original-count').textContent=`${number(meta.originalTriangles)} ${t('triangles')}`;
   if(rendered) updateStatus();
   studio?.setLanguage(lang);entrance.setLanguage(lang);viewerCapture?.setLanguage(lang);
-  $('topology-toggle').title=lang==='zh'?'姿态绑定节点与沿脊柱插值的显示节点':'Posed rig anchors with interpolated display nodes along the spine';
+  $('topology-toggle').title=lang==='zh'?'星光沿姿态绑定的连线从两端传播并交汇':'Light pulses travel from both ends of the posed rig edges';
   const exit=$('exit-fullscreen');if(exit)exit.textContent=t('exitFullscreen');
 }
 function updateStatus(){
@@ -245,6 +248,16 @@ function fitView(view='side'){
   gyroscope.recenter();
 }
 function setFrustum(w,h){const aspect=w/h;camera.left=-frameHeight*aspect/2;camera.right=frameHeight*aspect/2;camera.top=frameHeight/2;camera.bottom=-frameHeight/2;camera.updateProjectionMatrix();}
+function updateTankOptions(){
+  const showBottom=floorToggle.checked;
+  const active=Boolean(tank?.frameBounds);
+  $('tank-options').hidden=!active;
+  if(!studio)return;
+  studio.ground.visible=showBottom&&!active;
+  studio.floor.visible=showBottom&&!active;
+  studio.viewport.dataset.floorVisible=String(showBottom);
+  tank?.setOptions({showBottom,showReference:$('tank-reference').checked,showTrails:$('tank-trails').checked});
+}
 function capturePlayingOrcaAudio(){
   const trackSource=studio?.acoustics;
   if(!trackSource?.analyser||trackSource.audio.paused||trackSource.audio.ended||
@@ -260,7 +273,8 @@ function initScene(){
   const canvas=document.createElement('canvas');
   const context=canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'high-performance'});
   renderer=context?new THREE.WebGLRenderer({canvas,context,antialias:true,alpha:true,powerPreference:'high-performance'}):new SoftwareRenderer();
-  renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio,2),3));renderer.setSize(mount.clientWidth,mount.clientHeight);
+  const idlePixelRatio=Math.min(Math.max(window.devicePixelRatio||1,1),compactDevice.matches?1.35:1.8);
+  renderer.setPixelRatio(idlePixelRatio);renderer.setSize(mount.clientWidth,mount.clientHeight);
   renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.32;
   renderer.domElement.setAttribute('aria-label','Interactive 3D Orcinus orca skeleton');renderer.domElement.setAttribute('role','img');
   renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();deviceCheck.finish('interrupted_context_loss');$('viewer-error').hidden=false;showToast(t('webglLost'));});
@@ -276,7 +290,7 @@ function initScene(){
   scene=new THREE.Scene();
   if(!renderer.compatibility){
     soundWaves=new OrcaSoundWaves(scene);
-    tank=new CubicTank(scene,{compact:matchMedia('(max-width: 720px), (pointer: coarse)').matches});
+    tank=new CubicTank(scene,{compact:compactDevice.matches});
   }
   scene.add(new THREE.HemisphereLight(0xe8f3f1,0x18313b,2.2));
   const key=new THREE.DirectionalLight(0xffeed4,3.2);key.position.set(-3,6,8);scene.add(key);
@@ -292,14 +306,21 @@ function initScene(){
     if(document.hidden)return;
     const elapsed=previousFrame?Math.min(.1,(timestamp-previousFrame)/1000):1/60;
     previousFrame=timestamp;
-    studio?.tick(timestamp);
+    const drawViewport=inView||viewerCapture.needsFrame||Boolean(deviceCheck.active);
+    studio?.tick(timestamp,drawViewport);
     adaptiveOrbit(timestamp,elapsed);
     updateMovingCamera(timestamp,elapsed);
     controls.dampingFactor=1-Math.pow(.92,elapsed*60);
     controls.update(elapsed);
-    const drawViewport=inView||viewerCapture.needsFrame;
+    if(!drawViewport){updateSoundWaves(timestamp,false);return;}
     studio?.beforeRender(drawViewport);
-    if(drawViewport)tank?.tick(elapsed,studio,reducedMotion.matches);
+    tank?.tick(elapsed,studio,reducedMotion.matches);
+    if(tank?.frameBounds&&timestamp-tankReadoutAt>=220){
+      tankReadoutAt=timestamp;
+      const {maxSpeedMetresPerSecond,trailCount}=tank.stats;
+      $('tank-readout').value=lang==='zh'?`峰值 ${maxSpeedMetresPerSecond.toFixed(2)} m/s · ${trailCount} 条轨迹`:
+        `Peak ${maxSpeedMetresPerSecond.toFixed(2)} m/s · ${trailCount} trails`;
+    }
     updateSoundWaves(timestamp,drawViewport);
     const deviceMark=deviceCheck.before(timestamp);
     renderer.render(scene,camera);
@@ -341,22 +362,21 @@ async function init(){
       getMesh:()=>mesh,onGeometry:setGeometry,onFrame:fitView,onStatus:updateStatus,
       onBusy:(message,percent)=>message&&!studio?.backgroundLoading?loading(message,percent):hideLoading(),onToast:showToast,
       onPreparation:(progress,native)=>{entrance.progress(progress,native);if(native&&$('native-preparation')){$('native-preparation').hidden=false;$('native-preparation').textContent=(lang==='zh'?'原始精度正在准备':'Preparing original detail')+' · '+Math.floor(progress.fraction*100)+'%';}},
-      onPreviewReady:data=>{hideLoading();entrance.preview(data);},onNativeReady:full=>{if($('native-preparation'))$('native-preparation').hidden=true;entrance.ready(full);},onNativeFailure:()=>{if($('native-preparation'))$('native-preparation').hidden=true;entrance.fail();}});
+      onPreviewReady:data=>{hideLoading();tankButton.disabled=!tank;updateTankOptions();entrance.preview(data);},onNativeReady:full=>{if($('native-preparation'))$('native-preparation').hidden=true;entrance.ready(full);},onNativeFailure:()=>{if($('native-preparation'))$('native-preparation').hidden=true;entrance.fail();}});
     studioReady=studio.load();await studioReady;hideLoading();tankButton.disabled=!tank;if($('run-device-check'))$('run-device-check').disabled=false;
 
   }catch(error){hideLoading();$('viewer-error').hidden=false;console.error('Viewer unavailable',error);entrance.fail(true);}
 }
 
+for(const id of ['floor-visible','tank-reference','tank-trails'])$(id).addEventListener('change',updateTankOptions);
 tankButton.addEventListener('click',()=>{
   if(!tank||!studio?.data)return;
   const active=!tank.frameBounds;
   if(active&&studio.upright)studio.setOrientation(false);
   tank.setActive(active,studio);
-  studio.ground.visible=!active;
-  studio.floor.visible=!active;
   studio.viewport.dataset.tankActive=String(active);
   tankButton.setAttribute('aria-pressed',String(active));
-  $('tank-status').hidden=!active;
+  updateTankOptions();
   fitView('side');
 });
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{setAutoOrbit(false);fitView(b.dataset.view);}));
