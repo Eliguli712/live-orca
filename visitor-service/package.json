@@ -3,5 +3,6 @@
     "@vercel/blob": "2.9.0"
   },
   "name": "live-orca",
-  "private": true
+  "private": true,
+  "type": "module"
 }
