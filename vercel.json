@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm ci --omit=dev",
+  "installCommand": "",
   "outputDirectory": "dist",
   "routes": [
     {
@@ -20,8 +20,5 @@
       "dest": "https://live-orca-21kzyim8o-eliguli712.vercel.app/assets/$1"
     }
   ],
-  "buildCommand": "node build.mjs",
-  "regions": [
-    "iad1"
-  ]
+  "buildCommand": "node build.mjs"
 }

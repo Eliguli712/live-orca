@@ -27,9 +27,8 @@ export default async function handler(req, res) {
   if (typeof path !== 'string' || path.length > 170 || !pathPattern.test(path) ||
       typeof session !== 'string' || !id.test(session) || typeof view !== 'string' || !id.test(view) ||
       typeof count !== 'boolean') return res.status(400).json({error:'Invalid visitor update'});
-  const storeId = process.env.LIVEORCA_PRESENCE_STORE_ID;
-  if (!storeId) return res.status(503).json({error:'Visitor storage unavailable'});
-  const options = { access:'private', storeId };
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(503).json({error:'Visitor storage unavailable'});
+  const options = { access:'private' };
   const now = Date.now();
   try {
     for (let attempt = 0; attempt < 4; attempt++) {

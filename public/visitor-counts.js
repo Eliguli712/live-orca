@@ -1,7 +1,7 @@
 (() => {
   if ((window.top !== window.self) || window.__liveOrcaCounts) return;
   window.__liveOrcaCounts = true;
-  const endpoint = 'https://live-orca.vercel.app/api/visitors';
+  const endpoint = 'https://liveorca-visitor-activity.vercel.app/api/visitors';
   const scopes = {
     'live-orca.vercel.app': '/orca',
     'vrontiki-cynth.vercel.app': '/cynthiacetus',
