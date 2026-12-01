@@ -21,13 +21,58 @@
     session = sessionStorage.getItem('liveorca_tab') || session;
     sessionStorage.setItem('liveorca_tab',session);
   } catch { /* Browser storage is optional. */ }
+  function deviceClass() {
+    const agent = navigator.userAgent;
+    if (/iPad|Tablet|Silk|PlayBook/i.test(agent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
+        (/Android/i.test(agent) && !/Mobile/i.test(agent))) return 'tablet';
+    if (navigator.userAgentData?.mobile || /iPhone|iPod|Android.+Mobile|Windows Phone|Mobile/i.test(agent)) return 'phone';
+    if (/Windows NT|Macintosh|X11|CrOS|Linux x86|Linux aarch/i.test(agent)) return 'desktop';
+    return 'unknown';
+  }
+
+  const measureDevice = location.origin === 'https://liveorca.com' && !navigator.webdriver &&
+    navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1';
+  const visitStateKey = 'liveorca_device_visit';
+  const visitWindow = 30 * 60 * 1000;
+  let visitState;
+  function refreshVisit() {
+    let storage;
+    try {
+      storage = window.localStorage;
+      const stored = storage.getItem(visitStateKey);
+      if (stored) visitState = JSON.parse(stored);
+    } catch {
+      try {
+        storage = window.sessionStorage;
+        const stored = storage.getItem(visitStateKey);
+        if (stored) visitState = JSON.parse(stored);
+      } catch { storage = undefined; }
+    }
+    const at = Date.now();
+    const prior = visitState;
+    const id = /^[0-9a-f]{32}$/.test(prior?.id || '') &&
+      Number.isFinite(prior.at) && at >= prior.at && at - prior.at < visitWindow ? prior.id : random();
+    visitState = {id, at};
+    try { storage?.setItem(visitStateKey, JSON.stringify(visitState)); }
+    catch { /* The in-memory token still deduplicates heartbeats for this page. */ }
+    return {visit: id, device: deviceClass()};
+  }
+
+  async function deviceFields() {
+    if (!measureDevice) return {};
+    if (!navigator.locks) return refreshVisit();
+    try { return await navigator.locks.request(visitStateKey, refreshVisit); }
+    catch { return refreshVisit(); }
+  }
+
   const translations = {
     zh: {title:'访问统计', labels:['全站在线','本页在线','全站累计','本页累计'],
       definition:'在线按最近两分半内发送信号的可见标签页估计。累计记录自功能上线开始。',
-      stale:'暂时无法刷新', online:'在线', visits:'次访问'},
+      stale:'暂时无法刷新', online:'在线', visits:'次访问', byDevice:'按设备分类的独立会话数据'},
     en: {title:'Visitor activity', labels:['Site online','Page online','Site visits','Page visits'],
       definition:'Online estimates visible tabs active within 2½ minutes. Visits are counted from launch.',
-      stale:'Update unavailable', online:'online', visits:'visits'}
+      stale:'Update unavailable', online:'online', visits:'visits', byDevice:'Distinct visits by device · data'}
   };
   const details = document.createElement('details');
   details.className = 'liveorca-counts';
@@ -56,6 +101,14 @@
   });
   const note = document.createElement('p');
   details.append(note);
+  let aggregateLink;
+  if (location.origin === 'https://liveorca.com') {
+    aggregateLink = document.createElement('a');
+    aggregateLink.href = endpoint;
+    const deviceNote = document.createElement('p');
+    deviceNote.append(aggregateLink);
+    details.append(deviceNote);
+  }
   const anchor = document.querySelector('footer');
   if (anchor) anchor.before(details);
   else document.body.append(details);
@@ -65,6 +118,7 @@
     const copy = translations[zh ? 'zh' : 'en'];
     const number = new Intl.NumberFormat(zh ? 'zh-CN' : 'en-US');
     summary.textContent = copy.title;
+    if (aggregateLink) aggregateLink.textContent = copy.byDevice;
     note.textContent = stale ? `${copy.definition} ${copy.stale}` : copy.definition;
     cells.forEach(({term,value},index) => {
       term.textContent = copy.labels[index];
@@ -84,7 +138,7 @@
     try {
       const response = await fetch(endpoint,{
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({path,session,view,count:!counted}),
+        body:JSON.stringify({path,session,view,count:!counted,...await deviceFields()}),
         signal:AbortSignal.timeout(8500), credentials:'omit'
       });
       if (!response.ok) throw new Error('Visitor activity unavailable');
