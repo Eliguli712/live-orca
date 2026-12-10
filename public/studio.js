@@ -1,3 +1,5 @@
+import {locomotionFrame,locomotionModes} from './locomotion.js';
+import {measuredClipCsv,MotionSensors} from './motion-sensors.js';
 import {AcousticLink} from './acoustics.js';
 import {DetailSurface} from './detail-viewer.js';
 import {WHITE_BONE,STAIN_LINEAR} from './bone-stain.js';
@@ -32,6 +34,22 @@ Object.assign(words.en,{dentalHeading:'DENTAL ANATOMY',dentalInvite:'Follow the 
 Object.assign(words.zh,{dentalHeading:'牙部骨结构',dentalInvite:'从牙冠到牙槽缘，放大检查原始骨骼表面的细节。',inspectDental:'检查牙部结构',dentalInspector:'牙部原始表面定位',dentalLandmark:'原始表面位置',nearDental:'近侧观察',farDental:'另一侧观察',dentalScope:'叠色沿扫描可见的真实表面起伏分布。此表面扫描没有记录牙槽内部和牙根。',surfaceFinish:'表面光照',refinedNormals:'保留锐边的平滑光照',scanNormals:'原始扫描光照',smoothShading:'平滑着色',stabilizationNote:'学习模型校正体姿，连续插值旋转并固定悬浮锚点。关闭后可对比原始标定记录。',processingBody:'拟合后的四元数模型与连续旋转插值共同平滑体姿。录制防抖另处理孤立角度跳变。原始角度、加速度与深度保持可用。合成扰动测试评价显示效果，目前没有独立的无噪声动物运动追踪真值。'});
 Object.assign(words.en,{loopRecording:'Replay recording automatically',kinematics:'Derived dive rates',kinematicsNote:'Derived from the 50 Hz record over a 0.2 s window. Positive depth rate is downward.'});
 Object.assign(words.zh,{loopRecording:'自动回放实测记录',kinematics:'潜水运动参数',kinematicsNote:'以 50 Hz 原始记录的 0.2 秒时间窗计算。深度变化率向下为正。'});
+Object.assign(words.en,{
+ swimPose:'Swimming',standPose:'Standing',smartPose:'Smart locomotion',
+ locomotionScope:'The 44-joint display rig combines axial bending with body pitch, roll and yaw. Smart locomotion alternates strokes and glides and responds to the water-speed control.',
+ sensorHeading:'Record motion sensors',sensorNote:'Record the articulated model and all available device motion and orientation channels for up to 120 seconds. The recording stays on this device.',
+ deviceSensorOptIn:'Include device sensors',sensorStart:'Start recording',sensorStop:'Stop recording',sensorDownload:'Download session · JSON',
+ sensorDownloadTag:'Download dive channels · CSV',sampleFrames:'pose frames',sensorEvents:'device events',
+ noDeviceData:'No device events received', sensorReady:'Recording ready', sensorActive:'Recording',
+});
+Object.assign(words.zh,{
+ swimPose:'游泳',standPose:'直立',smartPose:'智能运动',
+ locomotionScope:'44 个关节模拟躯干弯曲，并叠加整体俯仰、横滚和转向。智能运动随设定流速切换推进与滑行。',
+ sensorHeading:'记录运动传感器',sensorNote:'可记录最多 120 秒的模型姿态及设备提供的运动和方向数据。记录仅保存在本设备。',
+ deviceSensorOptIn:'记录设备传感器',sensorStart:'开始记录',sensorStop:'停止记录',sensorDownload:'下载记录 · JSON',
+ sensorDownloadTag:'下载潜水实测通道 · CSV',sampleFrames:'帧模型姿态',sensorEvents:'个设备事件',
+ noDeviceData:'尚无设备事件', sensorReady:'已完成记录', sensorActive:'正在记录',
+});
 const formatCount=n=>Number(n).toLocaleString('en-US');
 const regionWords={head:'skull',mandible:'mandible',thorax:'thorax',lumbar:'lumbar',caudal:'caudal','forelimb-left':'leftFin','forelimb-right':'rightFin'};
 const binaryGeometry=(buffer,prepared={})=>{
@@ -54,6 +72,13 @@ export class OrcaStudio{
   const floorGeometry=new THREE.PlaneGeometry(16,16);floorGeometry.rotateX(-Math.PI/2);this.floor=new THREE.Mesh(floorGeometry,new THREE.MeshBasicMaterial({color:0x2c5860,transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide}));this.floor.position.y=-.002;this.scene.add(this.floor);
   this.heightGuide=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x8cc9c6,transparent:true,opacity:.8}));this.heightGuide.geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(18),3));this.scene.add(this.heightGuide);
   this.bodyFrame=new THREE.Group();this.scene.add(this.bodyFrame);this.discGroup=new THREE.Group();this.bodyFrame.add(this.discGroup);this.nodeGroup=new THREE.Group();this.bodyFrame.add(this.nodeGroup);this.maskGroup=new THREE.Group();this.bodyFrame.add(this.maskGroup);this.measured=new MeasuredMotion();this.stabilizer=new MotionStabilizer();this.playbackRate=1;
+  this.motionSensors=new MotionSensors({
+   onStatus:(session,elapsed,active)=>this.updateSensorStatus(session,elapsed,active),
+   onFrame:()=>this.sensorFrame(),
+  });
+  this.bodyAngles=new THREE.Euler(0,0,0,'YXZ');
+  this.placementRotation=new THREE.Matrix4();
+  this.placementBox=new THREE.Box3();
   this.volume=new VoxelVolume({scene:this.bodyFrame,renderer:this.renderer,onProgress:p=>this.onBusy(this.t('loadingVoxels'),p)});this.bindControls();this.translate();
  }
  t(key){if(key==='exportPose'&&this.detailSurface?.level!=='native'&&this.detailSurface)return this.language==='zh'?'导出当前姿态 · 原始精度 STL':'Export current pose · native STL';return words[this.language][key]||words.en[key]||key;}
@@ -137,6 +162,10 @@ export class OrcaStudio{
  translate(){
   this.syncBoneFinish();this.detailSurface?.translate();this.acoustics?.translate();
   document.querySelectorAll('[data-studio-i18n]').forEach(el=>el.textContent=this.t(el.dataset.studioI18n));this.renderNotice();this.setupDentalInspector();
+  for(const button of document.querySelectorAll('.locomotion-presets [data-motion]')){
+   button.setAttribute('aria-pressed',String(button.dataset.motion===this.solver?.settings.mode));
+  }
+  $('record-sensors').textContent=this.t(this.motionSensors.recording?'sensorStop':'sensorStart');
   $('motion-play').textContent=this.t(this.playing?'pause':'play');$('motion-state').textContent=this.t(this.playing?'playing':'paused');
   $('orientation-toggle').textContent=this.t('upright');$('orientation-toggle').setAttribute('aria-pressed',String(this.upright));$('float-toggle').setAttribute('aria-pressed',String(!this.upright));$('height-label').textContent=this.clearance.toFixed(2)+' m';
   if(this.manifest){this.populateSelectors();this.renderSummary();}this.experience?.translate();
@@ -215,9 +244,9 @@ export class OrcaStudio{
  displayJointBounds(){return this.volume.visible&&this.volume.jointBounds?this.volume.bounds(this.experience?.profile):this.detailSurface?.bounds()||this.data.jointBounds;}
  visibleJointIds(view){if(this.anatomySelected>=0)return new Set(this.manifest.nodes.filter(n=>n.regionId===this.anatomySelected).map(n=>n.id));if(this.maskIsolate&&this.maskSelected>=0)return new Set([this.maskSelected]);if(view==='head'||this.skullOnly)return new Set([0,1]);return null;}
  getBounds(view){
-  if(view==='dental'||view==='dental-far'){const b=dentalBounds(this.dentalMeta.candidates,$('dental-landmark').value);if(b){const box=new THREE.Box3();for(const id of b.joints)for(let i=0;i<8;i++){const p=worldPoint(this.solver.transform([i&1?b.max[0]:b.min[0],i&2?b.max[1]:b.min[1],i&4?b.max[2]:b.min[2]],id),this.upright);box.expandByPoint(new THREE.Vector3(...p).applyQuaternion(this.bodyFrame.quaternion).add(new THREE.Vector3(0,this.lift,0)));}return box;}}
+  if(view==='dental'||view==='dental-far'){const b=dentalBounds(this.dentalMeta.candidates,$('dental-landmark').value);if(b){const box=new THREE.Box3();for(const id of b.joints)for(let i=0;i<8;i++){const p=worldPoint(this.solver.transform([i&1?b.max[0]:b.min[0],i&2?b.max[1]:b.min[1],i&4?b.max[2]:b.min[2]],id),this.upright);box.expandByPoint(new THREE.Vector3(...p).applyQuaternion(this.bodyFrame.quaternion).add(this.bodyFrame.position));}return box;}}
   let box;if(this.rawMode){box=this.getMesh().geometry.boundingBox.clone().translate(this.getMesh().position);}
-  else if(this.data){const b=posedBounds(this.displayJointBounds(),this.solver,this.upright,this.visibleJointIds(view));box=new THREE.Box3(new THREE.Vector3(...b.min),new THREE.Vector3(...b.max));box.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(this.bodyFrame.quaternion));box.min.y+=this.lift;box.max.y+=this.lift;}
+  else if(this.data){const b=posedBounds(this.displayJointBounds(),this.solver,this.upright,this.visibleJointIds(view));box=new THREE.Box3(new THREE.Vector3(...b.min),new THREE.Vector3(...b.max));box.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(this.bodyFrame.quaternion));box.translate(this.bodyFrame.position);}
   else return new THREE.Box3(new THREE.Vector3(-5,0,-1),new THREE.Vector3(5,4,1));
   if(this.solver?.settings.mode==='recorded'&&view!=='head'){const replay=this.getReplayEnvelope();if(replay)box=new THREE.Box3(new THREE.Vector3(...replay.min),new THREE.Vector3(...replay.max)).translate(new THREE.Vector3(0,this.lift,0));}
   if(view!=='head'&&!this.skullOnly&&!(this.maskIsolate&&this.maskSelected>=0)){box.expandByPoint(new THREE.Vector3(box.min.x-.3,0,box.max.z+.5));box.expandByPoint(new THREE.Vector3(box.max.x+.3,0,box.min.z-.3));}
@@ -240,9 +269,13 @@ export class OrcaStudio{
   this.replayEnvelope=trackEnvelope(bounds,orientations(),{padding:(tail?this.solver.length*.2:0)+(enabled?this.solver.length*.015:0)});this.replayEnvelopeKey=key;return this.replayEnvelope;
  }
  updateDisplayPlacement(){
-  if(!this.solver)return;const b=this.rawMode?{min:this.getMesh().geometry.boundingBox.min.toArray(),max:this.getMesh().geometry.boundingBox.max.toArray()}:posedBounds(this.displayJointBounds(),this.solver,this.upright,this.visibleJointIds());const box=new THREE.Box3(new THREE.Vector3(...b.min),new THREE.Vector3(...b.max));box.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(this.bodyFrame.quaternion));b.min=box.min.toArray();b.max=box.max.toArray();this.localBounds=b;
-  this.metresPerUnit=this.experience?.profile.displayMetresPerUnit||this.solver.settings.bodyLength/this.solver.length;const replay=this.getReplayEnvelope();this.lift=liftForClearance(replay?replay.min[1]:b.min[1],this.clearance,this.metresPerUnit);const mesh=this.getMesh();if(mesh)mesh.position.y=0;this.discGroup.position.y=this.nodeGroup.position.y=this.maskGroup.position.y=0;this.bodyFrame.position.y=this.lift;this.ground.position.y=0;
-  const actual=Math.max(0,b.min[1]+this.lift);$('height-label').textContent=(replay?this.clearance:actual*this.metresPerUnit).toFixed(2)+' m';this.viewport.dataset.actualClearanceMetres=String(actual*this.metresPerUnit);this.viewport.dataset.suspension=replay?'fixed-recording-envelope':'static-clearance';const guide=replay||b,x=guide.min[0]-.26,z=guide.max[2]+.35,h=replay?replay.min[1]+this.lift:actual,p=this.heightGuide.geometry.attributes.position;p.array.set([x,0,z,x,h,z,x-.12,0,z,x+.12,0,z,x-.12,h,z,x+.12,h,z]);p.needsUpdate=true;this.heightAnchor=new THREE.Vector3(x,h*.5,z);
+  if(!this.solver)return;const b=this.rawMode?{min:this.getMesh().geometry.boundingBox.min.toArray(),max:this.getMesh().geometry.boundingBox.max.toArray()}:posedBounds(this.displayJointBounds(),this.solver,this.upright,this.visibleJointIds());const box=this.placementBox;box.min.fromArray(b.min);box.max.fromArray(b.max);
+  box.applyMatrix4(this.placementRotation.makeRotationFromQuaternion(this.bodyFrame.quaternion));
+  box.min.x+=this.bodyFrame.position.x;box.max.x+=this.bodyFrame.position.x;
+  box.min.z+=this.bodyFrame.position.z;box.max.z+=this.bodyFrame.position.z;
+  b.min=box.min.toArray();b.max=box.max.toArray();this.localBounds=b;
+  this.metresPerUnit=this.experience?.profile.displayMetresPerUnit||this.solver.settings.bodyLength/this.solver.length;const replay=this.getReplayEnvelope();this.lift=liftForClearance(replay?replay.min[1]:b.min[1],this.clearance,this.metresPerUnit);const mesh=this.getMesh();if(mesh)mesh.position.y=0;this.discGroup.position.y=this.nodeGroup.position.y=this.maskGroup.position.y=0;this.bodyFrame.position.y=this.lift;
+  const actual=Math.max(0,b.min[1]+this.lift);$('height-label').textContent=(replay?this.clearance:actual*this.metresPerUnit).toFixed(2)+' m';this.viewport.dataset.actualClearanceMetres=String(actual*this.metresPerUnit);this.viewport.dataset.suspension=replay?'fixed-recording-envelope':'static-clearance';const guide=replay||b,x=guide.min[0]-.26,z=guide.max[2]+.35,h=replay?replay.min[1]+this.lift:actual,p=this.heightGuide.geometry.attributes.position;p.array.set([x,0,z,x,h,z,x-.12,0,z,x+.12,0,z,x-.12,h,z,x+.12,h,z]);p.needsUpdate=true;if(!this.heightAnchor)this.heightAnchor=new THREE.Vector3();this.heightAnchor.set(x,h*.5,z);
   this.viewport.dataset.clearanceMetres=this.clearance.toFixed(2);this.viewport.dataset.groundY='0';this.viewport.dataset.worldLift=this.lift.toFixed(5);
  }
  async loadMaskBoundaries(data){
@@ -294,12 +327,12 @@ export class OrcaStudio{
   });this.nodePoints.attributes.position.needsUpdate=true;this.nodeLines.attributes.position.needsUpdate=true;this.forceLines.attributes.position.needsUpdate=true;
   if(this.maskLine&&!this.gpuRig&&this.data.boundaryPairs){const a=this.maskLine.geometry.attributes.position;for(let i=0;i<this.data.boundaryPairs.length;i++){const v=this.data.boundaryPairs[i]*3;a.array.set(g.attributes.position.array.subarray(v,v+3),i*3);}a.needsUpdate=true;}
   this.updateDisplayPlacement();
-  this.poseRevision=(this.poseRevision||0)+1;this.viewport.dataset.poseRevision=String(this.poseRevision);this.viewport.dataset.motionTime=this.time.toFixed(3);this.viewport.dataset.surface=this.mode;this.viewport.dataset.activeVoxelCells=String(this.volume.visible?this.volume.level?.gridCells||0:0);this.viewport.dataset.skullOnly=String(this.skullOnly);this.viewport.dataset.upright=String(this.upright);
+  this.poseRevision=(this.poseRevision||0)+1;this.viewport.dataset.poseRevision=String(this.poseRevision);this.viewport.dataset.motionTime=this.time.toFixed(3);this.viewport.dataset.surface=this.mode;this.viewport.dataset.activeVoxelCells=String(this.volume.visible?this.volume.level?.gridCells||0:0);this.viewport.dataset.skullOnly=String(this.skullOnly);this.viewport.dataset.upright=String(this.upright);this.viewport.dataset.motionMode=s.settings.mode;
  }
  updateHandles(){
   if(!this.editing||!this.solver)return;this.camera.updateMatrixWorld();
   for(const {region,button} of this.handles){if(button.hidden)continue;const nodes=this.manifest.nodes.filter(n=>n.regionId===region.id);if(!nodes.length)continue;
-   const p=[0,0,0];nodes.forEach(n=>this.solver.transforms[n.id].position.forEach((v,i)=>p[i]+=v/nodes.length));const v=new THREE.Vector3(...worldPoint(p,this.upright));v.applyQuaternion(this.bodyFrame.quaternion);v.y+=this.lift;v.project(this.camera);
+   const p=[0,0,0];nodes.forEach(n=>this.solver.transforms[n.id].position.forEach((v,i)=>p[i]+=v/nodes.length));const v=new THREE.Vector3(...worldPoint(p,this.upright));v.applyQuaternion(this.bodyFrame.quaternion).add(this.bodyFrame.position);v.project(this.camera);
    button.style.left=((v.x+1)*.5*this.viewport.clientWidth)+'px';button.style.top=((1-v.y)*.5*this.viewport.clientHeight)+'px';button.classList.toggle('selected',region.id===this.selectedRegion);
   }
  }
@@ -311,6 +344,7 @@ export class OrcaStudio{
     if(duration>0&&this.time>=duration){this.time%=duration;rewound=true;this.chart=[];}
    }
    this.sampleMeasured();this.solver.step(rewound?0:dt,this.time,rewound);this.updatePose();}else if(this.dirty&&!this.rawMode){this.sampleMeasured();this.solver.step(0,this.time,true);this.updatePose();this.dirty=false;}
+  this.motionSensors.sample(timestamp);
   this.updateHandles();this.experience?.tick(dt);this.acoustics?.tick(timestamp);
   if(this.heightAnchor){const p=this.heightAnchor.clone().project(this.camera),label=$('height-label'),x=(p.x+1)*.5*this.viewport.clientWidth;label.style.left=clamp(x,label.offsetWidth*1.15+8,this.viewport.clientWidth-8)+'px';label.style.top=clamp((1-p.y)*.5*this.viewport.clientHeight,20,this.viewport.clientHeight-100)+'px';}
   if(rendering&&frameElapsed>0&&frameElapsed<1000)this.frameMs=this.frameMs*.92+frameElapsed*.08;
@@ -343,8 +377,7 @@ export class OrcaStudio{
  setupMeasured(){
   const meta=this.measured.meta;
   $('recording-clip').replaceChildren(...meta.dives.map(d=>new Option(`${this.language==='zh'?'潜水':'Dive'} ${d.id} · ${(d.end-d.start).toFixed(1)} s · ${d.maxDepth.toFixed(1)} m`,d.id)));
-  this.measured.select('14');$('recording-clip').value='14';this.time=0;this.solver.settings.mode='rest';this.playing=false;this.syncMeasuredControls();this.dirty=true;$('measured-readout').textContent=this.language==='zh'?'已载入 50 Hz 实测记录 · 24 次潜水\n选择「实测回放」开始。':'50 Hz movement record ready · 24 dives\nSelect Recording to replay measured orientation.';
-  document.querySelectorAll('[data-motion]').forEach(b=>b.classList.toggle('active',b.dataset.motion==='rest'));
+  this.measured.select('14');$('recording-clip').value='14';$('download-measured-channels').disabled=false;this.syncMeasuredControls();this.dirty=true;$('measured-readout').textContent=this.language==='zh'?'已载入 50 Hz 实测记录 · 24 次潜水\n选择「实测回放」开始。':'50 Hz movement record ready · 24 dives\nSelect Recording to replay measured orientation.';
   $('recording-clip').addEventListener('change',()=>{this.measured.select($('recording-clip').value);this.time=0;this.chart=[];this.sampleMeasured();this.solver.step(0,this.time,true);this.updatePose();this.onFrame('side');this.dirty=true;this.syncMeasuredControls();});
   $('recording-time').addEventListener('input',()=>{this.time=+$('recording-time').value;this.sampleMeasured();this.solver.step(0,this.time,true);this.updatePose();this.dirty=true;});
   $('playback-rate').addEventListener('change',()=>{this.playbackRate=+$('playback-rate').value;});
@@ -364,7 +397,16 @@ export class OrcaStudio{
   if(sample.ended&&this.playing){this.playing=false;$('motion-play').setAttribute('aria-pressed','false');this.translate();}
  }
  updateMeasuredFrame(){
-  this.bodyFrame.quaternion.identity();const s=this.recordedSample;
+  this.bodyFrame.quaternion.identity();
+  this.bodyFrame.position.x=0;this.bodyFrame.position.z=0;
+  const mode=this.solver.settings.mode;
+  const motion=locomotionFrame(mode,this.time,this.solver.settings);
+  if(motion){
+   this.bodyAngles.set(motion.roll,motion.yaw,motion.pitch);
+   this.bodyFrame.quaternion.setFromEuler(this.bodyAngles);
+   this.bodyFrame.position.x=motion.x;this.bodyFrame.position.z=motion.z;
+  }
+  const s=this.recordedSample;
   if(this.solver.settings.mode==='recorded'&&s){
    const yaw=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),s.relativeHeading),pitch=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),-s.pitch),roll=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-s.roll);
    this.bodyFrame.quaternion.copy(yaw).multiply(pitch).multiply(roll);if(s.displayQuaternion)this.bodyFrame.quaternion.fromArray(s.displayQuaternion);
@@ -377,12 +419,70 @@ export class OrcaStudio{
  }
  syncRegionInputs(){if(!this.solver)return;const off=this.solver.offset(this.selectedRegion);['x','y','z'].forEach((axis,i)=>{$('region-'+axis).value=off[i]/this.solver.length;$('region-'+axis+'-value').textContent=(off[i]/this.solver.length*100).toFixed(1)+'% L';});}
  async ensureRig(){if(this.rawMode)await this.loadSurface(this.mode);}
+ sensorFrame(){
+  if(!this.solver||!this.data||this.rawMode)return null;
+  const solver=this.solver;
+  const joints=solver.nodes.map(({id})=>[
+   ...solver.transforms[id].position,solver.transforms[id].angle,solver.rates[id],
+   ...solver.velocities[id],...solver.forces[id],solver.driveTorques[id],solver.dragTorques[id],
+  ]);
+  return [solver.settings.mode,this.time,this.upright,this.playing,this.bodyFrame.quaternion.toArray(),
+   this.bodyFrame.position.toArray(),joints,this.recordedSample||null];
+ }
+ updateSensorStatus(session,elapsed,active){
+  const record=$('record-sensors');
+  record.textContent=this.t(active?'sensorStop':'sensorStart');
+  record.setAttribute('aria-pressed',String(active));
+  $('device-sensors').disabled=active;
+  $('download-sensors').disabled=active;
+  const events=session.device.motion.length+session.device.orientation.length;
+  const device=session.device.requested?(events?' · '+events+' '+this.t('sensorEvents'):' · '+this.t('noDeviceData')):'';
+  $('motion-sensor-status').textContent=this.t(active?'sensorActive':'sensorReady')+' · '+elapsed.toFixed(1)+' s · '+session.model.frames.length+' '+this.t('sampleFrames')+device;
+ }
+ async chooseMotion(mode){
+  if(!this.solver||!this.data)return;
+  await this.ensureRig();
+  this.solver.settings.mode=mode;
+  if(locomotionModes.has(mode)){
+   this.time=0;
+   this.upright=mode==='stand';
+  }
+  this.playing=locomotionModes.has(mode)||mode==='wave'||mode==='recorded';
+  if(mode==='recorded'){this.time=0;this.solver.regionOffsets.clear();}
+  this.syncMeasuredControls();
+  this.sampleMeasured();
+  this.solver.step(0,this.time,true);
+  this.updatePose();
+  this.onFrame('side');
+  $('motion-play').setAttribute('aria-pressed',String(this.playing));
+  document.querySelectorAll('[data-motion]').forEach(button=>button.classList.toggle('active',button.dataset.motion===mode));
+  this.translate();
+ }
  bindControls(){
   document.querySelectorAll('button[data-bone-finish]').forEach(b=>b.addEventListener('click',()=>this.setBoneStain(b.dataset.boneFinish==='stained')));
   const error=e=>this.onToast(e.message);
   const bindRange=(id,key,format)=>{$(id).addEventListener('input',async()=>{if(!this.solver)return;await this.ensureRig();this.solver.settings[key]=+$(id).value;$(id+'-value').textContent=format(+$(id).value);this.dirty=true;});};
   bindRange('wave-amplitude','amplitude',v=>v.toFixed(3));bindRange('wave-frequency','frequency',v=>v.toFixed(2)+' Hz');bindRange('wave-length','wavelength',v=>v.toFixed(2));bindRange('arc-angle','arcDegrees',v=>v+'°');bindRange('jaw-angle','jawDegrees',v=>v+'°');bindRange('water-speed','waterSpeed',v=>v.toFixed(1)+' m/s');bindRange('joint-stiffness','stiffness',v=>v.toFixed(2)+'×');bindRange('drag-gain','dragGain',v=>v.toFixed(3));
-  document.querySelectorAll('[data-motion]').forEach(b=>b.addEventListener('click',async()=>{if(!this.solver)return;await this.ensureRig();this.solver.settings.mode=b.dataset.motion;this.playing=b.dataset.motion==='wave'||b.dataset.motion==='recorded';if(b.dataset.motion==='recorded'){this.time=0;this.solver.regionOffsets.clear();}this.syncMeasuredControls();this.sampleMeasured();this.solver.step(0,this.time,true);this.updatePose();this.onFrame('side');$('motion-play').setAttribute('aria-pressed',String(this.playing));document.querySelectorAll('[data-motion]').forEach(x=>x.classList.toggle('active',x===b));this.dirty=true;this.translate();}));
+  document.querySelectorAll('[data-motion]').forEach(button=>{
+   button.addEventListener('click',()=>this.chooseMotion(button.dataset.motion));
+  });
+  $('record-sensors').addEventListener('click',()=>{
+   if(this.motionSensors.recording){this.motionSensors.stop();return;}
+   if(!this.data)return;
+   const definition={
+    specimen:'MSNUP C-301',units:{position:'display units',velocity:'m/s',force:'N proxy',torque:'N m proxy'},
+    rigNodes:this.solver.nodes.map(({id,name,parent})=>({id,name,parent})),
+    modelDescription:'Reconstructed display rig and uncalibrated local load proxies',
+    tagReplay:this.measured.meta?.source||null,
+   };
+   this.motionSensors.start({device:$('device-sensors').checked,definition});
+  });
+  $('download-sensors').addEventListener('click',()=>{
+   if(this.motionSensors.last)saveBlob(JSON.stringify(this.motionSensors.last),'live-orca-motion-session.json','application/json');
+  });
+  $('download-measured-channels').addEventListener('click',()=>{
+   if(this.measured.data)saveBlob(measuredClipCsv(this.measured),'orca-oo11_224b-dive-'+this.measured.clip.id+'-50Hz.csv','text/csv');
+  });
   $('motion-play').addEventListener('click',async()=>{if(!this.solver)return;await this.ensureRig();if(this.solver.settings.mode==='rest'){this.solver.settings.mode=this.measured.data?'recorded':'wave';this.syncMeasuredControls();document.querySelectorAll('[data-motion]').forEach(x=>x.classList.toggle('active',x.dataset.motion===this.solver.settings.mode));}if(this.solver.settings.mode==='recorded'&&this.recordedSample?.ended)this.time=0;this.playing=!this.playing;$('motion-play').setAttribute('aria-pressed',String(this.playing));this.translate();});
   $('pose-reset').addEventListener('click',()=>{if(!this.solver)return;this.playing=false;this.solver.reset();this.solver.settings.mode='rest';this.solver.settings.jawDegrees=0;$('jaw-angle').value=0;$('jaw-angle-value').textContent='0°';$('joint-bend').value=0;$('joint-bend-value').textContent='0°';document.querySelectorAll('[data-motion]').forEach(x=>x.classList.toggle('active',x.dataset.motion==='rest'));$('motion-play').setAttribute('aria-pressed','false');this.dirty=true;this.syncMeasuredControls();this.syncRegionInputs();this.translate();});
   for(const [id,field] of [['teeth-toggle','teeth'],['alveoli-toggle','alveoli'],['concavity-toggle','concavities'],['skull-toggle','skullOnly'],['cartilage-toggle','discsVisible'],['nodes-toggle','nodesVisible']])$(id).addEventListener('click',async()=>{await this.ensureRig();this[field]=!this[field];this.dirty=true;$(id).setAttribute('aria-pressed',String(this[field]));this.updateColors();this.updateVisibility();if(field==='skullOnly')this.onFrame('side');if(field==='teeth'||field==='alveoli'||field==='concavities')this.onToast(this.t('dentalNote'));});
@@ -400,7 +500,7 @@ export class OrcaStudio{
   $('node-dynamics').addEventListener('change',()=>{this.solver.settings.dynamics=$('node-dynamics').checked;this.dirty=true;});
   $('node-select').addEventListener('change',()=>{this.selectedNode=+$('node-select').value;const degrees=this.solver.manualAngles[this.selectedNode]*180/Math.PI;$('joint-bend').value=degrees;$('joint-bend-value').textContent=degrees.toFixed(1)+'°';this.updateReadout();});
   $('joint-bend').addEventListener('input',()=>{if(!this.solver)return;this.solver.manualAngles[this.selectedNode]=+$('joint-bend').value*Math.PI/180;$('joint-bend-value').textContent=$('joint-bend').value+'°';this.dirty=true;});
-  $('export-rig').addEventListener('click',()=>{if(!this.solver)return;const data=this.solver.export(this.upright);data.measuredBodySample=this.recordedSample||null;data.measuredSource=this.measured.meta?.source||null;data.localArticulation='Surface-geodesic guide masks; local angles inferred from filtered tag pitch, not per-vertebra measurements';data.regionOffsets=Object.fromEntries(this.solver.regionOffsets);data.display={groundY:0,minimumClearanceMetres:this.clearance,worldLift:this.lift,metresPerDisplayUnit:this.metresPerUnit,suspension:this.solver.settings.mode==='recorded'?'fixed-recording-envelope':'static-clearance',stabilization:this.recordedSample?.stabilizationMode||null};data.bodyFrameQuaternion=this.bodyFrame.quaternion.toArray();data.velocityFrame='Local reconstructed skeletal velocity; excludes measured whole-body rotation and translation';for(const node of data.nodes){const point=new THREE.Vector3(...node.worldPosition).applyQuaternion(this.bodyFrame.quaternion);point.y+=this.lift;node.worldPosition=point.toArray();node.localQuaternion=node.quaternion;const angle=this.solver.transforms[node.id].angle-(this.upright?Math.PI/2:0);node.quaternion=this.bodyFrame.quaternion.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),angle)).toArray();}data.reconstruction=this.manifest;data.originalSTLSHA256=this.sourceMeta.sha256;data.sources=['https://doi.org/10.1242/jeb.201.20.2867','https://doi.org/10.1242/jeb.00948','https://doi.org/10.1242/jeb.200.1.65'];saveBlob(JSON.stringify(data,null,2),'Live_Orca_node_bindings.json','application/json');this.onToast(this.t('rigSaved'));});
+  $('export-rig').addEventListener('click',()=>{if(!this.solver)return;const data=this.solver.export(this.upright);data.measuredBodySample=this.recordedSample||null;data.measuredSource=this.measured.meta?.source||null;data.localArticulation='Surface-geodesic guide masks; local angles inferred from filtered tag pitch, not per-vertebra measurements';data.regionOffsets=Object.fromEntries(this.solver.regionOffsets);data.display={groundY:0,minimumClearanceMetres:this.clearance,worldLift:this.lift,metresPerDisplayUnit:this.metresPerUnit,suspension:this.solver.settings.mode==='recorded'?'fixed-recording-envelope':'static-clearance',stabilization:this.recordedSample?.stabilizationMode||null};data.bodyFrameQuaternion=this.bodyFrame.quaternion.toArray();data.velocityFrame='Local reconstructed skeletal velocity; excludes measured whole-body rotation and translation';for(const node of data.nodes){const point=new THREE.Vector3(...node.worldPosition).applyQuaternion(this.bodyFrame.quaternion);point.add(this.bodyFrame.position);node.worldPosition=point.toArray();node.localQuaternion=node.quaternion;const angle=this.solver.transforms[node.id].angle-(this.upright?Math.PI/2:0);node.quaternion=this.bodyFrame.quaternion.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),angle)).toArray();}data.reconstruction=this.manifest;data.originalSTLSHA256=this.sourceMeta.sha256;data.sources=['https://doi.org/10.1242/jeb.201.20.2867','https://doi.org/10.1242/jeb.00948','https://doi.org/10.1242/jeb.200.1.65'];saveBlob(JSON.stringify(data,null,2),'Live_Orca_node_bindings.json','application/json');this.onToast(this.t('rigSaved'));});
   $('surface-finish').addEventListener('change',()=>{this.applyFinish();this.updatePose();});
   $('open-dental').addEventListener('click',()=>this.inspectDental().catch(error));
   $('dental-landmark').addEventListener('change',()=>this.inspectDental($('dental-landmark').value.includes('-far-')?'far':'near').catch(error));
@@ -408,7 +508,7 @@ export class OrcaStudio{
   $('export-pose').addEventListener('click',()=>this.exportPose());
  }
  async showOriginal(geometry){
-  this.playing=false;$('motion-play').setAttribute('aria-pressed','false');this.translate();this.rawMode=true;this.volume.visible=false;this.maskGroup.visible=false;this.discGroup.visible=false;this.nodeGroup.visible=false;if(this.gpuRig)this.gpuRig.uniforms.uRigEnabled.value=0;for(const h of this.handles)h.button.hidden=true;
+  this.playing=false;$('motion-play').setAttribute('aria-pressed','false');this.translate();this.rawMode=true;this.bodyFrame.quaternion.identity();this.bodyFrame.position.set(0,this.lift,0);this.volume.visible=false;this.maskGroup.visible=false;this.discGroup.visible=false;this.nodeGroup.visible=false;if(this.gpuRig)this.gpuRig.uniforms.uRigEnabled.value=0;for(const h of this.handles)h.button.hidden=true;
   const p=geometry.attributes.position.array,n=geometry.attributes.normal.array;
   if(!!geometry.userData.orcaUpright!==this.upright){const sign=this.upright?1:-1;for(let i=0;i<p.length;i+=3){const x=p[i],y=p[i+1],nx=n[i],ny=n[i+1];p[i]=sign*y;p[i+1]=-sign*x;n[i]=sign*ny;n[i+1]=-sign*nx;}geometry.attributes.position.needsUpdate=true;geometry.attributes.normal.needsUpdate=true;geometry.userData.orcaUpright=this.upright;}
   geometry.computeBoundingBox();geometry.computeBoundingSphere();this.onGeometry(geometry);this.mesh=this.getMesh();this.mesh.material.vertexColors=false;this.mesh.material.color.setHex(0xe5dfc9);this.mesh.material.needsUpdate=true;this.mesh.visible=true;this.updateDisplayPlacement();this.onFrame('side');this.onStatus();this.onToast(this.t('rawStatic'));

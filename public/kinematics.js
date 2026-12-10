@@ -1,3 +1,5 @@
+import {locomotionFrame} from './locomotion.js';
+
 // Reduced-order articulation in anatomical coordinates: X longitudinal,
 // Y dorsoventral, Z lateral. Geometry supplies estimated, editable anchors.
 export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -8,16 +10,16 @@ export const sub=(a,b)=>a.map((v,i)=>v-b[i]);
 export const length=p=>Math.hypot(...p);
 export const worldPoint=(p,upright)=>upright?[p[1],-p[0],p[2]]:[...p];
 
-export function targetAngle(s,time,settings){
+export function targetAngle(s,time,settings,motion=locomotionFrame(settings.mode,time,settings)){
   if(settings.mode==='rest')return 0;
   if(settings.mode==='recorded'){const u=clamp((s-.32)/.68,0,1),envelope=u*u*u*(10-15*u+6*u*u);return clamp((settings.recordedStroke||0)*2,-.42,.42)*envelope;}
   if(settings.mode==='arc')return (settings.arcDegrees||0)*Math.PI/180*s;
   const w=smoothstep(.28,1,s),dw=s>.28&&s<1?6*((s-.28)/.72)*(1-(s-.28)/.72)/.72:0;
   const env=w*w,denv=2*w*dw,k=2*Math.PI/(settings.wavelength||1.5);
-  const phase=k*s-2*Math.PI*(settings.frequency||0)*time;
+  const phase=k*s-(motion?.phase??2*Math.PI*(settings.frequency||0)*time);
   // Derivative of y/L=(A_pp/2L) E(s)sin(ks-wt). Integrating tangent
   // orientations below preserves every link length instead of stretching bone.
-  const amplitude=(settings.amplitude||0)/2;
+  const amplitude=(settings.amplitude||0)*(motion?.gain??1)/2;
   return Math.atan(amplitude*(denv*Math.sin(phase)+env*k*Math.cos(phase)));
 }
 
@@ -27,6 +29,15 @@ export class PoseSolver{
     this.byId=new Map(this.nodes.map(n=>[n.id,n]));
     this.axial=manifest.axialNodeIds.map(id=>this.byId.get(id));
     this.root=this.byId.get(0);this.count=Math.max(...this.nodes.map(n=>n.id))+1;
+    this.axialIds=new Set(manifest.axialNodeIds);
+    this.linkById=new Map(this.nodes.map(node=>[
+      node.id,length(sub(node.restPosition,(this.byId.get(node.parent)||this.root).restPosition)),
+    ]));
+    const firstX=this.root.restPosition[0], span=this.axial.at(-1).restPosition[0]-firstX;
+    this.axialInputs=this.axial.map(node=>({
+      id:node.id, s:clamp((node.restPosition[0]-firstX)/span,0,1),
+      regional:node.region.toLowerCase().includes('lumbar')?1.8:node.region.toLowerCase().includes('caud')?.75:1.15,
+    }));
     this.angles=new Float64Array(this.count);this.rates=new Float64Array(this.count);
     this.manualAngles=new Float64Array(this.count);this.positions=new Array(this.count);
     this.previous=new Array(this.count);this.transforms=new Array(this.count);
@@ -43,19 +54,17 @@ export class PoseSolver{
   setOffset(region,axis,value){const p=[...this.offset(region)];p[axis]=value;this.regionOffsets.set(String(region),p);}
   step(dt,time,immediate=false){
     const o=this.settings;this.time=time;
-    const firstX=this.root.restPosition[0],endX=this.axial.at(-1).restPosition[0],span=endX-firstX;
+    const weights=this.axialInputs;
     const count=Math.max(1,Math.ceil(dt/.004)),h=dt/count;
     for(let n=0;n<count;n++){
       const localTime=time-dt+h*(n+1);
-      for(const node of this.axial){
-        const id=node.id,s=clamp((node.restPosition[0]-firstX)/span,0,1);
-        const desired=targetAngle(s,localTime,o)+this.manualAngles[id];
+      const motion=locomotionFrame(o.mode,localTime,o);
+      for(const {id,s,regional} of weights){
+        const desired=targetAngle(s,localTime,o,motion)+this.manualAngles[id];
         if(immediate||!o.dynamics||o.mode==='recorded'){this.angles[id]=desired;this.rates[id]=0;continue;}
-        const parent=this.byId.get(node.parent)||this.root;
-        const ds=length(sub(node.restPosition,parent.restPosition))*o.bodyLength/this.length;
+        const ds=this.linkById.get(id)*o.bodyLength/this.length;
         const m=o.bodyMass*Math.max(.003,ds/o.bodyLength);
         const inertia=Math.max(.01,m*ds*ds/12);
-        const regional=node.region.toLowerCase().includes('lumbar')?1.8:node.region.toLowerCase().includes('caud')?.75:1.15;
         const k=inertia*(2*Math.PI*3.2)**2*regional*o.stiffness;
         const damping=1.4*Math.sqrt(k*inertia);
         // Stable implicit spring/damper step. Fluid feedback is explicitly a
@@ -73,7 +82,7 @@ export class PoseSolver{
       this.positions[node.id]=add(this.positions[parent.id],rotateZ(v,a));
     }
     for(const node of this.nodes){
-      if(node.id===0||this.axial.includes(node))continue;
+      if(node.id===0||this.axialIds.has(node.id))continue;
       const parent=this.byId.get(node.parent)||this.root;
       this.positions[node.id]=add(this.positions[parent.id],rotateZ(sub(node.restPosition,parent.restPosition),this.angles[parent.id]));
       this.angles[node.id]=this.angles[parent.id]+this.manualAngles[node.id]+(node.id===1?o.jawDegrees*Math.PI/180:0);
@@ -82,20 +91,20 @@ export class PoseSolver{
     for(const node of this.nodes){
       const id=node.id,offset=this.offset(node.regionId);
       const inheritedParent=this.byId.get(node.parent);
-      const inheritHead=id>0&&!this.axial.includes(node)&&inheritedParent?this.offset(inheritedParent.regionId):[0,0,0];
+      const inheritHead=id>0&&!this.axialIds.has(node.id)&&inheritedParent?this.offset(inheritedParent.regionId):[0,0,0];
       const target=add(add(this.positions[id],offset),inheritHead);
       const a=this.angles[id],c=Math.cos(a),s=Math.sin(a),rest=node.restPosition;
       const tr=[target[0]-c*rest[0]+s*rest[1],target[1]-s*rest[0]-c*rest[1],target[2]-rest[2]];
       this.transforms[id]={angle:a,c,s,translation:tr,position:target};
       const velocity=this.initialized&&dt>0?sub(target,this.previous[id]).map(v=>clamp(v/dt*referenceScale,-30,30)):[0,0,0];
       this.velocities[id]=velocity;this.previous[id]=[...target];
-      const parent=this.byId.get(node.parent)||node;
-      const ds=Math.max(.04,length(sub(node.restPosition,parent.restPosition))*referenceScale);
+      const ds=Math.max(.04,this.linkById.get(id)*referenceScale);
       const globalS=clamp((node.restPosition[0]-this.manifest.displayBounds[0][0])/this.length,0,1);
       const radius=Math.max(.025,.11*o.bodyLength*Math.sin(Math.PI*globalS)**.75);
       const normalArea=2*radius*ds,tangent=[c,s,0],vr=[-o.waterSpeed-velocity[0],-velocity[1],-velocity[2]];
       const dot=vr[0]*tangent[0]+vr[1]*tangent[1],vt=tangent.map(v=>v*dot),vn=sub(vr,vt);
-      const force=vn.map((v,i)=>.5*o.waterDensity*(.8*normalArea*length(vn)*v+.04*normalArea*length(vt)*vt[i]));
+      const normalForce=.4*o.waterDensity*normalArea*length(vn),tangentForce=.02*o.waterDensity*normalArea*length(vt);
+      const force=vn.map((v,i)=>normalForce*v+tangentForce*vt[i]);
       this.forces[id]=force;this.dragTorques[id]=ds*.5*(-s*force[0]+c*force[1]);
     }
     this.initialized=true;

@@ -30,12 +30,21 @@ export function detailTemplate(frequency,extra=0){
  });
  return {frequency,extra,barycentric:new Float32Array(points),indices:new Uint16Array(indices),triangles:indices.length/3};
 }
+export function detailDisplacementLimit(positions,indices,cap=DETAIL_CAP){
+ const a=indices[0]*3,b=indices[1]*3,c=indices[2]*3;
+ const abx=positions[b]-positions[a],aby=positions[b+1]-positions[a+1],abz=positions[b+2]-positions[a+2];
+ const acx=positions[c]-positions[a],acy=positions[c+1]-positions[a+1],acz=positions[c+2]-positions[a+2];
+ const twiceArea=Math.hypot(aby*acz-abz*acy,abz*acx-abx*acz,abx*acy-aby*acx);
+ const longestEdge=Math.max(Math.hypot(abx,aby,abz),Math.hypot(acx,acy,acz),Math.hypot(acx-abx,acy-aby,acz-abz));
+ // A thin source face gets less influence from the interpolated normals.
+ return longestEdge>0?Math.min(cap,.12*twiceArea/longestEdge):0;
+}
 export function evaluateDetail(a,b,c,na,nb,nc,weights,bary,cap=DETAIL_CAP){
  const [u,v,w]=bary,ns=[na,nb,na,nc,nb,nc],basis=[3*u*u*v,3*u*v*v,3*u*u*w,3*u*w*w,3*v*v*w,3*v*w*w];
  const delta=[0,0,0],center=[0,0,0];
  for(let j=0;j<6;j++)for(let k=0;k<3;k++){const d=-weights[j]*ns[j][k];delta[k]+=basis[j]*d;center[k]+=d*.25;}
  for(let k=0;k<3;k++)delta[k]+=6*u*v*w*center[k];
- const edge=Math.max(0,Math.min(1,Math.min(u,v,w)/.08)),fade=edge*edge*(3-2*edge),size=Math.hypot(...delta),bound=Math.min(1,cap/Math.max(size,1e-20));
+ const edge=Math.max(0,Math.min(1,Math.min(u,v,w)/.08)),fade=edge*edge*(3-2*edge),size=Math.hypot(...delta),bound=Math.min(1,detailDisplacementLimit([...a,...b,...c],[0,1,2],cap)/Math.max(size,1e-20));
  return a.map((x,k)=>u*x+v*b[k]+w*c[k]+delta[k]*bound*fade);
 }
 export function pnWeights(a,b,c,na,nb,nc){const p=[a,b,c],n=[na,nb,nc];return [[0,1],[1,0],[0,2],[2,0],[1,2],[2,1]].map(([i,j])=>p[i].reduce((s,x,k)=>s+(p[j][k]-x)*n[i][k]/3,0));}
@@ -53,7 +62,7 @@ void orcaDetail(vec3 uv,out vec3 p,out vec3 n,out vec3 color){
  float u=uv.x,v=uv.y,w=uv.z;
  vec3 e0=-pb.w*na.xyz,e1=-pc.w*nb.xyz,e2=-na.w*na.xyz,e3=-nb.w*nc.xyz,e4=-nc.w*nb.xyz,e5=-ca.w*nc.xyz;
  vec3 d=3.*(u*u*v*e0+u*v*v*e1+u*u*w*e2+u*w*w*e3+v*v*w*e4+v*w*w*e5)+1.5*u*v*w*(e0+e1+e2+e3+e4+e5);
- d*=min(1.,${DETAIL_CAP}/max(length(d),1.e-20))*smoothstep(0.,.08,min(u,min(v,w)));
+ d*=min(1.,patchTexel(12).x/max(length(d),1.e-20))*smoothstep(0.,.08,min(u,min(v,w)));
  p=u*pa.xyz+v*pb.xyz+w*pc.xyz+d;
  int joint=int(pa.w+.5);vec3 scale=joint<2?uDetailHead:uDetailTrunk;
  p=uDetailAnchor+scale*(p-uDetailAnchor);

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {WHITE_BONE} from './bone-stain.js';
-import {DETAIL_LEVELS,EXTRA_PATCHES,NATIVE_FACES,DETAIL_GLSL,DETAIL_CAP} from './detail-surface.js';
+import {DETAIL_LEVELS,EXTRA_PATCHES,NATIVE_FACES,DETAIL_GLSL,DETAIL_CAP,detailDisplacementLimit} from './detail-surface.js';
 const $=id=>document.getElementById(id);
 
 // The source mesh always covers the exhibit. Only explicitly refined faces are
@@ -139,7 +139,10 @@ export class DetailSurface{
  }
  selectLoaded(loaded,matrices,width,height,level){
    const s=this.studio,rest=s.data.baseGeometry.rest,indices=s.data.indices,candidates=[],maximum=DETAIL_LEVELS.find(x=>x.id===level).frequency,pts=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
-   for(const block of loaded)for(let i=0;i<block.faces.length;i++){const face=block.faces[i],first=indices[face*3],joint=s.data.joints[first];if(!this.permitted(joint))continue;if(s.skullOnly&&(s.data.semantic[first]<1||s.data.semantic[first]>4))continue;if(s.anatomySelected>=0&&s.data.regions[first]!==s.anatomySelected)continue;for(let j=0;j<3;j++)pts[j].fromArray(rest,indices[face*3+j]*3).applyMatrix4(matrices[joint]);if(pts.every(v=>v.z<-1)||pts.every(v=>v.z>1))continue;const [a,b,c]=pts;if(Math.max(a.x,b.x,c.x)<-1||Math.min(a.x,b.x,c.x)>1||Math.max(a.y,b.y,c.y)<-1||Math.min(a.y,b.y,c.y)>1)continue;
+   for(const block of loaded)for(let i=0;i<block.faces.length;i++){const face=block.faces[i],offset=face*3,first=indices[offset],joint=s.data.joints[first];
+    // The current GPU template binds a patch to one joint. Retain source
+    // triangles where vertices follow different joints to keep posed seams intact.
+    if(joint!==s.data.joints[indices[offset+1]]||joint!==s.data.joints[indices[offset+2]]||!this.permitted(joint))continue;if(s.skullOnly&&(s.data.semantic[first]<1||s.data.semantic[first]>4))continue;if(s.anatomySelected>=0&&s.data.regions[first]!==s.anatomySelected)continue;for(let j=0;j<3;j++)pts[j].fromArray(rest,indices[face*3+j]*3).applyMatrix4(matrices[joint]);if(pts.every(v=>v.z<-1)||pts.every(v=>v.z>1))continue;const [a,b,c]=pts;if(Math.max(a.x,b.x,c.x)<-1||Math.min(a.x,b.x,c.x)>1||Math.max(a.y,b.y,c.y)<-1||Math.min(a.y,b.y,c.y)>1)continue;
     const area=Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x))*width*height/8;if(area<1.2)continue;
     let weight=0;
     for(let coefficient=i*6;coefficient<i*6+6;coefficient++)weight=Math.max(weight,Math.abs(block.weights[coefficient]));
@@ -217,13 +220,14 @@ export class DetailSurface{
    const material=s.getMesh().material.clone();material.userData={};material.polygonOffset=true;material.polygonOffsetFactor=0;material.polygonOffsetUnits=0;
    const scale={uDetailAnchor:{value:new THREE.Vector3()},uDetailHead:{value:new THREE.Vector3(1,1,1)},uDetailTrunk:{value:new THREE.Vector3(1,1,1)}};
    material.onBeforeCompile=shader=>{Object.assign(shader.uniforms,s.gpuRig.uniforms,scale,this.finish,{uPatchData:{value:texture}});shader.vertexShader=DETAIL_GLSL+'\nuniform vec3 uNativeWhite;\nuniform float uDetailStain;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvec3 orcaP,orcaN,orcaC;orcaDetail(position,orcaP,orcaN,orcaC);').replace('#include <color_vertex>','vColor=mix(uNativeWhite,orcaC,uDetailStain);').replace('#include <beginnormal_vertex>','vec3 objectNormal=orcaN;').replace('#include <begin_vertex>','vec3 transformed=orcaP;');};
-   material.customProgramCacheKey=()=> 'orca-factored-pn-v2';
+   material.customProgramCacheKey=()=> 'orca-factored-pn-v3';
    const mesh=new THREE.Mesh(geometry,material);mesh.frustumCulled=false;mesh.userData={key,texture,patches:[],scale};s.bodyFrame.add(mesh);return mesh;
  }
  fill(mesh){
   const d=this.studio.data,rest=d.baseGeometry.rest,normals=d.baseGeometry.normals,colors=d.geometry.attributes.color.array,shading=($('surface-finish')?.value==='refined'?d.baseGeometry.finishedNormals:null)||normals,atlas=mesh.userData.texture.image.data;
   mesh.userData.patches.forEach((patch,i)=>{const at=i*64,idx=[d.indices[patch.face*3],d.indices[patch.face*3+1],d.indices[patch.face*3+2]],weights=patch.block.weights.subarray(patch.at*6,patch.at*6+6);
    for(let j=0;j<3;j++){const v=idx[j]*3;atlas.set(rest.subarray(v,v+3),at+j*4);const length=Math.hypot(normals[v],normals[v+1],normals[v+2])||1;for(let k=0;k<3;k++)atlas[at+12+j*4+k]=normals[v+k]/length;atlas.set(colors.subarray(v,v+3),at+24+j*4);atlas.set(shading.subarray(v,v+3),at+36+j*4);}
+   atlas[at+48]=detailDisplacementLimit(rest,idx);
    atlas[at+3]=d.joints[idx[0]];atlas[at+7]=weights[0];atlas[at+11]=weights[1];atlas[at+15]=weights[2];atlas[at+19]=weights[3];atlas[at+23]=weights[4];atlas[at+27]=weights[5];
   });mesh.userData.texture.needsUpdate=true;
  }
@@ -233,8 +237,11 @@ export class DetailSurface{
   const bounds=s.data.jointBounds.map((b,id)=>{const scale=id<2?p.head:p.trunk;return {min:b.min.map((v,k)=>v-DETAIL_CAP*scale[k]),max:b.max.map((v,k)=>v+DETAIL_CAP*scale[k])};});this.boundCache={data:s.data,mode:s.experience.mode,bounds};return bounds;
  }
  effectiveBudget(){
-  const frameMs=this.studio.frameMs;
-  return Math.round(this.budget*(frameMs>34?.25:frameMs>24?.55:1));
+  const studio=this.studio,frameMs=studio.frameMs;
+  const current=this.budgetScale??1;
+  this.budgetScale=frameMs>35?.25:frameMs>25?.55:
+   frameMs<21?1:Math.min(current,.55);
+  return Math.round(this.budget*this.budgetScale*(studio.playing?.65:1));
  }
  tick(){
   if(this.level==='native'||!this.manifest||this.studio.data?.key!=='originalRig')return;
@@ -242,7 +249,7 @@ export class DetailSurface{
   const view=s.camera.matrixWorld.elements.map(value=>Math.round(50*value));
   const key=[...view,Math.round(50*s.camera.zoom),s.viewport.clientWidth,s.viewport.clientHeight,
     s.renderer.getPixelRatio(),this.effectiveBudget(),s.experience.mode,s.skullOnly,s.maskIsolate,
-    s.maskSelected,s.anatomySelected,s.upright,s.playing?Math.floor(3*s.time):s.poseRevision].join('|');
+    s.maskSelected,s.anatomySelected,s.upright,s.playing?Math.floor(2*s.time):s.poseRevision].join('|');
   if(key!==this.lastKey){this.lastKey=key;this.dirty=true;}
   const now=performance.now(),interval=s.frameMs>34?660:s.frameMs>24?420:230;
   if(now>=this.retryAt){this.retryAt=Infinity;this.dirty=true;}

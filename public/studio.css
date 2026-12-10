@@ -23,3 +23,8 @@
 .measured-kinematics summary { cursor: pointer; }
 .measured-kinematics pre { margin: .55rem 0; font-size: .75rem; white-space: pre-wrap; font-variant-numeric: tabular-nums; }
 .measured-kinematics p { margin: 0; color: #abc4ca; font-size: .75rem; }
+.locomotion-presets,.motion-sensor-actions { display:flex; flex-wrap:wrap; gap:.38rem; margin:.55rem 0; }
+.locomotion-presets button { padding:.37rem .66rem; border:1px solid #496a71; border-radius:.35rem; background:#112f36; color:#d6eee8; }
+.locomotion-presets button[aria-pressed="true"] { border-color:#a7e6cf; background:#244e4e; }
+.motion-sensors { margin:.55rem 0; }
+#motion-sensor-status { display:block; color:#b6d4d1; font-variant-numeric:tabular-nums; font-size:.82rem; }
