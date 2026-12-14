@@ -18,7 +18,7 @@ async function aggregate(res) {
     const record = await store.read(false);
     let { state } = record;
     if (!state) {
-      const initial = store.initialState(now);
+      const initial = await store.initialState(now);
       if (initial.coverage) {
         state = await store.write(record, initial) ? initial : (await store.read(false)).state;
         if (!state) throw new Error('Visitor state changed during initialization');
@@ -81,7 +81,7 @@ export default async function handler(req, res) {
         await waitToRetry(attempt);
         continue;
       }
-      const state = record.state ?? store.initialState(now);
+      const state = record.state ?? await store.initialState(now);
       const previous = state.active[session];
       for (const [key, entry] of Object.entries(state.active)) {
         if (entry.at < now - lease) delete state.active[key];

@@ -11,8 +11,9 @@ const compareAndSet = `
 `;
 
 // Last saved public aggregate from the original visitor service.
-const baselineAt = '2026-12-01T14:08:38.489Z';
-const baselinePages = { '/': 47 };
+const baselineAt = '2026-12-14T20:49:21.235Z';
+const baselineTotal = 634;
+const baselinePages = { '/': 221 };
 
 async function readBlobMetadata() {
   try {
@@ -55,7 +56,32 @@ const blobStore = {
   },
 };
 
-function redisStore(urlValue, token) {
+async function migrationState(now, canReadLegacy) {
+  const resumedAt = new Date(now).toISOString();
+  if (canReadLegacy) {
+    try {
+      const { state } = await blobStore.read(false);
+      if (Number.isSafeInteger(state?.total) && state.total >= 0 &&
+          state.pages && typeof state.pages === 'object' && !Array.isArray(state.pages) &&
+          Object.values(state.pages).every(count => Number.isSafeInteger(count) && count >= 0)) {
+        return {
+          ...state,
+          active: Object.fromEntries(Object.entries(state.active ?? {})
+            .filter(([, entry]) => entry.at >= now - 150_000)),
+          coverage: { resumedAt, baselineAt: resumedAt, baselinePages: Object.keys(state.pages), source: 'blob' },
+        };
+      }
+    } catch (error) {
+      console.warn('Visitor migration snapshot unavailable', error.constructor?.name || error.name);
+    }
+  }
+  return {
+    total: baselineTotal, pages: { ...baselinePages }, active: {},
+    coverage: { resumedAt, baselineAt, baselinePages: Object.keys(baselinePages), source: 'snapshot' },
+  };
+}
+
+function redisStore(urlValue, token, canReadLegacy) {
   const url = new URL(urlValue);
   if (url.protocol !== 'https:' || !url.hostname.endsWith('.upstash.io') ||
       url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
@@ -89,10 +115,7 @@ function redisStore(urlValue, token) {
       return changed === 1;
     },
     initialState(now) {
-      return {
-        total: 160, pages: { ...baselinePages }, active: {},
-        coverage: { resumedAt: new Date(now).toISOString(), baselineAt },
-      };
+      return migrationState(now, canReadLegacy);
     },
   };
 }
@@ -101,7 +124,7 @@ export function visitorStorage(env) {
   // Marketplace Redis connections use the KV_* names.
   const url = env.UPSTASH_REDIS_REST_URL ?? env.KV_REST_API_URL;
   const token = env.UPSTASH_REDIS_REST_TOKEN ?? env.KV_REST_API_TOKEN;
-  if (url && token) return redisStore(url, token);
+  if (url && token) return redisStore(url, token, Boolean(env.BLOB_READ_WRITE_TOKEN));
   if (url || token) throw new Error('Incomplete visitor Redis configuration');
   return env.BLOB_READ_WRITE_TOKEN ? blobStore : null;
 }
@@ -112,7 +135,8 @@ export function visitorCoverage(state, path) {
     coverage: {
       resumedAt: state.coverage.resumedAt,
       baselineAt: state.coverage.baselineAt,
-      pageHasBaseline: Object.hasOwn(baselinePages, path),
+      pageHasBaseline: state.coverage.baselinePages?.includes(path) ?? Object.hasOwn(baselinePages, path),
+      source: state.coverage.source ?? 'snapshot',
     },
   };
 }
